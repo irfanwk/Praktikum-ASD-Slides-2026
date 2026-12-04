@@ -1682,9 +1682,12 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
 
     function buildSim2Trace(presetKey, op) {
       const preset = SIM2_PRESETS[presetKey] || SIM2_PRESETS.normal;
-      const A = op === "selisihBA" ? preset.B.slice() : preset.A.slice();
-      const B = op === "selisihBA" ? preset.A.slice() : preset.B.slice();
-      const mode = op === "selisihBA" ? "selisih" : op;
+      const isBA = (op === "selisihBA");
+      const A = isBA ? preset.B.slice() : preset.A.slice();
+      const B = isBA ? preset.A.slice() : preset.B.slice();
+      const labelA = isBA ? "B" : "A";
+      const labelB = isBA ? "A" : "B";
+      const mode = (op === "selisihAB" || op === "selisihBA") ? "selisih" : op;
       const frames = [];
 
       let i = 0, j = 0;
@@ -1692,7 +1695,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
       frames.push({
         i, j, H: H.slice(),
         rule: "Inisialisasi",
-        narr: `Mulai two-pointer: pointer i di awal A (${A.length} elemen), pointer j di awal B (${B.length} elemen).`
+        narr: `Mulai two-pointer: pointer i di awal ${labelA} (${A.length} elemen), pointer j di awal ${labelB} (${B.length} elemen).`
       });
 
       while (i < A.length && j < B.length) {
@@ -1706,7 +1709,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
             rule += "maju i (abaikan)";
           }
           i++;
-          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai A (${av}) lebih kecil daripada B (${bv}). ${rule}.` });
+          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai ${labelA} (${av}) lebih kecil daripada ${labelB} (${bv}). ${rule}.` });
         } else if (bv < av) {
           let rule = `j (${bv}) < i (${av}): `;
           if (mode === "gabungan") {
@@ -1716,7 +1719,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
             rule += "maju j (abaikan)";
           }
           j++;
-          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai B (${bv}) lebih kecil daripada A (${av}). ${rule}.` });
+          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai ${labelB} (${bv}) lebih kecil daripada ${labelA} (${av}). ${rule}.` });
         } else {
           let rule = `i (${av}) == j (${bv}): `;
           if (mode === "gabungan" || mode === "irisan") {
@@ -1735,7 +1738,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           const av = A[i];
           H.push(av);
           i++;
-          frames.push({ i, j, H: H.slice(), rule: "Salin sisa A", narr: `List B habis. Menyalin sisa node A (${av}) ke hasil H.` });
+          frames.push({ i, j, H: H.slice(), rule: `Salin sisa ${labelA}`, narr: `List ${labelB} habis. Menyalin sisa node ${labelA} (${av}) ke hasil H.` });
         }
       }
       if (mode === "gabungan") {
@@ -1743,7 +1746,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           const bv = B[j];
           H.push(bv);
           j++;
-          frames.push({ i, j, H: H.slice(), rule: "Salin sisa B", narr: `List A habis. Menyalin sisa node B (${bv}) ke hasil H.` });
+          frames.push({ i, j, H: H.slice(), rule: `Salin sisa ${labelB}`, narr: `List ${labelA} habis. Menyalin sisa node ${labelB} (${bv}) ke hasil H.` });
         }
       }
 
