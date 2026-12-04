@@ -88,7 +88,7 @@
           <span>Modul 9 (Pekan 10): ADT Set</span>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 border border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 font-bold">Edisi 2026</span>
         </h1>
-        <p class="text-xs text-slate-600 dark:text-slate-400 hidden sm:block">Senarai Berantai Terurut • Dua Penunjuk • C++ Prosedural</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400 hidden sm:block">Sorted Linked List • Two-Pointer • C++ Prosedural</p>
       </div>
     </div>
 
@@ -124,36 +124,36 @@
   <!-- SLIDE VIEWPORT CONTAINER -->
   <main id="slideContainer" class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-8 lg:p-10 flex items-center justify-center relative">
     <!-- SLIDE 1: COVER -->
-    <div class="slide slide-enter w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center py-4">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100 dark:bg-indigo-950/90 border border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 text-sm font-bold mb-6 shadow-sm">
+    <div class="slide slide-enter w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center py-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-950/90 border border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 text-sm font-bold mb-4 shadow-sm">
         <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
         Praktikum Struktur Data (52321) • Modul 9 / Pekan 10
       </div>
 
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
         ADT Set &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-500">Operasi Himpunan</span>
       </h1>
 
-      <p class="text-lg sm:text-2xl text-slate-700 dark:text-slate-300 max-w-3xl mb-8 leading-relaxed font-normal">
-        Menyimpan kumpulan nilai unik di atas <b>senarai berantai terurut</b> dengan C++ prosedural, lalu mengoperasikan gabungan, irisan, dan selisih dalam satu lintasan.
+      <p class="text-lg sm:text-2xl text-slate-700 dark:text-slate-300 max-w-3xl mb-6 leading-relaxed font-normal">
+        Menyimpan kumpulan nilai unik di atas <b>sorted linked list</b> (senarai berantai terurut) dengan C++ prosedural, lalu menjalankan operasi gabungan, irisan, dan selisih dalam satu kali lintasan.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full max-w-5xl mb-8 text-left">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl mb-6 text-left">
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/20 shadow-md hover:border-indigo-500/60 transition">
           <div class="text-indigo-600 dark:text-indigo-400 font-extrabold text-xl mb-1">01. Dua Sifat Set</div>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Tidak ada anggota kembar, dan urutan anggota tidak punya arti di level ADT.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Tidak boleh ada duplikat, dan urutan anggota tidak punya arti pada kontrak ADT (tipe data abstrak).</p>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-violet-500/20 shadow-md hover:border-violet-500/60 transition">
-          <div class="text-violet-600 dark:text-violet-400 font-extrabold text-xl mb-1">02. Senarai Terurut</div>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Simpul dijaga selalu menaik supaya pencarian bisa berhenti lebih awal dan operasi antar-himpunan cukup sekali jalan.</p>
+          <div class="text-violet-600 dark:text-violet-400 font-extrabold text-xl mb-1">02. Sorted Linked List</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Node dijaga terurut menaik agar pencarian bisa berhenti lebih awal dan operasi dua himpunan cukup sekali jalan.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-500/20 shadow-md hover:border-cyan-500/60 transition">
-          <div class="text-cyan-600 dark:text-cyan-400 font-extrabold text-xl mb-1">03. Dua Penunjuk</div>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Penunjuk <code class="font-mono">p</code> dan <code class="font-mono">sebelum</code> untuk ubah senarai; <code class="font-mono">i</code> dan <code class="font-mono">j</code> untuk menelusuri dua himpunan serempak.</p>
+          <div class="text-cyan-600 dark:text-cyan-400 font-extrabold text-xl mb-1">03. Two-Pointer</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Pointer <code class="font-mono">p</code> dan <code class="font-mono">sebelum</code> untuk ubah node; <code class="font-mono">i</code> dan <code class="font-mono">j</code> untuk menelusuri dua himpunan serempak.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500/20 shadow-md hover:border-amber-500/60 transition">
-          <div class="text-amber-600 dark:text-amber-400 font-extrabold text-xl mb-1">04. Bebas Bocor</div>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Semua simpul dibuat lewat <code class="font-mono">simpulBaru</code> dan dibebaskan lewat <code class="font-mono">bebaskanSimpul</code> sampai seimbang.</p>
+          <div class="text-amber-600 dark:text-amber-400 font-extrabold text-xl mb-1">04. Allocation Balance</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Jumlah alokasi (<code class="font-mono">simpulBaru</code>) dan dealokasi (<code class="font-mono">bebaskanSimpul</code>) wajib seimbang agar nol memory leak.</p>
         </div>
       </div>
 
@@ -172,57 +172,57 @@
           Dasar Teori • Kontrak ADT Set
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Mengapa Butuh Himpunan, dan Apa Sifatnya?
+          Mengapa Butuh Set, dan Apa Dua Sifatnya?
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Jika kita menyimpan daftar NIM peserta kelas memakai list biasa, satu NIM bisa tercatat dua kali dan nomor urut pencatatannya tidak punya arti. Himpunan menyelesaikan masalah itu dari kontraknya.
+          Jika kita menyimpan daftar NIM peserta kelas memakai list biasa, satu NIM bisa masuk dua kali dan urutan pencatatannya tidak bermakna. ADT Set (tipe data abstrak himpunan) menjamin keunikan lewat kontrak operasinya.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Dua Sifat Utama Himpunan</h3>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Dua Sifat Utama Set</h3>
           <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
-            <div class="font-bold text-sm text-indigo-800 dark:text-indigo-300 mb-1">1. Tidak Ada Anggota Kembar</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">Menyisipkan nilai yang sudah ada bukan error, tetapi tidak mengubah isi himpunan. Program wajib mengecek keberadaan nilai lebih dulu sebelum menyisipkan simpul.</p>
+            <div class="font-bold text-sm text-indigo-800 dark:text-indigo-300 mb-1">1. Tidak Ada Duplikat (Anggota Kembar)</div>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Menyisipkan nilai yang sudah ada bukan error, tetapi tidak mengubah isi himpunan. Program wajib mengecek keberadaan nilai itu sebelum mengalokasikan node baru.</p>
           </div>
           <div class="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800">
             <div class="font-bold text-sm text-violet-800 dark:text-violet-300 mb-1">2. Urutan Anggota Tidak Bermakna</div>
-            <p class="text-sm text-slate-700 dark:text-slate-300">Pada himpunan tidak ada operasi "ambil elemen ke-i". Himpunan <code class="font-mono">{1, 3, 9}</code> dianggap sama dengan <code class="font-mono">{9, 1, 3}</code> karena anggotanya persis sama.</p>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Set tidak punya operasi "ambil elemen indeks ke-i". Himpunan <code class="font-mono">{1, 3, 9}</code> sama persis dengan <code class="font-mono">{9, 1, 3}</code> karena anggotanya identik.</p>
           </div>
         </div>
 
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Operasi Dasar &amp; Arti Kembalian bool</h3>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Operasi Dasar &amp; Arti Nilai Return bool</h3>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            Operasi ADT Set mencakup inisialisasi, cek anggota, sisip, hapus, cacah anggota, serta operasi antar-himpunan: <b>gabungan</b> (<code class="font-mono">A ∪ B</code>), <b>irisan</b> (<code class="font-mono">A ∩ B</code>), dan <b>selisih</b> (<code class="font-mono">A &#92; B</code>).
+            Operasi dasar ADT Set meliputi inisialisasi, cek keanggotaan, sisip, hapus, hitung size (<code class="font-mono">cacah</code>), serta tiga operasi antar-himpunan: <b>union</b> / gabungan (<code class="font-mono">A ∪ B</code>), <b>intersection</b> / irisan (<code class="font-mono">A ∩ B</code>), dan <b>difference</b> / selisih (<code class="font-mono">A &#92; B</code>).
           </p>
           <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-sm text-slate-800 dark:text-amber-100">
             <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">Makna true / false pada sisip() dan hapus()</div>
-            Nilai kembali <code class="font-mono font-bold">true</code> artinya <b>himpunan berubah</b>, bukan menandakan operasinya sah. Menyisipkan nilai yang sudah ada tetap operasi sah, hanya saja mengembalikan <code class="font-mono font-bold">false</code>.
+            Return <code class="font-mono font-bold">true</code> berarti <b>isi himpunan berubah</b>, bukan penanda operasinya sah. Memasukkan angka yang sudah ada tetap sah, hanya saja mengembalikan <code class="font-mono font-bold">false</code>.
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400">
-            Sifat komutatif: gabungan dan irisan berlaku bolak-balik, sedangkan selisih tidak (<code class="font-mono">A &#92; B ≠ B &#92; A</code> pada umumnya).
+            Sifat komutatif (hasil sama bila posisi A dan B ditukar) berlaku untuk gabungan dan irisan, tetapi tidak berlaku untuk selisih (<code class="font-mono">A &#92; B ≠ B &#92; A</code> pada umumnya).
           </p>
         </div>
       </div>
 
       <div class="p-4 rounded-2xl bg-slate-900 dark:bg-slate-900/90 border border-slate-700 text-slate-100 text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <span><b>Penerapan di Modul Ini:</b> Menyaring daftar NIM terdaftar, lulus prasyarat, dan mahasiswa mengulang.</span>
-        <span class="font-mono text-xs text-amber-300">Tanpa duplikat, mudah dicocokkan antar daftar.</span>
+        <span><b>Contoh Kasus di Lab:</b> Menyaring daftar NIM terdaftar, mahasiswa lulus prasyarat, dan peserta mengulang.</span>
+        <span class="font-mono text-xs text-amber-300">Tanpa duplikat, cepat dicocokkan antar daftar.</span>
       </div>
     </div>
     <!-- SLIDE 3: REPRESENTASI MEMORI & ATURAN PROSEDURAL -->
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Representasi Internal • himpunan.h
+          Representasi Memori • himpunan.h
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Senarai Berantai Terurut &amp; Aturan C++ Prosedural
+          Sorted Linked List &amp; Aturan C++ Prosedural
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Senarai selalu disimpan terurut menaik. Keterurutan ini hanya pilihan implementasi di dalam <code class="font-mono">himpunan.h</code>, jadi kode pemanggil tidak boleh bergantung padanya.
+          Di modul ini, himpunan disimpan sebagai <b>sorted linked list</b> (senarai berantai yang selalu terurut menaik). Keterurutan itu keputusan internal <code class="font-mono">himpunan.h</code>, bukan sifat himpunan, sehingga pemanggil tidak boleh bergantung padanya.
         </p>
       </div>
 
@@ -232,18 +232,18 @@
             <span class="text-xs font-mono font-bold text-indigo-300">Struct Bawaan di himpunan.h</span>
             <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">C++17 Prosedural</span>
           </div>
-          <pre class="text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"><code><span class="text-indigo-400">struct</span> Simpul {
+          <pre class="text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"><code><span class="text-indigo-400">struct</span> Simpul {   <span class="text-slate-400">// satu node di heap</span>
     <span class="text-emerald-400">int</span>    nilai;
     Simpul *berikut;
 };
 
 <span class="text-indigo-400">struct</span> Himpunan {
-    Simpul *awal;   <span class="text-slate-400">// nilai terkecil; NULL bila kosong</span>
-    <span class="text-emerald-400">int</span>    n;       <span class="text-slate-400">// cacah anggota</span>
+    Simpul *awal;   <span class="text-slate-400">// head pointer; NULL bila kosong</span>
+    <span class="text-emerald-400">int</span>    n;       <span class="text-slate-400">// jumlah anggota (size)</span>
 };</code></pre>
           <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 space-y-1.5">
-            <div><code class="text-amber-300">simpulBaru(nilai)</code> memesan simpul heap dan menaikkan <code class="text-emerald-300">cacahNew</code>.</div>
-            <div><code class="text-amber-300">bebaskanSimpul(p)</code> memanggil <code class="text-rose-300">delete p</code> dan menaikkan <code class="text-emerald-300">cacahDelete</code>.</div>
+            <div><code class="text-amber-300">simpulBaru(nilai)</code> memesan node baru di <b>heap</b> (memori dinamis) dan menaikkan <code class="text-emerald-300">cacahNew</code>.</div>
+            <div><code class="text-amber-300">bebaskanSimpul(p)</code> menjalankan <code class="text-rose-300">delete p</code> dan menaikkan <code class="text-emerald-300">cacahDelete</code>.</div>
           </div>
         </div>
 
@@ -251,14 +251,14 @@
           <div>
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Aturan Gaya &amp; Larangan Praktikum</h3>
             <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">1.</span><span>Pakai fungsi bebas dengan acuan <code class="font-mono">Himpunan &amp;</code> untuk fungsi yang mengubah isi, dan <code class="font-mono">const Himpunan &amp;</code> untuk fungsi yang hanya membaca.</span></li>
+              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">1.</span><span>Gunakan fungsi bebas dengan <b>pass-by-reference</b> (<code class="font-mono">Himpunan &amp;</code>) untuk ubah isi, dan <code class="font-mono">const Himpunan &amp;</code> untuk baca saja.</span></li>
               <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">2.</span><span>Dilarang memakai <code class="font-mono">class</code>, method, constructor, destructor, <code class="font-mono">template</code>, atau pustaka STL (<code class="font-mono">vector</code>, <code class="font-mono">set</code>, <code class="font-mono">list</code>).</span></li>
-              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">3.</span><span>Jangan memakai <code class="font-mono">new</code> dan <code class="font-mono">delete</code> langsung agar pencacah alokasi tetap tepat.</span></li>
+              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">3.</span><span>Jangan memakai <code class="font-mono">new</code> dan <code class="font-mono">delete</code> langsung agar penghitung alokasi tetap tepat.</span></li>
             </ul>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-2">Susunan memori untuk Himpunan {3, 7, 12}:</div>
+            <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-2">Susunan node di memori untuk Himpunan {3, 7, 12}:</div>
             <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
               <div class="px-2.5 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 border border-indigo-400 text-indigo-900 dark:text-indigo-200 font-bold">awal | n=3</div>
               <span class="text-indigo-500 font-black">-&gt;</span>
@@ -276,13 +276,13 @@
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Tugas 1 • Penelusuran &amp; Pembebasan
+          Tugas 1 • Traversal &amp; Dealokasi
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Keanggotaan Berhenti Dini &amp; Pembebasan Simpul Aman
+          Traversal dengan Early Exit &amp; Dealokasi Node Aman
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Senarai berantai tidak bisa melompat langsung ke simpul tengah, jadi pencarian biner tidak berlaku di sini. Namun keterurutan menaik tetap memotong pencarian yang sia-sia.
+          Linked list tidak bisa melompat langsung ke node tengah, sehingga <b>binary search</b> (pencarian bagi dua) mustahil dilakukan. Namun urutan menaik tetap memberi <b>early exit</b> (berhenti lebih awal) saat nilai sudah terlewati.
         </p>
       </div>
 
@@ -293,26 +293,26 @@
             <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold">O(n)</span>
           </div>
           <p class="text-sm text-slate-700 dark:text-slate-300">
-            Mulai dari <code class="font-mono">s.awal</code> dan terus maju selama <code class="font-mono">p != NULL</code> serta <code class="font-mono">p-&gt;nilai &lt; x</code>. Begitu loop berhenti, kita cukup memeriksa apakah <code class="font-mono">p</code> masih ada dan nilainya persis <code class="font-mono">x</code>.
+            Mulai <b>traversal</b> (penelusuran node dari awal sampai akhir) dari <code class="font-mono">s.awal</code> selama <code class="font-mono">p != NULL</code> dan <code class="font-mono">p-&gt;nilai &lt; x</code>. Saat loop berhenti, cek apakah <code class="font-mono">p</code> masih ada dan nilainya sama dengan <code class="font-mono">x</code>.
           </p>
           <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed">
             <div class="text-slate-400">// Alur konseptual (bukan kode siap salin)</div>
             <div><span class="text-indigo-400">selama</span> p != NULL <span class="text-indigo-400">dan</span> p-&gt;nilai &lt; x:</div>
             <div class="pl-4">p = p-&gt;berikut</div>
-            <div><span class="text-emerald-400">kembalikan</span> (p != NULL <span class="text-indigo-400">dan</span> p-&gt;nilai == x)</div>
+            <div><span class="text-emerald-400">return</span> (p != NULL <span class="text-indigo-400">dan</span> p-&gt;nilai == x)</div>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400">
-            Misal mencari <code class="font-mono">5</code> di <code class="font-mono">{1, 3, 7, 12, 20}</code>: penelusuran berhenti begitu bertemu <code class="font-mono">7</code>, tanpa perlu menyentuh <code class="font-mono">12</code> maupun <code class="font-mono">20</code>.
+            Contoh mencari <code class="font-mono">5</code> di <code class="font-mono">{1, 3, 7, 12, 20}</code>: pencarian berhenti di <code class="font-mono">7</code> tanpa membaca <code class="font-mono">12</code> dan <code class="font-mono">20</code>.
           </p>
         </div>
 
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">bebaskanHimpunan(s) Tanpa Dangling Read</h3>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">bebaskanHimpunan(s) Bebas Use-After-Free</h3>
             <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-bold">Urutan Wajib</span>
           </div>
           <p class="text-sm text-slate-700 dark:text-slate-300">
-            Jangan memanggil <code class="font-mono">bebaskanSimpul(p)</code> sebelum menyimpan <code class="font-mono">p-&gt;berikut</code>. Simpul yang sudah dikembalikan ke heap tidak boleh dibaca lagi.
+            Simpan dulu pointer <code class="font-mono">p-&gt;berikut</code> sebelum memanggil <code class="font-mono">bebaskanSimpul(p)</code>. Membaca node setelah dibebaskan disebut <b>use-after-free</b> (mengakses memori yang sudah dikembalikan ke sistem).
           </p>
           <div class="grid grid-cols-2 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200">
@@ -327,7 +327,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400">
-            Setelah seluruh simpul dibebaskan, kembalikan wadah ke kondisi kosong: <code class="font-mono">s.awal = NULL</code> dan <code class="font-mono">s.n = 0</code>.
+            Sesudah seluruh node dihapus, reset struct ke kondisi kosong: <code class="font-mono">s.awal = NULL</code> dan <code class="font-mono">s.n = 0</code>.
           </p>
         </div>
       </div>
@@ -346,13 +346,13 @@
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Tugas 2 • Mutasi Senarai Terurut
+          Tugas 2 • Mutasi Linked List Terurut
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Pola Dua Penunjuk: p dan sebelum
+          Pola Two-Pointer: p dan sebelum
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Pada senarai tunggal, setiap simpul hanya menunjuk ke depan. Begitu <code class="font-mono">p</code> berhenti di posisi target, kita butuh penunjuk pendamping <code class="font-mono">sebelum</code> untuk mengubah sambungan dari sebelah kiri.
+          Pada <b>singly linked list</b> (linked list satu arah), node tidak punya pointer mundur. Begitu pointer <code class="font-mono">p</code> berhenti di target, kita memakai <b>two-pointer</b> (dua pointer berpasangan) agar pointer <code class="font-mono">sebelum</code> tetap memegang node pendahulunya.
         </p>
       </div>
 
@@ -367,7 +367,7 @@ Simpul *p = s.awal;
     p = p-&gt;berikut;
 }</code></pre>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Saat loop berhenti, <code class="text-amber-300">sebelum</code> tertinggal satu langkah di kiri <code class="text-cyan-300">p</code>. Jika loop langsung berhenti di simpul pertama (atau himpunan kosong), <code class="text-rose-300">sebelum</code> tetap <code class="text-rose-300">NULL</code>.
+            Saat loop berhenti, <code class="text-amber-300">sebelum</code> tertinggal satu langkah di kiri <code class="text-cyan-300">p</code>. Jika loop berhenti langsung di node pertama (atau list kosong), <code class="text-rose-300">sebelum</code> bernilai <code class="text-rose-300">NULL</code>.
           </p>
         </div>
 
@@ -375,27 +375,27 @@ Simpul *p = s.awal;
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
             <h4 class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Aturan sisip(s, x)</h4>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Kalau <code class="font-mono">p != NULL</code> dan <code class="font-mono">p-&gt;nilai == x</code>, nilai kembar langsung ditolak (<code class="font-mono">return false</code>) tanpa memesan simpul baru.
+              Kalau <code class="font-mono">p != NULL</code> dan <code class="font-mono">p-&gt;nilai == x</code>, tolak duplikat (<code class="font-mono">return false</code>) tanpa memesan node baru.
             </p>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Bila belum ada, buat simpul lewat <code class="font-mono">simpulBaru(x)</code> dan arahkan <code class="font-mono">baru-&gt;berikut = p</code>. Jika <code class="font-mono">sebelum == NULL</code>, perbarui <code class="font-mono">s.awal = baru</code>; jika tidak, sambungkan <code class="font-mono">sebelum-&gt;berikut = baru</code>. Naikkan <code class="font-mono">s.n</code> lalu kembalikan <code class="font-mono">true</code>.
+              Bila belum ada, alokasikan lewat <code class="font-mono">simpulBaru(x)</code> dan atur <code class="font-mono">baru-&gt;berikut = p</code>. Jika <code class="font-mono">sebelum == NULL</code>, ubah <code class="font-mono">s.awal = baru</code>; jika tidak, ubah <code class="font-mono">sebelum-&gt;berikut = baru</code>. Naikkan <code class="font-mono">s.n</code> dan kembalikan <code class="font-mono">true</code>.
             </p>
           </div>
 
           <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
             <h4 class="font-extrabold text-sm text-rose-700 dark:text-rose-300">Aturan hapus(s, x)</h4>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Kalau <code class="font-mono">p == NULL</code> atau <code class="font-mono">p-&gt;nilai != x</code>, nilai tidak ada di himpunan sehingga fungsi mengembalikan <code class="font-mono">false</code>.
+              Kalau <code class="font-mono">p == NULL</code> atau <code class="font-mono">p-&gt;nilai != x</code>, nilai tidak ditemukan sehingga fungsi mengembalikan <code class="font-mono">false</code>.
             </p>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              Jika ketemu, lepaskan <code class="font-mono">p</code> dari rantai lebih dulu: ubah <code class="font-mono">s.awal = p-&gt;berikut</code> saat <code class="font-mono">sebelum == NULL</code>, atau <code class="font-mono">sebelum-&gt;berikut = p-&gt;berikut</code>. Baru panggil <code class="font-mono">bebaskanSimpul(p)</code>, kurangi <code class="font-mono">s.n</code>, dan kembalikan <code class="font-mono">true</code>.
+              Jika ketemu, lepas node <code class="font-mono">p</code> dari rantai dulu: geser <code class="font-mono">s.awal = p-&gt;berikut</code> saat <code class="font-mono">sebelum == NULL</code>, atau sambung <code class="font-mono">sebelum-&gt;berikut = p-&gt;berikut</code>. Baru panggil <code class="font-mono">bebaskanSimpul(p)</code>, kurangi <code class="font-mono">s.n</code>, lalu return <code class="font-mono">true</code>.
             </p>
           </div>
         </div>
       </div>
 
       <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-xs sm:text-sm text-slate-800 dark:text-amber-100">
-        <b>Kasus yang paling sering terlewat:</b> Menyisipkan nilai terkecil atau menghapus simpul pertama (termasuk satu-satunya anggota). Pada kedua kondisi ini, <code class="font-mono">sebelum</code> bernilai <code class="font-mono">NULL</code> dan medan <code class="font-mono">s.awal</code> ikut berubah.
+        <b>Edge case (kasus batas) yang paling sering terlewat:</b> Menyisipkan nilai terkecil atau menghapus node pertama (termasuk node satu-satunya). Pada kondisi itu, <code class="font-mono">sebelum</code> bernilai <code class="font-mono">NULL</code> dan field <code class="font-mono">s.awal</code> ikut berubah.
       </div>
     </div>
     <!-- SLIDE 6: SIMULATOR 1 (GSAP) -->
@@ -406,14 +406,14 @@ Simpul *p = s.awal;
             Simulator Interaktif 1 • GSAP 60 FPS
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
-            Gerakan Penunjuk p &amp; sebelum pada sisip dan hapus
+            Gerakan Pointer p &amp; sebelum pada sisip dan hapus
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-          <button onclick="sim1SetPreset(1, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 1 (Awal)</button>
+          <button onclick="sim1SetPreset(1, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 1 (Head)</button>
           <button onclick="sim1SetPreset(9, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 9 (Tengah)</button>
-          <button onclick="sim1SetPreset(12, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 12 (Kembar)</button>
-          <button onclick="sim1SetPreset(3, 'hapus')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-rose-500">Hapus 3 (Awal)</button>
+          <button onclick="sim1SetPreset(12, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 12 (Duplikat)</button>
+          <button onclick="sim1SetPreset(3, 'hapus')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-rose-500">Hapus 3 (Head)</button>
           <button onclick="sim1SetPreset(25, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 25 (Akhir)</button>
         </div>
       </div>
@@ -438,7 +438,7 @@ Simpul *p = s.awal;
             </div>
 
             <button onclick="sim1PlayTrapNull()" class="w-full py-1.5 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-800 dark:text-rose-300 font-bold text-xs border border-rose-300 dark:border-rose-700 transition">
-              Simulasi Error: Lupa Cek sebelum == NULL
+              Simulasi Crash: Lupa Cek sebelum == NULL
             </button>
 
             <button onclick="sim1Reset()" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 transition">
@@ -518,7 +518,7 @@ Simpul *p = s.awal;
           </div>
 
           <div id="sim1Narration" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 min-h-[42px] flex items-center">
-            Himpunan awal berisi {3, 7, 12, 18}. Ubah nilai x atau klik preset di kanan atas untuk mengamati penunjuk p dan sebelum.
+            Himpunan awal berisi {3, 7, 12, 18}. Ubah nilai x atau klik preset di kanan atas untuk mengamati pointer p dan sebelum.
           </div>
         </div>
       </div>
@@ -527,13 +527,13 @@ Simpul *p = s.awal;
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Tugas 3 • Penelusuran Serempak Dua Himpunan
+          Tugas 3 • Two-Pointer pada Dua Himpunan
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Kerangka Dua Penunjuk (i dan j) dalam O(m + n)
+          Operasi Set dengan Two-Pointer (i dan j) dalam O(m + n)
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Penunjuk <code class="font-mono">i</code> menelusuri A dan penunjuk <code class="font-mono">j</code> menelusuri B. Keduanya cukup melangkah maju tanpa mengulang dari depan.
+          Pointer <code class="font-mono">i</code> menelusuri A dan pointer <code class="font-mono">j</code> menelusuri B secara serempak. Keduanya hanya maju ke kanan satu kali tanpa mundur.
         </p>
       </div>
 
@@ -549,19 +549,19 @@ Simpul *p = s.awal;
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
             <tr>
-              <td class="py-3 px-3 font-sans font-extrabold">Gabungan (A ∪ B)</td>
+              <td class="py-3 px-3 font-sans font-extrabold">Gabungan / Union (A ∪ B)</td>
               <td class="py-3 px-3">ambil i-&gt;nilai, maju i</td>
               <td class="py-3 px-3">ambil j-&gt;nilai, maju j</td>
               <td class="py-3 px-3">ambil satu, maju i dan j</td>
             </tr>
             <tr>
-              <td class="py-3 px-3 font-sans font-extrabold">Irisan (A ∩ B)</td>
+              <td class="py-3 px-3 font-sans font-extrabold">Irisan / Intersection (A ∩ B)</td>
               <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju i</td>
               <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju j</td>
               <td class="py-3 px-3 font-bold text-emerald-700 dark:text-emerald-400">ambil, maju i dan j</td>
             </tr>
             <tr>
-              <td class="py-3 px-3 font-sans font-extrabold">Selisih (A &#92; B)</td>
+              <td class="py-3 px-3 font-sans font-extrabold">Selisih / Difference (A &#92; B)</td>
               <td class="py-3 px-3 font-bold text-cyan-700 dark:text-cyan-400">ambil i-&gt;nilai, maju i</td>
               <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju j</td>
               <td class="py-3 px-3 text-rose-700 dark:text-rose-400">jangan ambil, maju i dan j</td>
@@ -573,59 +573,59 @@ Simpul *p = s.awal;
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm text-slate-800 dark:text-indigo-100">
           <div class="font-bold text-indigo-800 dark:text-indigo-300 mb-1">Mengapa Kita Boleh Melewati Sisa B?</div>
-          Saat <code class="font-mono">i-&gt;nilai &lt; j-&gt;nilai</code>, semua simpul di kanan <code class="font-mono">j</code> pasti bernilai lebih besar lagi. Nilai <code class="font-mono">i</code> dipastikan tidak berada di B tanpa perlu menelusuri sisa B.
+          Saat <code class="font-mono">i-&gt;nilai &lt; j-&gt;nilai</code>, semua node di kanan <code class="font-mono">j</code> pada B pasti lebih besar lagi. Nilai <code class="font-mono">i</code> dipastikan tidak ada di B tanpa perlu mengecek ujung B.
         </div>
         <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-sm text-slate-800 dark:text-rose-100">
-          <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">Syarat Mutlak: Kedua Senarai Harus Terurut</div>
-          Kalau salah satu senarai tidak terurut menaik, kesimpulan tadi runtuh. Program bukan cuma melambat, hasilnya langsung salah dan bisa mencetak anggota kembar.
+          <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">Syarat Mutlak: Kedua Linked List Terurut</div>
+          Kalau salah satu list tidak terurut menaik, asumsi di atas runtuh. Hasilnya bukan sekadar lambat, melainkan salah dan bisa menyelipkan duplikat.
         </div>
       </div>
     </div>
-    <!-- SLIDE 8: SISA SENARAI & KONTRAK PEMANGGIL -->
+    <!-- SLIDE 8: SISA LIST & KONTRAK PEMANGGIL -->
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Detail Kritis Tugas 3 • Batas Loop &amp; Memori
+          Detail Kritis Tugas 3 • Sisa List &amp; Memori
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Penanganan Sisa Senarai &amp; Kontrak Wadah Hasil H
+          Menangani Sisa Linked List &amp; Kontrak Hasil H
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Perulangan utama berhenti saat <code class="font-mono">i == NULL</code> atau <code class="font-mono">j == NULL</code>. Tugas belum beres kalau senarai pasangannya masih punya simpul tersisa.
+          Loop utama berhenti begitu <code class="font-mono">i == NULL</code> atau <code class="font-mono">j == NULL</code>. Jika linked list pasangannya masih menyisakan node, kita wajib menanganinya setelah loop.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-500/30 shadow-sm">
-          <div class="font-mono font-bold text-sm text-cyan-700 dark:text-cyan-400 mb-2">1. Gabungan (A ∪ B)</div>
+          <div class="font-mono font-bold text-sm text-cyan-700 dark:text-cyan-400 mb-2">1. Union / Gabungan (A ∪ B)</div>
           <p class="text-sm text-slate-700 dark:text-slate-300">
-            Salin semua sisa simpul pada A (jika <code class="font-mono">i != NULL</code>) dan semua sisa simpul pada B (jika <code class="font-mono">j != NULL</code>) ke dalam H.
+            Salin seluruh sisa node di A (bila <code class="font-mono">i != NULL</code>) dan seluruh sisa node di B (bila <code class="font-mono">j != NULL</code>) ke dalam H.
           </p>
         </div>
 
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/30 shadow-sm">
-          <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-2">2. Irisan (A ∩ B)</div>
+          <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-2">2. Intersection / Irisan (A ∩ B)</div>
           <p class="text-sm text-slate-700 dark:text-slate-300">
-            Tidak ada sisa yang perlu disalin. Begitu salah satu himpunan habis, tidak mungkin ada nilai yang beririsan lagi.
+            Tidak ada sisa yang disalin. Begitu satu himpunan habis, mustahil ada anggota bersama di node sisanya.
           </p>
         </div>
 
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500/30 shadow-sm">
-          <div class="font-mono font-bold text-sm text-amber-700 dark:text-amber-400 mb-2">3. Selisih (A &#92; B)</div>
+          <div class="font-mono font-bold text-sm text-amber-700 dark:text-amber-400 mb-2">3. Difference / Selisih (A &#92; B)</div>
           <p class="text-sm text-slate-700 dark:text-slate-300">
-            Salin hanya sisa A (jika <code class="font-mono">i != NULL</code>), karena B sudah habis dan tidak mungkin memuat nilai sisa tersebut. Sisa B diabaikan.
+            Salin hanya sisa A (bila <code class="font-mono">i != NULL</code>), karena B sudah habis sehingga sisa A pasti tidak ada di B. Sisa B diabaikan.
           </p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Aturan Pengelolaan Memori pada H</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Aturan Dealokasi pada H</h3>
           <p>
-            Pada Tugas 4, variabel <code class="font-mono">H</code> dipakai berulang kali untuk pertanyaan berbeda. Panggil <code class="font-mono">bebaskanHimpunan(H)</code> di awal setiap fungsi operasi antar-himpunan agar simpul lama tidak bocor.
+            Pada Tugas 4, variabel <code class="font-mono">H</code> dipakai ulang untuk beberapa kueri. Panggil <code class="font-mono">bebaskanHimpunan(H)</code> di awal fungsi sebelum mengisi H supaya node lama tidak menyebabkan <b>memory leak</b> (kebocoran memori heap).
           </p>
           <p>
-            Masukan <code class="font-mono">A</code> dan <code class="font-mono">B</code> memakai <code class="font-mono">const Himpunan &amp;</code> supaya tidak berubah. Buat simpul baru untuk H alih-alih memindahkan pointer milik A atau B, lalu biarkan pemanggil membebaskan H di akhir.
+            Masukan <code class="font-mono">A</code> dan <code class="font-mono">B</code> bertipe <code class="font-mono">const Himpunan &amp;</code> agar tidak ikut berubah. Buat salinan node baru untuk H, lalu biarkan pemanggil membebaskan H di akhir program.
           </p>
         </div>
 
@@ -635,7 +635,7 @@ Simpul *p = s.awal;
 <span class="text-indigo-400">void</span> irisan  (<span class="text-indigo-400">const</span> Himpunan &amp;A, <span class="text-indigo-400">const</span> Himpunan &amp;B, Himpunan &amp;H);
 <span class="text-indigo-400">void</span> selisih (<span class="text-indigo-400">const</span> Himpunan &amp;A, <span class="text-indigo-400">const</span> Himpunan &amp;B, Himpunan &amp;H);</code></pre>
           <p class="text-xs text-slate-400">
-            Cek juga kasus ketika A dan B menunjuk objek sama (misal <code class="font-mono">irisan(A, A, H)</code>) atau salah satunya kosong.
+            Uji juga kondisi saat A dan B adalah variabel sama (misal <code class="font-mono">irisan(A, A, H)</code>) atau salah satu himpunan kosong.
           </p>
         </div>
       </div>
@@ -648,7 +648,7 @@ Simpul *p = s.awal;
             Simulator Interaktif 2 • GSAP 60 FPS
           </span>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
-            Dua Penunjuk (i dan j) &amp; Kasus Batas Antar-Himpunan
+            Two-Pointer (i dan j) &amp; Edge Case Antar-Himpunan
           </h2>
         </div>
 
@@ -656,11 +656,11 @@ Simpul *p = s.awal;
           <label for="sim2PresetSelect" class="text-xs font-bold text-slate-700 dark:text-slate-300">Skenario:</label>
           <select id="sim2PresetSelect" onchange="sim2ChangePreset(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="normal" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Normal: A={1,3,5,9}, B={3,4,5}</option>
-            <option value="lepas" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Lepas: A={1,3,5}, B={2,4,6}</option>
+            <option value="lepas" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Disjoint (Lepas): A={1,3,5}, B={2,4,6}</option>
             <option value="identik" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Identik: A={1,3,5}, B={1,3,5}</option>
-            <option value="kosong" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Kosong: A={1,3,5}, B={}</option>
-            <option value="bagian" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bagian: A={1,3,5,7,9}, B={3,7}</option>
-            <option value="unsorted" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Counter-Example: A Tidak Terurut {5,1,9}</option>
+            <option value="kosong" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Empty Set: A={1,3,5}, B={}</option>
+            <option value="bagian" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Subset: A={1,3,5,7,9}, B={3,7}</option>
+            <option value="unsorted" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Counter-Example: A Unsorted {5,1,9}</option>
           </select>
         </div>
       </div>
@@ -671,20 +671,20 @@ Simpul *p = s.awal;
             <div class="text-xs font-bold text-slate-700 dark:text-slate-300">Pilih Operasi Himpunan</div>
             <div class="grid grid-cols-2 gap-2">
               <button onclick="sim2Play('gabungan')" class="py-2 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
-                Gabungan (A ∪ B)
+                Union (A ∪ B)
               </button>
               <button onclick="sim2Play('irisan')" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
-                Irisan (A ∩ B)
+                Intersection (A ∩ B)
               </button>
               <button onclick="sim2Play('selisihAB')" class="py-2 px-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-sm transition">
-                Selisih (A &#92; B)
+                Difference (A &#92; B)
               </button>
               <button onclick="sim2Play('selisihBA')" class="py-2 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition">
-                Selisih (B &#92; A)
+                Difference (B &#92; A)
               </button>
             </div>
             <button onclick="sim2Reset()" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 transition">
-              Reset Posisi i dan j
+              Reset Pointer i dan j
             </button>
           </div>
 
@@ -724,7 +724,7 @@ Simpul *p = s.awal;
             <div class="flex items-center gap-3 text-slate-800 dark:text-slate-200 font-bold">
               <span>Langkah: <b id="sim2StepDisp" class="text-indigo-600 dark:text-indigo-300">0</b></span>
               <span>Hasil H.n: <b id="sim2HCountDisp" class="text-emerald-600 dark:text-emerald-400">0</b></span>
-              <span id="sim2OrderBadge" class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">Terurut Valid</span>
+              <span id="sim2OrderBadge" class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">Sorted Valid</span>
             </div>
             <div id="sim2RuleBadge" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-700 text-indigo-800 dark:text-indigo-300 font-bold">
               Aturan: Siap
@@ -749,7 +749,7 @@ Simpul *p = s.awal;
           </div>
 
           <div id="sim2Narration" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 min-h-[42px] flex items-center">
-            Pilih skenario batas atau klik salah satu operasi himpunan untuk menjalankan dua penunjuk i dan j.
+            Pilih skenario edge case atau klik salah satu operasi himpunan untuk menjalankan pointer i dan j.
           </div>
         </div>
       </div>
@@ -758,35 +758,35 @@ Simpul *p = s.awal;
     <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
       <div class="mb-4">
         <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
-          Verifikasi &amp; Pengujian • uji_mandiri.cpp
+          Verifikasi &amp; Test Plan • uji_mandiri.cpp
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Kasus Batas Hubungan Dua Himpunan &amp; Sifat Aljabar
+          Edge Case Hubungan Dua Set &amp; Identitas Aljabar
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Pada himpunan, kasus batas tidak berhenti di himpunan kosong atau satu anggota, tetapi juga mencakup cara dua himpunan saling berhubungan.
+          Pada himpunan, <b>edge case</b> (kasus batas) bukan hanya himpunan kosong atau satu node, melainkan juga bentuk irisan antara dua himpunan.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">4 Kasus Batas Wajib pada Rencana Uji</h3>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">4 Edge Case Wajib pada Test Plan</h3>
           <div class="grid grid-cols-2 gap-3 text-sm">
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="font-bold text-indigo-700 dark:text-indigo-300">1. Dua Himpunan Lepas</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tidak ada anggota sama; irisan menghasilkan <code class="font-mono">∅</code> dan <code class="font-mono">awal == NULL</code>.</p>
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">1. Disjoint (Lepas)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tidak punya anggota bersama; irisan menghasilkan <code class="font-mono">∅</code> dan <code class="font-mono">awal == NULL</code>.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="font-bold text-indigo-700 dark:text-indigo-300">2. Dua Himpunan Identik</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Memastikan gabungan tidak menggandakan nilai yang sama.</p>
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">2. Identik (A = B)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menguji agar gabungan tidak menggandakan nilai yang kembar.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="font-bold text-indigo-700 dark:text-indigo-300">3. Himpunan Kosong (∅)</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menguji penyalinan sisa senarai saat pasangannya kosong.</p>
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">3. Empty Set (∅)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menguji penyalinan sisa node ketika himpunan pasangannya kosong.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <div class="font-bold text-indigo-700 dark:text-indigo-300">4. Himpunan Bagian (B ⊆ A)</div>
-              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">B habis lebih dulu di tengah penelusuran A yang lebih panjang.</p>
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">4. Subset (B ⊆ A)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Himpunan bagian: B habis duluan di tengah penelusuran A.</p>
             </div>
           </div>
         </div>
@@ -794,7 +794,7 @@ Simpul *p = s.awal;
         <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
           <h3 class="text-lg font-extrabold text-white">Sifat Aljabar sebagai Acuan Uji Cepat</h3>
           <p class="text-xs sm:text-sm text-slate-300">
-            Keluaran harapan tidak selalu harus dihitung dengan tangan. Identitas ini berlaku untuk sembarang himpunan A dan B:
+            Expected output (keluaran harapan) tidak selalu perlu dihitung manual. Identitas ini selalu benar untuk himpunan A dan B apa pun:
           </p>
           <div class="grid grid-cols-2 gap-2.5 font-mono text-xs sm:text-sm text-amber-300 bg-slate-950 p-4 rounded-xl border border-slate-800">
             <div>A ∩ A = A</div>
@@ -807,7 +807,7 @@ Simpul *p = s.awal;
             <div class="text-cyan-300">B ⊆ A ⇒ B &#92; A = ∅</div>
           </div>
           <p class="text-xs text-slate-400">
-            Berkas <code class="text-indigo-300">uji_mandiri.cpp</code> berisi 20 kasus uji otomatis hingga pengecekan <code class="text-emerald-300">cacahNew == cacahDelete</code> pada uji ke-20.
+            Berkas <code class="text-indigo-300">uji_mandiri.cpp</code> berisi 20 test case otomatis termasuk pengecekan <code class="text-emerald-300">cacahNew == cacahDelete</code> pada uji ke-20.
           </p>
         </div>
       </div>
@@ -819,10 +819,10 @@ Simpul *p = s.awal;
           Analisis Biaya &amp; Tantangan (+5 Poin)
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
-          Perbandingan 3 Representasi &amp; Masalah O((m + n)²)
+          Komparasi 3 Representasi &amp; Masalah O((m + n)²)
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Ketiga representasi menyimpan himpunan yang sama persis, hanya ongkos waktunya saja yang berbeda.
+          Ketiga representasi menyimpan himpunan yang sama persis, hanya <b>time complexity</b> (biaya waktu) tiap operasinya yang berbeda.
         </p>
       </div>
 
@@ -831,21 +831,21 @@ Simpul *p = s.awal;
           <thead>
             <tr class="border-b-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
               <th class="py-2 px-3">Operasi</th>
-              <th class="py-2 px-3">Array Tak Terurut</th>
-              <th class="py-2 px-3">Array Terurut</th>
-              <th class="py-2 px-3 text-indigo-700 dark:text-indigo-400">Senarai Terurut (Modul Ini)</th>
+              <th class="py-2 px-3">Unsorted Array</th>
+              <th class="py-2 px-3">Sorted Array</th>
+              <th class="py-2 px-3 text-indigo-700 dark:text-indigo-400">Sorted Linked List (Modul Ini)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
             <tr>
               <td class="py-2.5 px-3 font-sans font-bold">anggota(S, x)</td>
               <td class="py-2.5 px-3">O(n)</td>
-              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(log n) biner</td>
-              <td class="py-2.5 px-3">O(n) (berhenti lebih awal)</td>
+              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(log n) binary search</td>
+              <td class="py-2.5 px-3">O(n) (early exit)</td>
             </tr>
             <tr>
               <td class="py-2.5 px-3 font-sans font-bold">sisip(S, x)</td>
-              <td class="py-2.5 px-3">O(n) cek kembar</td>
+              <td class="py-2.5 px-3">O(n) cek duplikat</td>
               <td class="py-2.5 px-3">O(n) geser elemen</td>
               <td class="py-2.5 px-3">O(n) cari posisi, ubah pointer</td>
             </tr>
@@ -859,7 +859,7 @@ Simpul *p = s.awal;
               <td class="py-2.5 px-3 font-sans font-bold">gabungan / irisan / selisih</td>
               <td class="py-2.5 px-3 text-rose-700 dark:text-rose-400">O(m * n)</td>
               <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(m + n)</td>
-              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(m + n) dengan ekor</td>
+              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(m + n) dengan tail pointer</td>
             </tr>
           </tbody>
         </table>
@@ -871,10 +871,10 @@ Simpul *p = s.awal;
           <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 font-bold">Bonus +5</span>
         </div>
         <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-          Jika <code class="font-mono">gabungan</code>, <code class="font-mono">irisan</code>, dan <code class="font-mono">selisih</code> memanggil <code class="font-mono">sisip(H, val)</code>, setiap pengisian berjalan ulang dari <code class="font-mono">H.awal</code> sampai ujung kanan. Untuk k elemen hasil, total langkahnya menjadi 1 + 2 + ... + k = <b>O((m + n)²)</b>.
+          Jika <code class="font-mono">gabungan</code>, <code class="font-mono">irisan</code>, dan <code class="font-mono">selisih</code> memanggil <code class="font-mono">sisip(H, val)</code>, tiap penambahan baru berjalan ulang dari <code class="font-mono">H.awal</code> sampai ujung kanan. Untuk k elemen hasil, total langkahnya membengkak menjadi 1 + 2 + ... + k = <b>O((m + n)²)</b>.
         </p>
         <p class="text-sm text-slate-800 dark:text-slate-200">
-          <b>Arah Tantangan:</b> Pakai satu penunjuk <code class="font-mono font-bold">ekor</code> di H untuk menyambungkan simpul hasil langsung di belakang dalam O(1), lalu jelaskan di laporan mengapa cara ekor sah di sini sedangkan pada <code class="font-mono">sisip</code> biasa tempatnya harus dicari dulu.
+          <b>Arah Tantangan:</b> Pakai satu <b>tail pointer</b> (<code class="font-mono font-bold">ekor</code>, penunjuk node paling belakang) pada H untuk menyambung node baru langsung di akhir dalam O(1), lalu jelaskan di laporan mengapa cara ini aman dilakukan di sini sedangkan pada <code class="font-mono">sisip</code> biasa posisinya wajib dicari dulu.
         </p>
       </div>
     </div>
@@ -885,10 +885,10 @@ Simpul *p = s.awal;
           Tugas 4 • Penerapan pada penyaringan.cpp
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1.5">
-          Penyaringan Data Akademik &amp; Pemeriksaan Kewarasan
+          Penyaringan Data Akademik &amp; Sanity Check Data
         </h2>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
-          Kerjakan di <code class="font-mono">penyaringan.cpp</code> dengan meng-include <code class="font-mono">himpunan.h</code> yang sama dari Tugas 1–3. Jangan menyalin ulang fungsinya ke berkas ini.
+          Kerjakan di <code class="font-mono">penyaringan.cpp</code> memakai <code class="font-mono">himpunan.h</code> dari Tugas 1–3. Jangan menyalin ulang implementasi fungsi ke berkas ini.
         </p>
       </div>
 
@@ -910,7 +910,7 @@ Simpul *p = s.awal;
             </div>
           </div>
           <p class="text-xs text-slate-400">
-            Data array NIM di atas berkas tidak boleh diubah. Gunakan satu himpunan hasil <code class="text-slate-200">H</code> yang dipakai berulang lalu bebaskan semuanya di akhir.
+            Array NIM di atas berkas tidak boleh diubah. Gunakan satu himpunan hasil <code class="text-slate-200">H</code> bergantian lalu bebaskan semuanya di akhir.
           </p>
         </div>
 
@@ -933,7 +933,7 @@ Simpul *p = s.awal;
               <b class="font-mono text-indigo-700 dark:text-indigo-300">4.e</b> Berapa mahasiswa berbeda yang terlibat seluruhnya (terdaftar maupun mengulang)?
             </div>
             <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-slate-800 dark:text-amber-100">
-              <b class="font-mono text-amber-800 dark:text-amber-300">4.f Kewarasan Data:</b> Hitung "mengulang tetapi tidak terdaftar semester ini". Tulis perkiraan hasil Anda di laporan <b>sebelum</b> program dijalankan, lalu jelaskan jika hasilnya berbeda.
+              <b class="font-mono text-amber-800 dark:text-amber-300">4.f Sanity Check Data</b> (pemeriksaan kewajaran/konsistensi data): hitung "mengulang tetapi tidak terdaftar semester ini". Tulis perkiraan hasil Anda <b>sebelum</b> run, lalu jelaskan jika ada kejanggalan.
             </div>
             <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <b class="font-mono text-indigo-700 dark:text-indigo-300">4.g</b> Bebaskan seluruh himpunan dan cetak <code class="font-mono">cacahNew</code> serta <code class="font-mono">cacahDelete</code>.
@@ -952,14 +952,14 @@ Simpul *p = s.awal;
           Peta Berkas, Standar Kompilasi &amp; Hal yang Membatalkan Nilai
         </h2>
         <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
-          Kerjakan berurutan per tugas lalu jalankan penguji mandiri setiap selesai satu bagian supaya bug mudah dilacak.
+          Kerjakan berurutan per tugas lalu jalankan test runner mandiri tiap kali selesai satu fungsi supaya bug cepat ketahuan.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
         <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
           <div class="text-xs font-mono font-bold text-emerald-300">Perintah Kompilasi Resmi (Wajib Bersih Warning)</div>
-          <pre class="text-xs sm:text-sm text-slate-100 bg-slate-950 p-3.5 rounded-xl border border-slate-800 overflow-x-auto"><code><span class="text-slate-400"># Uji Tugas 1 - 3 dan Tantangan (20 kasus uji)</span>
+          <pre class="text-xs sm:text-sm text-slate-100 bg-slate-950 p-3.5 rounded-xl border border-slate-800 overflow-x-auto"><code><span class="text-slate-400"># Uji Tugas 1 - 3 dan Tantangan (20 test case)</span>
 g++ -std=c++17 -Wall -Wextra uji_mandiri.cpp -o uji &amp;&amp; ./uji
 
 <span class="text-slate-400"># Uji Tugas 4 (penyaringan data akademik)</span>
@@ -967,7 +967,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           <div class="space-y-1.5 text-xs text-slate-300">
             <div><code class="text-indigo-300">himpunan.h</code> : berkas yang diisi untuk Tugas 1–3 dan Tantangan.</div>
             <div><code class="text-indigo-300">penyaringan.cpp</code> : berkas yang diisi untuk Tugas 4.</div>
-            <div><code class="text-rose-300">uji_mandiri.cpp</code> : penguji mandiri 20 kasus uji, dilarang diubah.</div>
+            <div><code class="text-rose-300">uji_mandiri.cpp</code> : test runner 20 kasus uji, dilarang diubah.</div>
           </div>
         </div>
 
@@ -978,10 +978,10 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
               Memakai <code class="font-mono">class</code>, method, constructor, destructor, <code class="font-mono">template</code>, atau pustaka STL di berkas mana pun membatalkan penilaian.
             </div>
             <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
-              Mengubah <code class="font-mono">uji_mandiri.cpp</code> agar uji tampak lulus, atau menyalin pekerjaan mahasiswa lain, langsung mendapat nilai 0.
+              Mengubah <code class="font-mono">uji_mandiri.cpp</code> agar uji tampak lulus, atau menyalin pekerjaan mahasiswa lain, mendapat nilai 0.
             </div>
             <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-amber-100">
-              Kebocoran memori pada uji ke-20 (<code class="font-mono">cacahNew != cacahDelete</code>) maupun warning saat kompilasi dengan <code class="font-mono">-Wall -Wextra</code> akan mengurangi nilai tugas terkait.
+              Memory leak pada uji ke-20 (<code class="font-mono">cacahNew != cacahDelete</code>) maupun warning kompilator saat flag <code class="font-mono">-Wall -Wextra</code> mengurangi nilai tugas terkait.
             </div>
           </div>
         </div>
@@ -1008,15 +1008,15 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span>Berkas <code class="font-mono">penyaringan.cpp</code> yang sudah diisi dan bersih dari warning kompilator.</span>
+              <span>Berkas <code class="font-mono">penyaringan.cpp</code> yang sudah diisi dan bebas compiler warning.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span>Tangkapan layar keluaran lengkap <code class="font-mono">./uji</code> dan <code class="font-mono">./saring</code>.</span>
+              <span>Screenshot keluaran lengkap <code class="font-mono">./uji</code> dan <code class="font-mono">./saring</code>.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-              <span>Laporan singkat 1 halaman: jawaban pertanyaan Tugas 4, perkiraan hasil butir kewarasan data sebelum run, penjelasan Tantangan (bila dikerjakan), dan 1 paragraf tentang kesalahan yang paling lama Anda cari beserta cara menemukannya.</span>
+              <span>Laporan singkat 1 halaman: jawaban pertanyaan Tugas 4, perkiraan hasil sanity check data sebelum run, penjelasan Tantangan (bila dikerjakan), dan 1 paragraf tentang bug yang paling lama dicari beserta cara menemukannya.</span>
             </li>
           </ul>
         </div>
@@ -1034,17 +1034,17 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
               <tr>
                 <td class="py-2 font-mono font-bold">Tugas 1</td>
-                <td class="py-2">Kasus uji 1–4 LULUS, penelusuran &amp; pembebasan benar</td>
+                <td class="py-2">Kasus uji 1–4 LULUS, traversal &amp; dealokasi benar</td>
                 <td class="py-2 text-right font-mono font-bold">8</td>
               </tr>
               <tr>
                 <td class="py-2 font-mono font-bold">Tugas 2</td>
-                <td class="py-2">Kasus uji 5–11 LULUS, kasus awal &amp; nilai kembali benar</td>
+                <td class="py-2">Kasus uji 5–11 LULUS, edge case awal &amp; return bool benar</td>
                 <td class="py-2 text-right font-mono font-bold">12</td>
               </tr>
               <tr>
                 <td class="py-2 font-mono font-bold">Tugas 3</td>
-                <td class="py-2">Kasus uji 12–19 LULUS, sisa senarai &amp; A/B utuh</td>
+                <td class="py-2">Kasus uji 12–19 LULUS, sisa list &amp; A/B tidak berubah</td>
                 <td class="py-2 text-right font-mono font-bold">14</td>
               </tr>
               <tr>
@@ -1054,13 +1054,13 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
               </tr>
               <tr>
                 <td class="py-2 font-mono font-bold text-amber-600 dark:text-amber-400">Tantangan</td>
-                <td class="py-2">Operasi antar-himpunan kembali O(m + n) &amp; 20 uji LULUS</td>
+                <td class="py-2">Operasi himpunan kembali O(m + n) &amp; 20 uji LULUS</td>
                 <td class="py-2 text-right font-mono font-bold text-amber-600 dark:text-amber-400">+5</td>
               </tr>
             </tbody>
           </table>
           <div class="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200">
-            Uji ke-20 memeriksa keseimbangan <code class="font-mono">cacahNew == cacahDelete</code>. Pastikan nol kebocoran memori sebelum mengarsipkan berkas.
+            Uji ke-20 memeriksa allocation balance (<code class="font-mono">cacahNew == cacahDelete</code>). Pastikan nol memory leak sebelum mengumpulkan berkas.
           </div>
         </div>
       </div>
@@ -1106,7 +1106,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
     // ==========================================
     // NAVIGASI SLIDE & KONTROL TEMA / FULLSCREEN
     // ==========================================
-    const slideTitles = ["Cover: Modul 9 (Pekan 10) - ADT Set & Operasi Himpunan", "Mengapa Butuh Himpunan & Dua Sifat Dasar ADT Set", "Representasi Memori: Simpul, Himpunan & Aturan Prosedural", "Tugas 1: Penelusuran, Early Exit & Pembebasan Aman", "Tugas 2: Pola Dua Penunjuk (p & sebelum) pada sisip & hapus", "Simulator 1 (GSAP): sisip, hapus & Jebakan Simpul Pertama", "Tugas 3: Operasi Antar-Himpunan dengan Dua Penunjuk (i & j)", "Sisa Senarai, Pembersihan H & Kontrak Pemanggil", "Simulator 2 (GSAP): Gabungan, Irisan, Selisih & Kasus Batas", "Sifat Aljabar & Rencana Uji Mandiri (20 Kasus Uji)", "Neraca Ongkos 3 Representasi & Tantangan Penunjuk Ekor", "Tugas 4: Briefing Penyaringan Data Akademik", "Alur Kerja, Kompilasi Resmi & Kesalahan yang Dihindari", "Checklist Pengumpulan & Bobot Penilaian"];
+    const slideTitles = ["Cover: Modul 9 (Pekan 10) - ADT Set & Operasi Himpunan", "Mengapa Butuh Set & Dua Sifat Dasar ADT Set", "Representasi Memori: Node, Linked List Terurut & C++ Prosedural", "Tugas 1: Traversal, Early Exit & Dealokasi Aman", "Tugas 2: Pola Two-Pointer (p & sebelum) pada sisip & hapus", "Simulator 1 (GSAP): sisip, hapus & Edge Case Node Pertama", "Tugas 3: Operasi Set dengan Two-Pointer (i & j)", "Tail Sisa List, Pembersihan H & Kontrak Pemanggil", "Simulator 2 (GSAP): Union, Intersection, Difference & Edge Case", "Sifat Aljabar & Test Plan Edge Case (20 Kasus Uji)", "Analisis Biaya 3 Representasi & Tantangan Tail Pointer", "Tugas 4: Penyaringan Data Akademik & Sanity Check Data", "Workflow, Standar Kompilasi & Pelanggaran Nilai", "Checklist Pengumpulan & Rubrik Penilaian"];
     const totalSlides = slideTitles.length;
     let currentSlide = 0;
 
@@ -1424,7 +1424,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
       let allocText = "Alloc: 4 | Del: 0";
       let phaseText = "Siap";
       let codeText = "// Pilih operasi sisip(s, x) atau hapus(s, x)";
-      let narrText = "Himpunan awal berisi {3, 7, 12, 18}. Penunjuk s.awal menunjuk simpul terkecil (3).";
+      let narrText = "Himpunan awal berisi {3, 7, 12, 18}. Pointer s.awal menunjuk node terkecil (3).";
 
       if (plan.op === "idle") {
         for (let i = 0; i < N - 1; i++) {
@@ -1445,14 +1445,14 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
 
         if (plan.op === "sisip") {
           if (p < 0.42) {
-            phaseText = "1. Telusuri Posisi";
+            phaseText = "1. Traversal";
             codeText = `while (p != NULL && p->nilai < ${plan.x}) { sebelum = p; p = p->berikut; }`;
-            narrText = `Menelusuri dengan p dan sebelum mencari tempat nilai ${plan.x}.`;
+            narrText = `Menjalankan traversal dengan p dan sebelum mencari posisi nilai ${plan.x}.`;
           } else if (plan.foundExact) {
             phaseText = "2. Duplikat Ditolak";
             codeText = `if (p != NULL && p->nilai == ${plan.x}) return false;`;
             retText = "false";
-            narrText = `Nilai ${plan.x} sudah ada di himpunan. Tidak ada alokasi simpul baru; himpunan tidak berubah.`;
+            narrText = `Nilai ${plan.x} sudah ada di himpunan. Tidak ada alokasi node baru; isi set tetap sama.`;
           } else {
             const gapT = clamp01((p - 0.42) / 0.14);
             const spawnT = clamp01((p - 0.56) / 0.14);
@@ -1474,14 +1474,14 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
               phaseText = "3. simpulBaru(x)";
               allocText = "Alloc: 5 | Del: 0";
               codeText = `Simpul *baru = simpulBaru(${plan.x}); baru->berikut = p;`;
-              narrText = `Memesan 1 simpul baru (${plan.x}) dan mengarahkan baru->berikut ke simpul p.`;
+              narrText = `Mengalokasikan 1 node baru (${plan.x}) di heap dan mengarahkan baru->berikut ke node p.`;
             } else if (p < 0.86) {
               phaseText = stop === 0 ? "4. Ubah s.awal" : "4. Sambung sebelum->berikut";
               allocText = "Alloc: 5 | Del: 0";
-              codeText = stop === 0 ? "s.awal = baru; // kasus sebelum == NULL!" : "sebelum->berikut = baru;";
+              codeText = stop === 0 ? "s.awal = baru; // edge case sebelum == NULL!" : "sebelum->berikut = baru;";
               narrText = stop === 0
-                ? `Karena sebelum == NULL, medan s.awal ikut berpindah ke simpul baru (${plan.x}).`
-                : `Penunjuk sebelum (${plan.nodes[stop-1]}) sekarang menunjuk ke simpul baru (${plan.x}).`;
+                ? `Karena sebelum == NULL, head pointer s.awal ikut berpindah ke node baru (${plan.x}).`
+                : `Pointer sebelum (${plan.nodes[stop-1]}) sekarang menunjuk ke node baru (${plan.x}).`;
             } else {
               phaseText = "5. Selesai";
               allocText = "Alloc: 5 | Del: 0";
@@ -1489,7 +1489,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
               nText = String(N + 1);
               retText = "true";
               codeText = "s.n++; return true;";
-              narrText = `Penyisipan selesai. Himpunan tetap terurut menaik dengan cacah anggota ${N + 1}.`;
+              narrText = `Penyisipan selesai. Linked list tetap terurut menaik dengan size ${N + 1}.`;
             }
 
             for (let i = 0; i < N - 1; i++) {
@@ -1529,9 +1529,9 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           }
         } else if (plan.op === "hapus") {
           if (p < 0.42) {
-            phaseText = "1. Telusuri Target";
+            phaseText = "1. Traversal Target";
             codeText = `while (p != NULL && p->nilai < ${plan.x}) { sebelum = p; p = p->berikut; }`;
-            narrText = `Mencari simpul bernilai ${plan.x} sambil menjaga penunjuk sebelum di belakang p.`;
+            narrText = `Mencari node bernilai ${plan.x} sambil menjaga pointer sebelum di belakang p.`;
             for (let i = 0; i < N - 1; i++) {
               wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
             }
@@ -1539,7 +1539,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
             phaseText = "2. Tidak Ditemukan";
             retText = "false";
             codeText = `if (p == NULL || p->nilai != ${plan.x}) return false;`;
-            narrText = `Nilai ${plan.x} tidak ada dalam himpunan. Berhenti dini dan mengembalikan false.`;
+            narrText = `Nilai ${plan.x} tidak ada di dalam set. Early exit dan return false.`;
             for (let i = 0; i < N - 1; i++) {
               wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
             }
@@ -1558,27 +1558,27 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
 
             if (p < 0.58) {
               phaseText = "2. Target Ditemukan";
-              codeText = `// p menunjuk ${plan.x}`;
-              narrText = `Simpul ${plan.x} ditemukan. Siapkan penautan pintas sebelum melepas simpul.`;
+              codeText = `// p menunjuk node ${plan.x}`;
+              narrText = `Node ${plan.x} ditemukan. Siapkan pemutusan rantai sebelum dealokasi.`;
             } else if (p < 0.76) {
-              phaseText = stop === 0 ? "3. Geser s.awal" : "3. Pintas rantai";
+              phaseText = stop === 0 ? "3. Geser s.awal" : "3. Bypass Pointer";
               codeText = stop === 0 ? "s.awal = p->berikut;" : "sebelum->berikut = p->berikut;";
               narrText = stop === 0
-                ? "Karena simpul pertama yang dihapus (sebelum == NULL), s.awal digeser ke simpul kedua."
-                : `Penunjuk sebelum (${plan.nodes[stop-1]}) diarahkan melompati p ke ${stop+1 < N ? plan.nodes[stop+1] : "NULL"}.`;
+                ? "Karena node pertama yang dihapus (sebelum == NULL), head pointer s.awal digeser ke node kedua."
+                : `Pointer sebelum (${plan.nodes[stop-1]}) dilewatkan langsung ke ${stop+1 < N ? plan.nodes[stop+1] : "NULL"}.`;
             } else if (p < 0.90) {
               phaseText = "4. bebaskanSimpul(p)";
               allocText = "Alloc: 4 | Del: 1";
               codeText = "bebaskanSimpul(p); s.n--;";
-              narrText = "Simpul dilepas lalu dibebaskan agar tidak ada memory leak.";
+              narrText = "Node dilepas lalu didealokasikan agar tidak terjadi memory leak.";
             } else {
               phaseText = "5. Selesai";
               allocText = "Alloc: 4 | Del: 1";
               awalText = stop === 0 ? (plan.nodes[1] !== undefined ? String(plan.nodes[1]) : "NULL") : String(plan.nodes[0]);
               nText = String(N - 1);
               retText = "true";
-              codeText = "return true; // Himpunan berubah";
-              narrText = `Penghapusan selesai. Cukup 1 kali dealokasi dan cacah menjadi ${N - 1}.`;
+              codeText = "return true; // Set berubah";
+              narrText = `Penghapusan selesai. Dealokasi seimbang dan size himpunan menjadi ${N - 1}.`;
             }
 
             for (let i = 0; i < N - 1; i++) {
@@ -1602,13 +1602,13 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
 
           if (p < 0.48) {
             phaseText = "1. Berhenti di Awal";
-            codeText = "sebelum = NULL; p = s.awal; // 1 < 3, loop tidak jalan";
-            narrText = "Karena x=1 lebih kecil dari 3, loop berhenti di iterasi 0. Penunjuk sebelum masih bernilai NULL.";
+            codeText = "sebelum = NULL; p = s.awal; // 1 < 3, loop berhenti";
+            narrText = "Karena x=1 lebih kecil dari 3, loop tidak berputar. Pointer sebelum masih bernilai NULL.";
           } else {
             phaseText = "CRASH: Segfault!";
             retText = "SIGSEGV";
-            codeText = "sebelum->berikut = baru; // BUG: sebelum adalah NULL!";
-            narrText = "Bahaya dereference NULL: menulis ke sebelum->berikut saat sebelum == NULL langsung mematikan program!";
+            codeText = "sebelum->berikut = baru; // BUG: dereference NULL!";
+            narrText = "Null pointer dereference (mengakses field dari NULL) memicu Segmentation Fault dan mematikan program!";
             ptrHtml += `
               <g transform="translate(55, ${SIM1_BASE_Y})">
                 <rect x="-42" y="-22" width="84" height="44" rx="10" fill="#450a0a" stroke="#f43f5e" stroke-width="2.5" />
@@ -1662,7 +1662,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
     }
 
     // ==========================================
-    // SIMULATOR 2: DUA PENUNJUK (PURE TRACE f(p))
+    // SIMULATOR 2: TWO-POINTER (PURE TRACE f(p))
     // ==========================================
     const SIM2_PRESETS = {
       normal:   { A: [1, 3, 5, 9],    B: [3, 4, 5],       sorted: true },
@@ -1692,7 +1692,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
       frames.push({
         i, j, H: H.slice(),
         rule: "Inisialisasi",
-        narr: `Mulai penelusuran serempak: i di awal A (${A.length} elemen), j di awal B (${B.length} elemen).`
+        narr: `Mulai two-pointer: pointer i di awal A (${A.length} elemen), pointer j di awal B (${B.length} elemen).`
       });
 
       while (i < A.length && j < B.length) {
@@ -1735,7 +1735,7 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           const av = A[i];
           H.push(av);
           i++;
-          frames.push({ i, j, H: H.slice(), rule: "Salin sisa A", narr: `B sudah habis. Menyalin sisa A (${av}) ke hasil H.` });
+          frames.push({ i, j, H: H.slice(), rule: "Salin sisa A", narr: `List B habis. Menyalin sisa node A (${av}) ke hasil H.` });
         }
       }
       if (mode === "gabungan") {
@@ -1743,13 +1743,13 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
           const bv = B[j];
           H.push(bv);
           j++;
-          frames.push({ i, j, H: H.slice(), rule: "Salin sisa B", narr: `A sudah habis. Menyalin sisa B (${bv}) ke hasil H.` });
+          frames.push({ i, j, H: H.slice(), rule: "Salin sisa B", narr: `List A habis. Menyalin sisa node B (${bv}) ke hasil H.` });
         }
       }
 
       const lastNarr = preset.sorted
-        ? `Selesai! Himpunan hasil H berisi {${H.join(", ")}} (cacah ${H.length}).`
-        : `PERINGATAN: Karena A tidak terurut, hasil menjadi {${H.join(", ")}} (SALAH / melanggar sifat himpunan!).`;
+        ? `Selesai! Himpunan hasil H berisi {${H.join(", ")}} (size ${H.length}).`
+        : `PERINGATAN: Karena A unsorted (tidak terurut), hasil menjadi {${H.join(", ")}} (SALAH / melanggar sifat Set!).`;
       frames.push({ i, j, H: H.slice(), rule: preset.sorted ? "Selesai" : "HASIL SALAH!", narr: lastNarr });
 
       return { A, B, sorted: preset.sorted, frames };
@@ -1913,10 +1913,10 @@ g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code
       const orderBadge = document.getElementById("sim2OrderBadge");
       if (sorted) {
         orderBadge.className = "px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700";
-        orderBadge.textContent = "Terurut Valid";
+        orderBadge.textContent = "Sorted Valid";
       } else {
         orderBadge.className = "px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-700 animate-pulse";
-        orderBadge.textContent = "A Tidak Terurut!";
+        orderBadge.textContent = "A Unsorted!";
       }
       document.getElementById("sim2RuleBadge").textContent = "Aturan: " + fCur.rule;
       document.getElementById("sim2Narration").textContent = fCur.narr;
