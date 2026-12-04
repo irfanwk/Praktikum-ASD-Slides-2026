@@ -16,6 +16,7 @@ Presentasi dibangun menggunakan teknologi *single-page HTML mandiri (zero build-
 | **04** | Singly Linked List (Stack vs Heap, Pointer Head, Allocation Balance) | [Buka Slide Modul 4](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_modul4_2026_asd.html) |
 | **05** | Varian Linked List: Doubly & Circular (Invarian `p->next->prev==p`, Loop `do-while`) | [Buka Slide Modul 5](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w5_varian_linked_list.html) |
 | **06** | ADT Stack & Queue (LIFO, FIFO, Array Melingkar Modulo, Tail pada Queue) | [Buka Slide Modul 6](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w6_stack_queue.html) |
+| **09 (W10)** | ADT Set & Operasi Himpunan (Senarai Berantai Terurut, Pola Dua Penunjuk, Penyaringan Data) | [Buka Slide Modul 9 (Pekan 10)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w10_adt_set.html) |
 
 ---
 

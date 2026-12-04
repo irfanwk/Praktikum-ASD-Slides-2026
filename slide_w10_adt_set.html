@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 9 (Pekan 10): ADT Set & Operasi Himpunan | Praktikum Struktur Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#eef2ff",
+              100: "#e0e7ff",
+              200: "#c7d2fe",
+              300: "#a5b4fc",
+              400: "#818cf8",
+              500: "#6366f1",
+              600: "#4f46e5",
+              700: "#4338ca",
+              800: "#3730a3",
+              900: "#312e81"
+            }
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            mono: ["Fira Code", "JetBrains Mono", "Consolas", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      user-select: none;
+    }
+    code, pre, .font-mono {
+      font-family: "Fira Code", monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.75);
+    }
+    .slide-enter {
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wire-cable {
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 h-screen w-screen overflow-hidden flex flex-col justify-between transition-colors duration-300">
+
+  <!-- TOP HEADER -->
+  <header class="h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-6 flex items-center justify-between z-30 shrink-0 select-none">
+    <div class="flex items-center space-x-3.5">
+      <a href="index.html" title="Kembali ke Portal Modul" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-amber-500 text-white flex items-center justify-center font-black text-sm shadow-lg shadow-indigo-500/25 hover:scale-105 transition">
+        M9
+      </a>
+      <div>
+        <h1 class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <span>Modul 9 (Pekan 10): ADT Set</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 border border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 font-bold">Edisi 2026</span>
+        </h1>
+        <p class="text-xs text-slate-600 dark:text-slate-400 hidden sm:block">Senarai Berantai Terurut • Dua Penunjuk • C++ Prosedural</p>
+      </div>
+    </div>
+
+    <!-- Center Slide Counter / Progress -->
+    <div class="flex items-center space-x-4">
+      <div class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-slate-200/90 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700">
+        Slide <span id="currentSlideNum" class="text-indigo-600 dark:text-indigo-400 font-extrabold">1</span> / <span id="totalSlideNum">14</span>
+      </div>
+      <div class="w-32 sm:w-56 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-400 transition-all duration-300 ease-out" style="width: 7.14%;"></div>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="flex items-center space-x-2">
+      <a href="index.html" title="Beranda Portal" class="p-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition text-xs font-bold hidden sm:inline-flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+      </a>
+      <button onclick="toggleSlideMenu()" id="btnSlideMenu" title="Daftar Slide (M)" class="p-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+      </button>
+      <button onclick="toggleTheme()" id="btnTheme" title="Ganti Tema (T)" class="p-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+        <svg id="themeIconSun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+        <svg id="themeIconMoon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+      <button onclick="toggleFullscreen()" id="btnFullscreen" title="Layar Penuh (F)" class="p-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+        <svg id="fsIconExpand" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        <svg id="fsIconCompress" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 4v6m0 0H4m6 0L3 3m10 7h6m-6 0V4m0 6l7-7"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE VIEWPORT CONTAINER -->
+  <main id="slideContainer" class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-8 lg:p-10 flex items-center justify-center relative">
+    <!-- SLIDE 1: COVER -->
+    <div class="slide slide-enter w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center py-4">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100 dark:bg-indigo-950/90 border border-indigo-300 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300 text-sm font-bold mb-6 shadow-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+        Praktikum Struktur Data (52321) • Modul 9 / Pekan 10
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+        ADT Set &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-500">Operasi Himpunan</span>
+      </h1>
+
+      <p class="text-lg sm:text-2xl text-slate-700 dark:text-slate-300 max-w-3xl mb-8 leading-relaxed font-normal">
+        Menyimpan kumpulan nilai unik di atas <b>senarai berantai terurut</b> dengan C++ prosedural, lalu mengoperasikan gabungan, irisan, dan selisih dalam satu lintasan.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full max-w-5xl mb-8 text-left">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/20 shadow-md hover:border-indigo-500/60 transition">
+          <div class="text-indigo-600 dark:text-indigo-400 font-extrabold text-xl mb-1">01. Dua Sifat Set</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Tidak ada anggota kembar, dan urutan anggota tidak punya arti di level ADT.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-violet-500/20 shadow-md hover:border-violet-500/60 transition">
+          <div class="text-violet-600 dark:text-violet-400 font-extrabold text-xl mb-1">02. Senarai Terurut</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Simpul dijaga selalu menaik supaya pencarian bisa berhenti lebih awal dan operasi antar-himpunan cukup sekali jalan.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-500/20 shadow-md hover:border-cyan-500/60 transition">
+          <div class="text-cyan-600 dark:text-cyan-400 font-extrabold text-xl mb-1">03. Dua Penunjuk</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Penunjuk <code class="font-mono">p</code> dan <code class="font-mono">sebelum</code> untuk ubah senarai; <code class="font-mono">i</code> dan <code class="font-mono">j</code> untuk menelusuri dua himpunan serempak.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500/20 shadow-md hover:border-amber-500/60 transition">
+          <div class="text-amber-600 dark:text-amber-400 font-extrabold text-xl mb-1">04. Bebas Bocor</div>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Semua simpul dibuat lewat <code class="font-mono">simpulBaru</code> dan dibebaskan lewat <code class="font-mono">bebaskanSimpul</code> sampai seimbang.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <button onclick="nextSlide()" class="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-xl shadow-indigo-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-3">
+          <span>Mulai Presentasi</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+        <span class="text-xs text-slate-600 dark:text-slate-400">Tekan <kbd class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">Space</kbd> atau <kbd class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">→</kbd> untuk lanjut</span>
+      </div>
+    </div>
+    <!-- SLIDE 2: THE WHY & DUA SIFAT HIMPUNAN -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-5">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Dasar Teori • Kontrak ADT Set
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Mengapa Butuh Himpunan, dan Apa Sifatnya?
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Jika kita menyimpan daftar NIM peserta kelas memakai list biasa, satu NIM bisa tercatat dua kali dan nomor urut pencatatannya tidak punya arti. Himpunan menyelesaikan masalah itu dari kontraknya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Dua Sifat Utama Himpunan</h3>
+          <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+            <div class="font-bold text-sm text-indigo-800 dark:text-indigo-300 mb-1">1. Tidak Ada Anggota Kembar</div>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Menyisipkan nilai yang sudah ada bukan error, tetapi tidak mengubah isi himpunan. Program wajib mengecek keberadaan nilai lebih dulu sebelum menyisipkan simpul.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800">
+            <div class="font-bold text-sm text-violet-800 dark:text-violet-300 mb-1">2. Urutan Anggota Tidak Bermakna</div>
+            <p class="text-sm text-slate-700 dark:text-slate-300">Pada himpunan tidak ada operasi "ambil elemen ke-i". Himpunan <code class="font-mono">{1, 3, 9}</code> dianggap sama dengan <code class="font-mono">{9, 1, 3}</code> karena anggotanya persis sama.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Operasi Dasar &amp; Arti Kembalian bool</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Operasi ADT Set mencakup inisialisasi, cek anggota, sisip, hapus, cacah anggota, serta operasi antar-himpunan: <b>gabungan</b> (<code class="font-mono">A ∪ B</code>), <b>irisan</b> (<code class="font-mono">A ∩ B</code>), dan <b>selisih</b> (<code class="font-mono">A &#92; B</code>).
+          </p>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-sm text-slate-800 dark:text-amber-100">
+            <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">Makna true / false pada sisip() dan hapus()</div>
+            Nilai kembali <code class="font-mono font-bold">true</code> artinya <b>himpunan berubah</b>, bukan menandakan operasinya sah. Menyisipkan nilai yang sudah ada tetap operasi sah, hanya saja mengembalikan <code class="font-mono font-bold">false</code>.
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Sifat komutatif: gabungan dan irisan berlaku bolak-balik, sedangkan selisih tidak (<code class="font-mono">A &#92; B ≠ B &#92; A</code> pada umumnya).
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-900 dark:bg-slate-900/90 border border-slate-700 text-slate-100 text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <span><b>Penerapan di Modul Ini:</b> Menyaring daftar NIM terdaftar, lulus prasyarat, dan mahasiswa mengulang.</span>
+        <span class="font-mono text-xs text-amber-300">Tanpa duplikat, mudah dicocokkan antar daftar.</span>
+      </div>
+    </div>
+    <!-- SLIDE 3: REPRESENTASI MEMORI & ATURAN PROSEDURAL -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Representasi Internal • himpunan.h
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Senarai Berantai Terurut &amp; Aturan C++ Prosedural
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Senarai selalu disimpan terurut menaik. Keterurutan ini hanya pilihan implementasi di dalam <code class="font-mono">himpunan.h</code>, jadi kode pemanggil tidak boleh bergantung padanya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-mono font-bold text-indigo-300">Struct Bawaan di himpunan.h</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">C++17 Prosedural</span>
+          </div>
+          <pre class="text-xs sm:text-sm text-slate-100 overflow-x-auto leading-relaxed"><code><span class="text-indigo-400">struct</span> Simpul {
+    <span class="text-emerald-400">int</span>    nilai;
+    Simpul *berikut;
+};
+
+<span class="text-indigo-400">struct</span> Himpunan {
+    Simpul *awal;   <span class="text-slate-400">// nilai terkecil; NULL bila kosong</span>
+    <span class="text-emerald-400">int</span>    n;       <span class="text-slate-400">// cacah anggota</span>
+};</code></pre>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 space-y-1.5">
+            <div><code class="text-amber-300">simpulBaru(nilai)</code> memesan simpul heap dan menaikkan <code class="text-emerald-300">cacahNew</code>.</div>
+            <div><code class="text-amber-300">bebaskanSimpul(p)</code> memanggil <code class="text-rose-300">delete p</code> dan menaikkan <code class="text-emerald-300">cacahDelete</code>.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Aturan Gaya &amp; Larangan Praktikum</h3>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">1.</span><span>Pakai fungsi bebas dengan acuan <code class="font-mono">Himpunan &amp;</code> untuk fungsi yang mengubah isi, dan <code class="font-mono">const Himpunan &amp;</code> untuk fungsi yang hanya membaca.</span></li>
+              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">2.</span><span>Dilarang memakai <code class="font-mono">class</code>, method, constructor, destructor, <code class="font-mono">template</code>, atau pustaka STL (<code class="font-mono">vector</code>, <code class="font-mono">set</code>, <code class="font-mono">list</code>).</span></li>
+              <li class="flex gap-2"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">3.</span><span>Jangan memakai <code class="font-mono">new</code> dan <code class="font-mono">delete</code> langsung agar pencacah alokasi tetap tepat.</span></li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-2">Susunan memori untuk Himpunan {3, 7, 12}:</div>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <div class="px-2.5 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 border border-indigo-400 text-indigo-900 dark:text-indigo-200 font-bold">awal | n=3</div>
+              <span class="text-indigo-500 font-black">-&gt;</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-bold">[ 3 | * ]</div>
+              <span class="text-cyan-500 font-black">-&gt;</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-bold">[ 7 | * ]</div>
+              <span class="text-cyan-500 font-black">-&gt;</span>
+              <div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-bold">[ 12 | NULL ]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 4: TUGAS 1 -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Tugas 1 • Penelusuran &amp; Pembebasan
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Keanggotaan Berhenti Dini &amp; Pembebasan Simpul Aman
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Senarai berantai tidak bisa melompat langsung ke simpul tengah, jadi pencarian biner tidak berlaku di sini. Namun keterurutan menaik tetap memotong pencarian yang sia-sia.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">anggota(s, x) dengan Early Exit</h3>
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold">O(n)</span>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300">
+            Mulai dari <code class="font-mono">s.awal</code> dan terus maju selama <code class="font-mono">p != NULL</code> serta <code class="font-mono">p-&gt;nilai &lt; x</code>. Begitu loop berhenti, kita cukup memeriksa apakah <code class="font-mono">p</code> masih ada dan nilainya persis <code class="font-mono">x</code>.
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed">
+            <div class="text-slate-400">// Alur konseptual (bukan kode siap salin)</div>
+            <div><span class="text-indigo-400">selama</span> p != NULL <span class="text-indigo-400">dan</span> p-&gt;nilai &lt; x:</div>
+            <div class="pl-4">p = p-&gt;berikut</div>
+            <div><span class="text-emerald-400">kembalikan</span> (p != NULL <span class="text-indigo-400">dan</span> p-&gt;nilai == x)</div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Misal mencari <code class="font-mono">5</code> di <code class="font-mono">{1, 3, 7, 12, 20}</code>: penelusuran berhenti begitu bertemu <code class="font-mono">7</code>, tanpa perlu menyentuh <code class="font-mono">12</code> maupun <code class="font-mono">20</code>.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">bebaskanHimpunan(s) Tanpa Dangling Read</h3>
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-bold">Urutan Wajib</span>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300">
+            Jangan memanggil <code class="font-mono">bebaskanSimpul(p)</code> sebelum menyimpan <code class="font-mono">p-&gt;berikut</code>. Simpul yang sudah dikembalikan ke heap tidak boleh dibaca lagi.
+          </p>
+          <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200">
+              <div class="font-bold mb-1">SALAH (Use-After-Free)</div>
+              <div>bebaskanSimpul(p);</div>
+              <div>p = p-&gt;berikut;</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
+              <div class="font-bold mb-1">BENAR (Simpan Dulu)</div>
+              <div>Simpul *lanjut = p-&gt;berikut;</div>
+              <div>bebaskanSimpul(p); p = lanjut;</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Setelah seluruh simpul dibebaskan, kembalikan wadah ke kondisi kosong: <code class="font-mono">s.awal = NULL</code> dan <code class="font-mono">s.n = 0</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <span class="font-sans font-bold text-slate-700 dark:text-slate-300">4 Fungsi yang Diisi pada Tugas 1:</span>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">void bebaskanHimpunan(Himpunan &amp;s)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">int cacah(const Himpunan &amp;s)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">bool kosong(const Himpunan &amp;s)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">bool anggota(const Himpunan &amp;s, int x)</span>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 5: TUGAS 2 -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Tugas 2 • Mutasi Senarai Terurut
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Pola Dua Penunjuk: p dan sebelum
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Pada senarai tunggal, setiap simpul hanya menunjuk ke depan. Begitu <code class="font-mono">p</code> berhenti di posisi target, kita butuh penunjuk pendamping <code class="font-mono">sebelum</code> untuk mengubah sambungan dari sebelah kiri.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
+          <h3 class="text-sm font-bold font-mono text-cyan-300">Fase Pencarian Posisi (Dipakai sisip &amp; hapus)</h3>
+          <pre class="text-xs text-slate-100 leading-relaxed"><code>Simpul *sebelum = NULL;
+Simpul *p = s.awal;
+
+<span class="text-indigo-400">while</span> (p != NULL &amp;&amp; p-&gt;nilai &lt; x) {
+    sebelum = p;
+    p = p-&gt;berikut;
+}</code></pre>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Saat loop berhenti, <code class="text-amber-300">sebelum</code> tertinggal satu langkah di kiri <code class="text-cyan-300">p</code>. Jika loop langsung berhenti di simpul pertama (atau himpunan kosong), <code class="text-rose-300">sebelum</code> tetap <code class="text-rose-300">NULL</code>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <h4 class="font-extrabold text-sm text-indigo-700 dark:text-indigo-300">Aturan sisip(s, x)</h4>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Kalau <code class="font-mono">p != NULL</code> dan <code class="font-mono">p-&gt;nilai == x</code>, nilai kembar langsung ditolak (<code class="font-mono">return false</code>) tanpa memesan simpul baru.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Bila belum ada, buat simpul lewat <code class="font-mono">simpulBaru(x)</code> dan arahkan <code class="font-mono">baru-&gt;berikut = p</code>. Jika <code class="font-mono">sebelum == NULL</code>, perbarui <code class="font-mono">s.awal = baru</code>; jika tidak, sambungkan <code class="font-mono">sebelum-&gt;berikut = baru</code>. Naikkan <code class="font-mono">s.n</code> lalu kembalikan <code class="font-mono">true</code>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <h4 class="font-extrabold text-sm text-rose-700 dark:text-rose-300">Aturan hapus(s, x)</h4>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Kalau <code class="font-mono">p == NULL</code> atau <code class="font-mono">p-&gt;nilai != x</code>, nilai tidak ada di himpunan sehingga fungsi mengembalikan <code class="font-mono">false</code>.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Jika ketemu, lepaskan <code class="font-mono">p</code> dari rantai lebih dulu: ubah <code class="font-mono">s.awal = p-&gt;berikut</code> saat <code class="font-mono">sebelum == NULL</code>, atau <code class="font-mono">sebelum-&gt;berikut = p-&gt;berikut</code>. Baru panggil <code class="font-mono">bebaskanSimpul(p)</code>, kurangi <code class="font-mono">s.n</code>, dan kembalikan <code class="font-mono">true</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-xs sm:text-sm text-slate-800 dark:text-amber-100">
+        <b>Kasus yang paling sering terlewat:</b> Menyisipkan nilai terkecil atau menghapus simpul pertama (termasuk satu-satunya anggota). Pada kedua kondisi ini, <code class="font-mono">sebelum</code> bernilai <code class="font-mono">NULL</code> dan medan <code class="font-mono">s.awal</code> ikut berubah.
+      </div>
+    </div>
+    <!-- SLIDE 6: SIMULATOR 1 (GSAP) -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-1">
+      <div class="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 border border-indigo-300 dark:border-indigo-800">
+            Simulator Interaktif 1 • GSAP 60 FPS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+            Gerakan Penunjuk p &amp; sebelum pada sisip dan hapus
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+          <button onclick="sim1SetPreset(1, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 1 (Awal)</button>
+          <button onclick="sim1SetPreset(9, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 9 (Tengah)</button>
+          <button onclick="sim1SetPreset(12, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 12 (Kembar)</button>
+          <button onclick="sim1SetPreset(3, 'hapus')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-rose-500">Hapus 3 (Awal)</button>
+          <button onclick="sim1SetPreset(25, 'sisip')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500">Sisip 25 (Akhir)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label for="sim1InputX">Nilai Target (x)</label>
+              <span id="sim1AllocBadge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-mono">Alloc: 4 | Del: 0</span>
+            </div>
+
+            <input type="number" id="sim1InputX" value="9" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="sim1PlaySisip()" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
+                Jalankan sisip(s, x)
+              </button>
+              <button onclick="sim1PlayHapus()" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition">
+                Jalankan hapus(s, x)
+              </button>
+            </div>
+
+            <button onclick="sim1PlayTrapNull()" class="w-full py-1.5 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 hover:bg-rose-100 text-rose-800 dark:text-rose-300 font-bold text-xs border border-rose-300 dark:border-rose-700 transition">
+              Simulasi Error: Lupa Cek sebelum == NULL
+            </button>
+
+            <button onclick="sim1Reset()" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 transition">
+              Reset Himpunan {3, 7, 12, 18}
+            </button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm font-mono text-xs space-y-2 text-slate-800 dark:text-slate-200">
+            <div class="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
+              <span class="font-bold">TIMELINE SCRUBBER</span>
+              <div class="flex gap-1">
+                <button onclick="sim1SetSpeed(0.5)" id="sim1Speed05" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300">0.5x</button>
+                <button onclick="sim1SetSpeed(1.0)" id="sim1Speed10" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">1x</button>
+                <button onclick="sim1SetSpeed(2.0)" id="sim1Speed20" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300">2x</button>
+              </div>
+            </div>
+
+            <input type="range" id="sim1Slider" min="0" max="100" value="0" step="0.1" oninput="sim1Scrub(this.value)" class="w-full accent-indigo-600 cursor-pointer">
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <button onclick="sim1Step(-1)" title="Mundur" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button onclick="sim1TogglePlay()" id="sim1BtnPlay" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+                  Putar
+                </button>
+                <button onclick="sim1Step(1)" title="Maju" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+              </div>
+              <button onclick="sim1Finish()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs">
+                Selesai
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col justify-between space-y-2">
+          <div class="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div class="flex items-center gap-3 text-slate-800 dark:text-slate-200 font-bold">
+              <span>s.awal: <b id="sim1AwalDisp" class="text-indigo-600 dark:text-indigo-300">3</b></span>
+              <span>s.n: <b id="sim1NDisp" class="text-slate-900 dark:text-white">4</b></span>
+              <span>Return: <b id="sim1RetDisp" class="text-emerald-600 dark:text-emerald-400">-</b></span>
+            </div>
+            <div id="sim1PhaseBadge" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-700 text-indigo-800 dark:text-indigo-300 font-bold">
+              Fase: Siap
+            </div>
+          </div>
+
+          <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs flex items-center justify-between gap-2">
+            <span class="text-slate-600 dark:text-slate-400 font-bold shrink-0">KONDISI:</span>
+            <code id="sim1CodeBadge" class="text-indigo-700 dark:text-amber-300 font-bold truncate">// Pilih operasi sisip(s, x) atau hapus(s, x)</code>
+          </div>
+
+          <div class="p-2 rounded-2xl bg-slate-950 border border-slate-300 dark:border-slate-800 shadow-xl overflow-hidden">
+            <svg id="sim1Svg" viewBox="0 0 880 250" class="w-full h-[250px] select-none">
+              <defs>
+                <marker id="s1ArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee" />
+                </marker>
+                <marker id="s1ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" />
+                </marker>
+                <marker id="s1ArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+                </marker>
+                <marker id="s1ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f43f5e" />
+                </marker>
+              </defs>
+              <g id="sim1LayerWires"></g>
+              <g id="sim1LayerNodes"></g>
+              <g id="sim1LayerFloat"></g>
+              <g id="sim1LayerPointers"></g>
+            </svg>
+          </div>
+
+          <div id="sim1Narration" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 min-h-[42px] flex items-center">
+            Himpunan awal berisi {3, 7, 12, 18}. Ubah nilai x atau klik preset di kanan atas untuk mengamati penunjuk p dan sebelum.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 7: TUGAS 3 -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Tugas 3 • Penelusuran Serempak Dua Himpunan
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Kerangka Dua Penunjuk (i dan j) dalam O(m + n)
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Penunjuk <code class="font-mono">i</code> menelusuri A dan penunjuk <code class="font-mono">j</code> menelusuri B. Keduanya cukup melangkah maju tanpa mengulang dari depan.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md overflow-x-auto mb-5">
+        <table class="w-full text-left text-xs sm:text-sm font-mono">
+          <thead>
+            <tr class="border-b-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <th class="py-2.5 px-3">Operasi</th>
+              <th class="py-2.5 px-3 text-cyan-700 dark:text-cyan-400">Saat i-&gt;nilai &lt; j-&gt;nilai</th>
+              <th class="py-2.5 px-3 text-amber-700 dark:text-amber-400">Saat j-&gt;nilai &lt; i-&gt;nilai</th>
+              <th class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400">Saat nilainya sama</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
+            <tr>
+              <td class="py-3 px-3 font-sans font-extrabold">Gabungan (A ∪ B)</td>
+              <td class="py-3 px-3">ambil i-&gt;nilai, maju i</td>
+              <td class="py-3 px-3">ambil j-&gt;nilai, maju j</td>
+              <td class="py-3 px-3">ambil satu, maju i dan j</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-sans font-extrabold">Irisan (A ∩ B)</td>
+              <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju i</td>
+              <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju j</td>
+              <td class="py-3 px-3 font-bold text-emerald-700 dark:text-emerald-400">ambil, maju i dan j</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-sans font-extrabold">Selisih (A &#92; B)</td>
+              <td class="py-3 px-3 font-bold text-cyan-700 dark:text-cyan-400">ambil i-&gt;nilai, maju i</td>
+              <td class="py-3 px-3 text-slate-500 dark:text-slate-400">maju j</td>
+              <td class="py-3 px-3 text-rose-700 dark:text-rose-400">jangan ambil, maju i dan j</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-sm text-slate-800 dark:text-indigo-100">
+          <div class="font-bold text-indigo-800 dark:text-indigo-300 mb-1">Mengapa Kita Boleh Melewati Sisa B?</div>
+          Saat <code class="font-mono">i-&gt;nilai &lt; j-&gt;nilai</code>, semua simpul di kanan <code class="font-mono">j</code> pasti bernilai lebih besar lagi. Nilai <code class="font-mono">i</code> dipastikan tidak berada di B tanpa perlu menelusuri sisa B.
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-sm text-slate-800 dark:text-rose-100">
+          <div class="font-bold text-rose-800 dark:text-rose-300 mb-1">Syarat Mutlak: Kedua Senarai Harus Terurut</div>
+          Kalau salah satu senarai tidak terurut menaik, kesimpulan tadi runtuh. Program bukan cuma melambat, hasilnya langsung salah dan bisa mencetak anggota kembar.
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 8: SISA SENARAI & KONTRAK PEMANGGIL -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Detail Kritis Tugas 3 • Batas Loop &amp; Memori
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Penanganan Sisa Senarai &amp; Kontrak Wadah Hasil H
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Perulangan utama berhenti saat <code class="font-mono">i == NULL</code> atau <code class="font-mono">j == NULL</code>. Tugas belum beres kalau senarai pasangannya masih punya simpul tersisa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-500/30 shadow-sm">
+          <div class="font-mono font-bold text-sm text-cyan-700 dark:text-cyan-400 mb-2">1. Gabungan (A ∪ B)</div>
+          <p class="text-sm text-slate-700 dark:text-slate-300">
+            Salin semua sisa simpul pada A (jika <code class="font-mono">i != NULL</code>) dan semua sisa simpul pada B (jika <code class="font-mono">j != NULL</code>) ke dalam H.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/30 shadow-sm">
+          <div class="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-2">2. Irisan (A ∩ B)</div>
+          <p class="text-sm text-slate-700 dark:text-slate-300">
+            Tidak ada sisa yang perlu disalin. Begitu salah satu himpunan habis, tidak mungkin ada nilai yang beririsan lagi.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500/30 shadow-sm">
+          <div class="font-mono font-bold text-sm text-amber-700 dark:text-amber-400 mb-2">3. Selisih (A &#92; B)</div>
+          <p class="text-sm text-slate-700 dark:text-slate-300">
+            Salin hanya sisa A (jika <code class="font-mono">i != NULL</code>), karena B sudah habis dan tidak mungkin memuat nilai sisa tersebut. Sisa B diabaikan.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Aturan Pengelolaan Memori pada H</h3>
+          <p>
+            Pada Tugas 4, variabel <code class="font-mono">H</code> dipakai berulang kali untuk pertanyaan berbeda. Panggil <code class="font-mono">bebaskanHimpunan(H)</code> di awal setiap fungsi operasi antar-himpunan agar simpul lama tidak bocor.
+          </p>
+          <p>
+            Masukan <code class="font-mono">A</code> dan <code class="font-mono">B</code> memakai <code class="font-mono">const Himpunan &amp;</code> supaya tidak berubah. Buat simpul baru untuk H alih-alih memindahkan pointer milik A atau B, lalu biarkan pemanggil membebaskan H di akhir.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-2.5">
+          <div class="text-xs font-mono font-bold text-indigo-300">Tanda Tangan Fungsi Tugas 3 di himpunan.h</div>
+          <pre class="text-xs sm:text-sm text-slate-100 leading-relaxed"><code><span class="text-indigo-400">void</span> gabungan(<span class="text-indigo-400">const</span> Himpunan &amp;A, <span class="text-indigo-400">const</span> Himpunan &amp;B, Himpunan &amp;H);
+<span class="text-indigo-400">void</span> irisan  (<span class="text-indigo-400">const</span> Himpunan &amp;A, <span class="text-indigo-400">const</span> Himpunan &amp;B, Himpunan &amp;H);
+<span class="text-indigo-400">void</span> selisih (<span class="text-indigo-400">const</span> Himpunan &amp;A, <span class="text-indigo-400">const</span> Himpunan &amp;B, Himpunan &amp;H);</code></pre>
+          <p class="text-xs text-slate-400">
+            Cek juga kasus ketika A dan B menunjuk objek sama (misal <code class="font-mono">irisan(A, A, H)</code>) atau salah satunya kosong.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 9: SIMULATOR 2 (GSAP) -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-1">
+      <div class="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 border border-indigo-300 dark:border-indigo-800">
+            Simulator Interaktif 2 • GSAP 60 FPS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+            Dua Penunjuk (i dan j) &amp; Kasus Batas Antar-Himpunan
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="sim2PresetSelect" class="text-xs font-bold text-slate-700 dark:text-slate-300">Skenario:</label>
+          <select id="sim2PresetSelect" onchange="sim2ChangePreset(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="normal" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Normal: A={1,3,5,9}, B={3,4,5}</option>
+            <option value="lepas" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Lepas: A={1,3,5}, B={2,4,6}</option>
+            <option value="identik" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Identik: A={1,3,5}, B={1,3,5}</option>
+            <option value="kosong" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Kosong: A={1,3,5}, B={}</option>
+            <option value="bagian" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Bagian: A={1,3,5,7,9}, B={3,7}</option>
+            <option value="unsorted" class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Counter-Example: A Tidak Terurut {5,1,9}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">Pilih Operasi Himpunan</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="sim2Play('gabungan')" class="py-2 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
+                Gabungan (A ∪ B)
+              </button>
+              <button onclick="sim2Play('irisan')" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+                Irisan (A ∩ B)
+              </button>
+              <button onclick="sim2Play('selisihAB')" class="py-2 px-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-sm transition">
+                Selisih (A &#92; B)
+              </button>
+              <button onclick="sim2Play('selisihBA')" class="py-2 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition">
+                Selisih (B &#92; A)
+              </button>
+            </div>
+            <button onclick="sim2Reset()" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 transition">
+              Reset Posisi i dan j
+            </button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm font-mono text-xs space-y-2 text-slate-800 dark:text-slate-200">
+            <div class="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400">
+              <span class="font-bold">TIMELINE SCRUBBER</span>
+              <div class="flex gap-1">
+                <button onclick="sim2SetSpeed(0.5)" id="sim2Speed05" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300">0.5x</button>
+                <button onclick="sim2SetSpeed(1.0)" id="sim2Speed10" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">1x</button>
+                <button onclick="sim2SetSpeed(2.0)" id="sim2Speed20" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300">2x</button>
+              </div>
+            </div>
+
+            <input type="range" id="sim2Slider" min="0" max="100" value="0" step="0.1" oninput="sim2Scrub(this.value)" class="w-full accent-indigo-600 cursor-pointer">
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <button onclick="sim2Step(-1)" title="Mundur" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button onclick="sim2TogglePlay()" id="sim2BtnPlay" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+                  Putar
+                </button>
+                <button onclick="sim2Step(1)" title="Maju" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+              </div>
+              <button onclick="sim2Finish()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs">
+                Selesai
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col justify-between space-y-2">
+          <div class="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div class="flex items-center gap-3 text-slate-800 dark:text-slate-200 font-bold">
+              <span>Langkah: <b id="sim2StepDisp" class="text-indigo-600 dark:text-indigo-300">0</b></span>
+              <span>Hasil H.n: <b id="sim2HCountDisp" class="text-emerald-600 dark:text-emerald-400">0</b></span>
+              <span id="sim2OrderBadge" class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">Terurut Valid</span>
+            </div>
+            <div id="sim2RuleBadge" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-700 text-indigo-800 dark:text-indigo-300 font-bold">
+              Aturan: Siap
+            </div>
+          </div>
+
+          <div class="p-2 rounded-2xl bg-slate-950 border border-slate-300 dark:border-slate-800 shadow-xl overflow-hidden">
+            <svg id="sim2Svg" viewBox="0 0 880 280" class="w-full h-[270px] select-none">
+              <defs>
+                <marker id="s2ArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22d3ee" />
+                </marker>
+                <marker id="s2ArrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc" />
+                </marker>
+              </defs>
+              <g id="sim2LayerA"></g>
+              <g id="sim2LayerB"></g>
+              <g id="sim2LayerH"></g>
+              <g id="sim2LayerCursors"></g>
+            </svg>
+          </div>
+
+          <div id="sim2Narration" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 min-h-[42px] flex items-center">
+            Pilih skenario batas atau klik salah satu operasi himpunan untuk menjalankan dua penunjuk i dan j.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 10: SIFAT ALJABAR & RENCANA UJI -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Verifikasi &amp; Pengujian • uji_mandiri.cpp
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Kasus Batas Hubungan Dua Himpunan &amp; Sifat Aljabar
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Pada himpunan, kasus batas tidak berhenti di himpunan kosong atau satu anggota, tetapi juga mencakup cara dua himpunan saling berhubungan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">4 Kasus Batas Wajib pada Rencana Uji</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">1. Dua Himpunan Lepas</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tidak ada anggota sama; irisan menghasilkan <code class="font-mono">∅</code> dan <code class="font-mono">awal == NULL</code>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">2. Dua Himpunan Identik</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Memastikan gabungan tidak menggandakan nilai yang sama.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">3. Himpunan Kosong (∅)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Menguji penyalinan sisa senarai saat pasangannya kosong.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-indigo-700 dark:text-indigo-300">4. Himpunan Bagian (B ⊆ A)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">B habis lebih dulu di tengah penelusuran A yang lebih panjang.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
+          <h3 class="text-lg font-extrabold text-white">Sifat Aljabar sebagai Acuan Uji Cepat</h3>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Keluaran harapan tidak selalu harus dihitung dengan tangan. Identitas ini berlaku untuk sembarang himpunan A dan B:
+          </p>
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs sm:text-sm text-amber-300 bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <div>A ∩ A = A</div>
+            <div>A ∪ ∅ = A</div>
+            <div>A ∩ ∅ = ∅</div>
+            <div>A &#92; A = ∅</div>
+            <div>A &#92; ∅ = A</div>
+            <div class="text-cyan-300">B ⊆ A ⇒ A ∩ B = B</div>
+            <div class="text-cyan-300">B ⊆ A ⇒ A ∪ B = A</div>
+            <div class="text-cyan-300">B ⊆ A ⇒ B &#92; A = ∅</div>
+          </div>
+          <p class="text-xs text-slate-400">
+            Berkas <code class="text-indigo-300">uji_mandiri.cpp</code> berisi 20 kasus uji otomatis hingga pengecekan <code class="text-emerald-300">cacahNew == cacahDelete</code> pada uji ke-20.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 11: NERACA ONGKOS & TANTANGAN -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Analisis Biaya &amp; Tantangan (+5 Poin)
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Perbandingan 3 Representasi &amp; Masalah O((m + n)²)
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Ketiga representasi menyimpan himpunan yang sama persis, hanya ongkos waktunya saja yang berbeda.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md overflow-x-auto mb-5">
+        <table class="w-full text-left text-xs sm:text-sm font-mono">
+          <thead>
+            <tr class="border-b-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              <th class="py-2 px-3">Operasi</th>
+              <th class="py-2 px-3">Array Tak Terurut</th>
+              <th class="py-2 px-3">Array Terurut</th>
+              <th class="py-2 px-3 text-indigo-700 dark:text-indigo-400">Senarai Terurut (Modul Ini)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
+            <tr>
+              <td class="py-2.5 px-3 font-sans font-bold">anggota(S, x)</td>
+              <td class="py-2.5 px-3">O(n)</td>
+              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(log n) biner</td>
+              <td class="py-2.5 px-3">O(n) (berhenti lebih awal)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-sans font-bold">sisip(S, x)</td>
+              <td class="py-2.5 px-3">O(n) cek kembar</td>
+              <td class="py-2.5 px-3">O(n) geser elemen</td>
+              <td class="py-2.5 px-3">O(n) cari posisi, ubah pointer</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-sans font-bold">hapus(S, x)</td>
+              <td class="py-2.5 px-3">O(n)</td>
+              <td class="py-2.5 px-3">O(n) geser elemen</td>
+              <td class="py-2.5 px-3">O(n) cari posisi, ubah pointer</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-sans font-bold">gabungan / irisan / selisih</td>
+              <td class="py-2.5 px-3 text-rose-700 dark:text-rose-400">O(m * n)</td>
+              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(m + n)</td>
+              <td class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">O(m + n) dengan ekor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-amber-900 dark:text-amber-300">Tantangan: Mengapa Memanggil sisip() Membuat Tugas 3 Jadi O((m + n)²)?</h3>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-200 font-bold">Bonus +5</span>
+        </div>
+        <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+          Jika <code class="font-mono">gabungan</code>, <code class="font-mono">irisan</code>, dan <code class="font-mono">selisih</code> memanggil <code class="font-mono">sisip(H, val)</code>, setiap pengisian berjalan ulang dari <code class="font-mono">H.awal</code> sampai ujung kanan. Untuk k elemen hasil, total langkahnya menjadi 1 + 2 + ... + k = <b>O((m + n)²)</b>.
+        </p>
+        <p class="text-sm text-slate-800 dark:text-slate-200">
+          <b>Arah Tantangan:</b> Pakai satu penunjuk <code class="font-mono font-bold">ekor</code> di H untuk menyambungkan simpul hasil langsung di belakang dalam O(1), lalu jelaskan di laporan mengapa cara ekor sah di sini sedangkan pada <code class="font-mono">sisip</code> biasa tempatnya harus dicari dulu.
+        </p>
+      </div>
+    </div>
+    <!-- SLIDE 12: TUGAS 4 -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-1">
+      <div class="mb-3">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Tugas 4 • Penerapan pada penyaringan.cpp
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1.5">
+          Penyaringan Data Akademik &amp; Pemeriksaan Kewarasan
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1">
+          Kerjakan di <code class="font-mono">penyaringan.cpp</code> dengan meng-include <code class="font-mono">himpunan.h</code> yang sama dari Tugas 1–3. Jangan menyalin ulang fungsinya ke berkas ini.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-2.5">
+          <div class="text-xs font-mono font-bold text-cyan-300">Tiga Masukan dari Bagian Akademik</div>
+          <div class="space-y-2 text-xs font-mono text-slate-200">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-indigo-300 font-bold">Himpunan A : terdaftar (18 NIM)</div>
+              <div class="text-slate-400 mt-0.5">Mahasiswa yang terdaftar di kelas semester ini.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-emerald-300 font-bold">Himpunan B : lulusPrasyarat (15 NIM)</div>
+              <div class="text-slate-400 mt-0.5">Mahasiswa yang sudah lulus Dasar Pemrograman.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-amber-300 font-bold">Himpunan C : mengulang (5 NIM)</div>
+              <div class="text-slate-400 mt-0.5">Mahasiswa yang tercatat pernah mengambil mata kuliah ini.</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400">
+            Data array NIM di atas berkas tidak boleh diubah. Gunakan satu himpunan hasil <code class="text-slate-200">H</code> yang dipakai berulang lalu bebaskan semuanya di akhir.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-1.5">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1">Daftar TODO pada penyaringan.cpp</h3>
+          <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.a</b> Inisialisasi <code class="font-mono">A, B, C, H</code>; isi ketiganya memakai <code class="font-mono">sisip</code> lalu cetak untuk memastikan terurut.
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.b</b> Siapa yang boleh mengikuti kelas? (terdaftar dan sudah lulus prasyarat)
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.c</b> Siapa yang terdaftar tetapi belum lulus prasyarat?
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.d</b> Siapa yang mengulang dan sudah memenuhi prasyarat?
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.e</b> Berapa mahasiswa berbeda yang terlibat seluruhnya (terdaftar maupun mengulang)?
+            </div>
+            <div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-slate-800 dark:text-amber-100">
+              <b class="font-mono text-amber-800 dark:text-amber-300">4.f Kewarasan Data:</b> Hitung "mengulang tetapi tidak terdaftar semester ini". Tulis perkiraan hasil Anda di laporan <b>sebelum</b> program dijalankan, lalu jelaskan jika hasilnya berbeda.
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <b class="font-mono text-indigo-700 dark:text-indigo-300">4.g</b> Bebaskan seluruh himpunan dan cetak <code class="font-mono">cacahNew</code> serta <code class="font-mono">cacahDelete</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 13: ALUR KERJA & KOMPILASI -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Workflow &amp; Kompilasi • Tata Tertib
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Peta Berkas, Standar Kompilasi &amp; Hal yang Membatalkan Nilai
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mt-1">
+          Kerjakan berurutan per tugas lalu jalankan penguji mandiri setiap selesai satu bagian supaya bug mudah dilacak.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-4">
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-3">
+          <div class="text-xs font-mono font-bold text-emerald-300">Perintah Kompilasi Resmi (Wajib Bersih Warning)</div>
+          <pre class="text-xs sm:text-sm text-slate-100 bg-slate-950 p-3.5 rounded-xl border border-slate-800 overflow-x-auto"><code><span class="text-slate-400"># Uji Tugas 1 - 3 dan Tantangan (20 kasus uji)</span>
+g++ -std=c++17 -Wall -Wextra uji_mandiri.cpp -o uji &amp;&amp; ./uji
+
+<span class="text-slate-400"># Uji Tugas 4 (penyaringan data akademik)</span>
+g++ -std=c++17 -Wall -Wextra penyaringan.cpp -o saring &amp;&amp; ./saring</code></pre>
+          <div class="space-y-1.5 text-xs text-slate-300">
+            <div><code class="text-indigo-300">himpunan.h</code> : berkas yang diisi untuk Tugas 1–3 dan Tantangan.</div>
+            <div><code class="text-indigo-300">penyaringan.cpp</code> : berkas yang diisi untuk Tugas 4.</div>
+            <div><code class="text-rose-300">uji_mandiri.cpp</code> : penguji mandiri 20 kasus uji, dilarang diubah.</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <h3 class="text-base font-extrabold text-rose-700 dark:text-rose-400">Ketentuan yang Membatalkan atau Mengurangi Nilai</h3>
+          <div class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+              Memakai <code class="font-mono">class</code>, method, constructor, destructor, <code class="font-mono">template</code>, atau pustaka STL di berkas mana pun membatalkan penilaian.
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+              Mengubah <code class="font-mono">uji_mandiri.cpp</code> agar uji tampak lulus, atau menyalin pekerjaan mahasiswa lain, langsung mendapat nilai 0.
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-amber-100">
+              Kebocoran memori pada uji ke-20 (<code class="font-mono">cacahNew != cacahDelete</code>) maupun warning saat kompilasi dengan <code class="font-mono">-Wall -Wextra</code> akan mengurangi nilai tugas terkait.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 14: CHECKLIST PENGUMPULAN & PENILAIAN -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto py-2">
+      <div class="mb-4">
+        <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-800">
+          Penutup &amp; Penilaian • 9_Lab_&lt;NIM&gt;
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-2">
+          Yang Dikumpulkan di Akhir Sesi &amp; Bobot Nilai
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Format Arsip: <code class="font-mono text-indigo-600 dark:text-indigo-400">9_Lab_&lt;NIM&gt;</code></h3>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Berkas <code class="font-mono">himpunan.h</code> lengkap dengan Nama, NIM, dan Kelas pada komentar bagian atas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Berkas <code class="font-mono">penyaringan.cpp</code> yang sudah diisi dan bersih dari warning kompilator.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Tangkapan layar keluaran lengkap <code class="font-mono">./uji</code> dan <code class="font-mono">./saring</code>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Laporan singkat 1 halaman: jawaban pertanyaan Tugas 4, perkiraan hasil butir kewarasan data sebelum run, penjelasan Tantangan (bila dikerjakan), dan 1 paragraf tentang kesalahan yang paling lama Anda cari beserta cara menemukannya.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">Rubrik Bobot Penilaian</h3>
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                <th class="pb-2">Tugas</th>
+                <th class="pb-2">Kriteria Utama</th>
+                <th class="pb-2 text-right">Bobot</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="py-2 font-mono font-bold">Tugas 1</td>
+                <td class="py-2">Kasus uji 1–4 LULUS, penelusuran &amp; pembebasan benar</td>
+                <td class="py-2 text-right font-mono font-bold">8</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-mono font-bold">Tugas 2</td>
+                <td class="py-2">Kasus uji 5–11 LULUS, kasus awal &amp; nilai kembali benar</td>
+                <td class="py-2 text-right font-mono font-bold">12</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-mono font-bold">Tugas 3</td>
+                <td class="py-2">Kasus uji 12–19 LULUS, sisa senarai &amp; A/B utuh</td>
+                <td class="py-2 text-right font-mono font-bold">14</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-mono font-bold">Tugas 4</td>
+                <td class="py-2">Pertanyaan penyaringan terjawab &amp; anomali dijelaskan</td>
+                <td class="py-2 text-right font-mono font-bold">6</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-mono font-bold text-amber-600 dark:text-amber-400">Tantangan</td>
+                <td class="py-2">Operasi antar-himpunan kembali O(m + n) &amp; 20 uji LULUS</td>
+                <td class="py-2 text-right font-mono font-bold text-amber-600 dark:text-amber-400">+5</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200">
+            Uji ke-20 memeriksa keseimbangan <code class="font-mono">cacahNew == cacahDelete</code>. Pastikan nol kebocoran memori sebelum mengarsipkan berkas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM CONTROL BAR -->
+  <footer class="h-16 border-t border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-6 flex items-center justify-between z-30 shrink-0 select-none">
+    <div class="flex items-center space-x-2">
+      <button onclick="prevSlide()" id="btnPrevSlide" class="px-4 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        <span>Sebelumnya</span>
+      </button>
+      <button onclick="nextSlide()" id="btnNextSlide" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-2">
+        <span>Selanjutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+
+    <div id="slideDotsContainer" class="hidden md:flex items-center space-x-1.5"></div>
+
+    <div class="text-xs text-slate-600 dark:text-slate-400 font-mono hidden sm:block">
+      Navigasi: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">→</kbd> | Menu: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">M</kbd> | Tema: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800">T</kbd>
+    </div>
+  </footer>
+
+  <!-- SLIDE MENU MODAL -->
+  <div id="slideMenuModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 dark:text-white text-base">
+          Daftar Slide: Modul 9 (Pekan 10) ADT Set
+        </h3>
+        <button onclick="toggleSlideMenu()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="slideMenuList" class="p-4 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // NAVIGASI SLIDE & KONTROL TEMA / FULLSCREEN
+    // ==========================================
+    const slideTitles = ["Cover: Modul 9 (Pekan 10) - ADT Set & Operasi Himpunan", "Mengapa Butuh Himpunan & Dua Sifat Dasar ADT Set", "Representasi Memori: Simpul, Himpunan & Aturan Prosedural", "Tugas 1: Penelusuran, Early Exit & Pembebasan Aman", "Tugas 2: Pola Dua Penunjuk (p & sebelum) pada sisip & hapus", "Simulator 1 (GSAP): sisip, hapus & Jebakan Simpul Pertama", "Tugas 3: Operasi Antar-Himpunan dengan Dua Penunjuk (i & j)", "Sisa Senarai, Pembersihan H & Kontrak Pemanggil", "Simulator 2 (GSAP): Gabungan, Irisan, Selisih & Kasus Batas", "Sifat Aljabar & Rencana Uji Mandiri (20 Kasus Uji)", "Neraca Ongkos 3 Representasi & Tantangan Penunjuk Ekor", "Tugas 4: Briefing Penyaringan Data Akademik", "Alur Kerja, Kompilasi Resmi & Kesalahan yang Dihindari", "Checklist Pengumpulan & Bobot Penilaian"];
+    const totalSlides = slideTitles.length;
+    let currentSlide = 0;
+
+    if (typeof gsap !== "undefined") {
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    function updateSlide() {
+      const slides = document.querySelectorAll(".slide");
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide) {
+          s.classList.remove("hidden");
+          s.classList.add("slide-enter");
+        } else {
+          s.classList.add("hidden");
+          s.classList.remove("slide-enter");
+        }
+      });
+      document.getElementById("currentSlideNum").textContent = currentSlide + 1;
+      document.getElementById("totalSlideNum").textContent = totalSlides;
+      document.getElementById("progressBar").style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      renderDots();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < totalSlides) {
+        currentSlide = idx;
+        updateSlide();
+        document.getElementById("slideMenuModal").classList.add("hidden");
+      }
+    }
+
+    function renderDots() {
+      const container = document.getElementById("slideDotsContainer");
+      container.innerHTML = Array.from({ length: totalSlides }).map((_, i) => `
+        <button onclick="goToSlide(${i})" title="${slideTitles[i]}" class="h-2 rounded-full transition-all duration-300 ${i === currentSlide ? "w-6 bg-indigo-500" : "w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400"}"></button>
+      `).join("");
+    }
+
+    function toggleSlideMenu() {
+      const modal = document.getElementById("slideMenuModal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        const listEl = document.getElementById("slideMenuList");
+        listEl.innerHTML = slideTitles.map((t, i) => `
+          <div onclick="goToSlide(${i})" class="py-2.5 px-3 rounded-xl flex items-center justify-between cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition ${i === currentSlide ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold" : "text-slate-800 dark:text-slate-300"}">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xs font-mono">${i + 1}</span>
+              <span class="text-xs sm:text-sm">${t}</span>
+            </div>
+            ${i === currentSlide ? '<span class="text-[10px] px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">Aktif</span>' : ""}
+          </div>
+        `).join("");
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      } else {
+        html.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function syncFullscreenIcons() {
+      const isFs = !!document.fullscreenElement;
+      const exp = document.getElementById("fsIconExpand");
+      const cmp = document.getElementById("fsIconCompress");
+      if (exp && cmp) {
+        exp.classList.toggle("hidden", isFs);
+        cmp.classList.toggle("hidden", !isFs);
+      }
+    }
+    document.addEventListener("fullscreenchange", syncFullscreenIcons);
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault(); nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace") {
+        e.preventDefault(); prevSlide();
+      } else if (e.key === "Home") {
+        e.preventDefault(); goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault(); goToSlide(totalSlides - 1);
+      } else if (e.key === "m" || e.key === "M") {
+        toggleSlideMenu();
+      } else if (e.key === "t" || e.key === "T") {
+        toggleTheme();
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullscreen();
+      }
+    });
+
+    // ==========================================
+    // HELPER SVG & TIMELINE CONTROLLER BERSAMA
+    // ==========================================
+    function svgNodeBox(x, y, val, opts = {}) {
+      const w = opts.w || 78;
+      const h = opts.h || 48;
+      const stroke = opts.stroke || "#6366f1";
+      const fill = opts.fill || "#0f172a";
+      const opacity = opts.opacity !== undefined ? opts.opacity : 1;
+      const scale = opts.scale !== undefined ? opts.scale : 1;
+      const label = opts.label || "";
+      const sub = opts.sub || "";
+      return `
+        <g transform="translate(${x}, ${y}) scale(${scale})" opacity="${opacity}">
+          <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="2.4" />
+          <circle cx="${w/2}" cy="0" r="4" fill="#22d3ee" />
+          <text x="0" y="5" fill="#ffffff" font-size="16" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">${val}</text>
+          ${sub ? `<text x="0" y="${h/2 + 13}" fill="#94a3b8" font-size="9" font-family="Fira Code, monospace" text-anchor="middle">${sub}</text>` : ""}
+          ${label ? `<text x="0" y="${-h/2 - 8}" fill="${stroke}" font-size="10" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">${label}</text>` : ""}
+        </g>
+      `;
+    }
+
+    function svgWire(x1, y1, x2, y2, color, markerId, opacity = 1, dashed = false, curveDy = 0) {
+      if (opacity <= 0.02) return "";
+      const dashAttr = dashed ? 'stroke-dasharray="5,4"' : "";
+      const mx = (x1 + x2) / 2;
+      const d = curveDy === 0
+        ? `M ${x1} ${y1} L ${x2} ${y2}`
+        : `M ${x1} ${y1} Q ${mx} ${Math.min(y1, y2) + curveDy} ${x2} ${y2}`;
+      return `<path d="${d}" class="wire-cable" stroke="${color}" marker-end="url(#${markerId})" opacity="${opacity}" ${dashAttr} />`;
+    }
+
+    function updateSpeedButtons(prefix, speed) {
+      const map = { 0.5: prefix + "Speed05", 1.0: prefix + "Speed10", 2.0: prefix + "Speed20" };
+      Object.entries(map).forEach(([val, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const active = Math.abs(parseFloat(val) - speed) < 0.01;
+        el.className = active
+          ? "px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold"
+          : "px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300";
+      });
+    }
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, t) { return a + (b - a) * clamp01(t); }
+
+    // ==========================================
+    // SIMULATOR 1: sisip & hapus (PURE f(p))
+    // ==========================================
+    const SIM1_BASE = [3, 7, 12, 18];
+    const SIM1_NW = 78;
+    const SIM1_NH = 48;
+    const SIM1_BASE_Y = 148;
+    const SIM1_START_X = 165;
+    const SIM1_STEP_X = 145;
+
+    let sim1Timeline = null;
+    let sim1Speed = 1.0;
+    let sim1Proxy = { p: 0 };
+    let sim1Plan = null;
+
+    function buildSim1Plan(op, x) {
+      let stopIdx = 0;
+      while (stopIdx < SIM1_BASE.length && SIM1_BASE[stopIdx] < x) stopIdx++;
+      const foundExact = stopIdx < SIM1_BASE.length && SIM1_BASE[stopIdx] === x;
+      return { op, x, stopIdx, foundExact, nodes: SIM1_BASE.slice() };
+    }
+
+    function sim1SetPreset(x, op) {
+      const inp = document.getElementById("sim1InputX");
+      if (inp) inp.value = x;
+      sim1StartOp(op || "sisip");
+    }
+
+    function sim1Reset() {
+      if (sim1Timeline) { sim1Timeline.kill(); sim1Timeline = null; }
+      const x = parseInt(document.getElementById("sim1InputX")?.value, 10) || 9;
+      sim1Plan = buildSim1Plan("idle", x);
+      sim1Proxy.p = 0;
+      document.getElementById("sim1Slider").value = 0;
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+      sim1RenderFrame(0);
+    }
+
+    function sim1StartOp(op) {
+      if (sim1Timeline) sim1Timeline.kill();
+      const raw = parseInt(document.getElementById("sim1InputX").value, 10);
+      const x = Number.isNaN(raw) ? 9 : raw;
+      sim1Plan = buildSim1Plan(op, x);
+      sim1Proxy.p = 0;
+
+      const tl = gsap.timeline({
+        onUpdate: () => {
+          const p = tl.progress();
+          document.getElementById("sim1Slider").value = (p * 100).toFixed(1);
+          sim1RenderFrame(p);
+        },
+        onComplete: () => {
+          document.getElementById("sim1BtnPlay").textContent = "Ulang";
+        }
+      });
+      tl.to(sim1Proxy, { p: 1, duration: 2.0, ease: "none" });
+      tl.timeScale(sim1Speed);
+      sim1Timeline = tl;
+      document.getElementById("sim1BtnPlay").textContent = "Jeda";
+    }
+
+    function sim1PlaySisip() { sim1StartOp("sisip"); }
+    function sim1PlayHapus() { sim1StartOp("hapus"); }
+    function sim1PlayTrapNull() {
+      const inp = document.getElementById("sim1InputX");
+      if (inp) inp.value = 1;
+      sim1StartOp("trap_null");
+    }
+
+    function sim1Scrub(val) {
+      if (!sim1Plan || sim1Plan.op === "idle") sim1StartOp("sisip");
+      sim1Timeline.pause();
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+      sim1Timeline.progress(clamp01(parseFloat(val) / 100));
+    }
+
+    function sim1TogglePlay() {
+      if (!sim1Timeline || sim1Plan.op === "idle") {
+        sim1PlaySisip();
+        return;
+      }
+      if (sim1Timeline.progress() >= 0.999) {
+        sim1Timeline.restart();
+        document.getElementById("sim1BtnPlay").textContent = "Jeda";
+        return;
+      }
+      if (sim1Timeline.paused()) {
+        sim1Timeline.play();
+        document.getElementById("sim1BtnPlay").textContent = "Jeda";
+      } else {
+        sim1Timeline.pause();
+        document.getElementById("sim1BtnPlay").textContent = "Putar";
+      }
+    }
+
+    function sim1Step(dir) {
+      if (!sim1Timeline || sim1Plan.op === "idle") {
+        sim1PlaySisip();
+        sim1Timeline.pause();
+      }
+      sim1Timeline.pause();
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+      sim1Timeline.progress(clamp01(sim1Timeline.progress() + dir * 0.14));
+    }
+
+    function sim1Finish() {
+      if (!sim1Timeline || sim1Plan.op === "idle") sim1PlaySisip();
+      sim1Timeline.pause();
+      sim1Timeline.progress(1);
+      document.getElementById("sim1BtnPlay").textContent = "Ulang";
+    }
+
+    function sim1SetSpeed(sp) {
+      sim1Speed = sp;
+      updateSpeedButtons("sim1", sp);
+      if (sim1Timeline) sim1Timeline.timeScale(sp);
+    }
+
+    function sim1CursorX(idx) {
+      if (idx < 0) return 55;
+      if (idx >= SIM1_BASE.length) return SIM1_START_X + SIM1_BASE.length * SIM1_STEP_X;
+      return SIM1_START_X + idx * SIM1_STEP_X;
+    }
+
+    function sim1RenderFrame(p) {
+      const plan = sim1Plan || buildSim1Plan("idle", 9);
+      const wiresG = document.getElementById("sim1LayerWires");
+      const nodesG = document.getElementById("sim1LayerNodes");
+      const floatG = document.getElementById("sim1LayerFloat");
+      const ptrG = document.getElementById("sim1LayerPointers");
+      if (!wiresG || !nodesG) return;
+
+      const N = plan.nodes.length;
+      const stop = plan.stopIdx;
+      let xs = plan.nodes.map((_, idx) => SIM1_START_X + idx * SIM1_STEP_X);
+      let nodeOpacities = plan.nodes.map(() => 1);
+      let nodeYs = plan.nodes.map(() => SIM1_BASE_Y);
+      let nodeScales = plan.nodes.map(() => 1);
+
+      let wiresHtml = "";
+      let nodesHtml = "";
+      let floatHtml = "";
+      let ptrHtml = "";
+
+      let awalText = String(plan.nodes[0]);
+      let nText = String(N);
+      let retText = "-";
+      let allocText = "Alloc: 4 | Del: 0";
+      let phaseText = "Siap";
+      let codeText = "// Pilih operasi sisip(s, x) atau hapus(s, x)";
+      let narrText = "Himpunan awal berisi {3, 7, 12, 18}. Penunjuk s.awal menunjuk simpul terkecil (3).";
+
+      if (plan.op === "idle") {
+        for (let i = 0; i < N - 1; i++) {
+          wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
+        }
+        wiresHtml += svgWire(xs[N-1] + SIM1_NW/2, SIM1_BASE_Y, xs[N-1] + 72, SIM1_BASE_Y, "#64748b", "s1ArrowCyan", 0.7, true);
+        ptrHtml += `<text x="${xs[N-1] + 92}" y="${SIM1_BASE_Y + 4}" fill="#94a3b8" font-size="11" font-family="Fira Code, monospace" text-anchor="middle">NULL</text>`;
+        ptrHtml += `<text x="${xs[0]}" y="55" fill="#818cf8" font-size="11" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">s.awal</text>`;
+        ptrHtml += svgWire(xs[0], 62, xs[0], SIM1_BASE_Y - SIM1_NH/2 - 4, "#818cf8", "s1ArrowCyan");
+      } else {
+        const searchT = clamp01(p / 0.42);
+        const curStep = searchT * stop;
+        const pIdx = Math.min(N, curStep);
+        const sebIdx = pIdx - 1;
+
+        let pX = lerp(sim1CursorX(Math.floor(pIdx)), sim1CursorX(Math.min(N, Math.ceil(pIdx))), pIdx - Math.floor(pIdx));
+        const sebX = sebIdx < 0 ? 55 : lerp(sim1CursorX(Math.max(0, Math.floor(sebIdx))), sim1CursorX(Math.ceil(sebIdx)), sebIdx - Math.floor(sebIdx));
+
+        if (plan.op === "sisip") {
+          if (p < 0.42) {
+            phaseText = "1. Telusuri Posisi";
+            codeText = `while (p != NULL && p->nilai < ${plan.x}) { sebelum = p; p = p->berikut; }`;
+            narrText = `Menelusuri dengan p dan sebelum mencari tempat nilai ${plan.x}.`;
+          } else if (plan.foundExact) {
+            phaseText = "2. Duplikat Ditolak";
+            codeText = `if (p != NULL && p->nilai == ${plan.x}) return false;`;
+            retText = "false";
+            narrText = `Nilai ${plan.x} sudah ada di himpunan. Tidak ada alokasi simpul baru; himpunan tidak berubah.`;
+          } else {
+            const gapT = clamp01((p - 0.42) / 0.14);
+            const spawnT = clamp01((p - 0.56) / 0.14);
+            const wireNewT = clamp01((p - 0.70) / 0.16);
+            const settleT = clamp01((p - 0.86) / 0.14);
+
+            for (let i = stop; i < N; i++) {
+              xs[i] += gapT * 120;
+            }
+            if (stop < N) pX = xs[stop];
+            const baruX = stop === 0 ? SIM1_START_X : (stop === N ? SIM1_START_X + N * SIM1_STEP_X - 25 : xs[stop - 1] + 132);
+            const baruY = lerp(52, SIM1_BASE_Y, settleT);
+
+            if (p < 0.56) {
+              phaseText = "2. Siapkan Celah";
+              codeText = stop === 0 ? "// sebelum == NULL: posisi di paling depan" : `// Sisip antara ${plan.nodes[stop-1]} dan ${stop < N ? plan.nodes[stop] : "NULL"}`;
+              narrText = "Celah posisi sisip disiapkan tanpa menggeser blok array di memori.";
+            } else if (p < 0.70) {
+              phaseText = "3. simpulBaru(x)";
+              allocText = "Alloc: 5 | Del: 0";
+              codeText = `Simpul *baru = simpulBaru(${plan.x}); baru->berikut = p;`;
+              narrText = `Memesan 1 simpul baru (${plan.x}) dan mengarahkan baru->berikut ke simpul p.`;
+            } else if (p < 0.86) {
+              phaseText = stop === 0 ? "4. Ubah s.awal" : "4. Sambung sebelum->berikut";
+              allocText = "Alloc: 5 | Del: 0";
+              codeText = stop === 0 ? "s.awal = baru; // kasus sebelum == NULL!" : "sebelum->berikut = baru;";
+              narrText = stop === 0
+                ? `Karena sebelum == NULL, medan s.awal ikut berpindah ke simpul baru (${plan.x}).`
+                : `Penunjuk sebelum (${plan.nodes[stop-1]}) sekarang menunjuk ke simpul baru (${plan.x}).`;
+            } else {
+              phaseText = "5. Selesai";
+              allocText = "Alloc: 5 | Del: 0";
+              awalText = stop === 0 ? String(plan.x) : String(plan.nodes[0]);
+              nText = String(N + 1);
+              retText = "true";
+              codeText = "s.n++; return true;";
+              narrText = `Penyisipan selesai. Himpunan tetap terurut menaik dengan cacah anggota ${N + 1}.`;
+            }
+
+            for (let i = 0; i < N - 1; i++) {
+              const isCut = (stop > 0 && i === stop - 1);
+              const opW = isCut ? (1 - wireNewT) : 1;
+              wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan", opW);
+            }
+            if (stop < N || wireNewT < 0.99) {
+              const tailOp = (stop === N) ? (1 - wireNewT) : 0.7;
+              wiresHtml += svgWire(xs[N-1] + SIM1_NW/2, SIM1_BASE_Y, xs[N-1] + 64, SIM1_BASE_Y, "#64748b", "s1ArrowCyan", tailOp, true);
+              if (stop < N) {
+                ptrHtml += `<text x="${xs[N-1] + 82}" y="${SIM1_BASE_Y + 4}" fill="#94a3b8" font-size="10" font-family="Fira Code, monospace" text-anchor="middle">NULL</text>`;
+              }
+            }
+
+            if (spawnT > 0) {
+              if (stop < N) {
+                wiresHtml += svgWire(baruX + SIM1_NW/2, baruY, xs[stop] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#fbbf24", "s1ArrowAmber", spawnT);
+              }
+              if (stop > 0 && wireNewT > 0) {
+                wiresHtml += svgWire(xs[stop-1] + SIM1_NW/2, SIM1_BASE_Y, baruX - SIM1_NW/2 - 2, baruY, "#10b981", "s1ArrowEmerald", wireNewT);
+              }
+              floatHtml += svgNodeBox(baruX, baruY, plan.x, { stroke: "#fbbf24", fill: "#1e1b4b", opacity: spawnT, label: "baru" });
+            }
+
+            const headTargetX = (stop === 0 && wireNewT > 0.4) ? baruX : xs[0];
+            const headTargetY = (stop === 0 && wireNewT > 0.4) ? baruY - SIM1_NH/2 - 4 : SIM1_BASE_Y - SIM1_NH/2 - 4;
+            ptrHtml += `<text x="${headTargetX}" y="30" fill="#818cf8" font-size="11" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">s.awal</text>`;
+            ptrHtml += svgWire(headTargetX, 35, headTargetX, headTargetY, "#818cf8", "s1ArrowCyan");
+          }
+          if (p < 0.42 || plan.foundExact) {
+            for (let i = 0; i < N - 1; i++) {
+              wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
+            }
+            ptrHtml += `<text x="${xs[0]}" y="30" fill="#818cf8" font-size="11" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">s.awal</text>`;
+            ptrHtml += svgWire(xs[0], 35, xs[0], SIM1_BASE_Y - SIM1_NH/2 - 4, "#818cf8", "s1ArrowCyan");
+          }
+        } else if (plan.op === "hapus") {
+          if (p < 0.42) {
+            phaseText = "1. Telusuri Target";
+            codeText = `while (p != NULL && p->nilai < ${plan.x}) { sebelum = p; p = p->berikut; }`;
+            narrText = `Mencari simpul bernilai ${plan.x} sambil menjaga penunjuk sebelum di belakang p.`;
+            for (let i = 0; i < N - 1; i++) {
+              wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
+            }
+          } else if (!plan.foundExact) {
+            phaseText = "2. Tidak Ditemukan";
+            retText = "false";
+            codeText = `if (p == NULL || p->nilai != ${plan.x}) return false;`;
+            narrText = `Nilai ${plan.x} tidak ada dalam himpunan. Berhenti dini dan mengembalikan false.`;
+            for (let i = 0; i < N - 1; i++) {
+              wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
+            }
+          } else {
+            const liftT = clamp01((p - 0.42) / 0.16);
+            const bypassT = clamp01((p - 0.58) / 0.18);
+            const delT = clamp01((p - 0.76) / 0.14);
+            const closeT = clamp01((p - 0.90) / 0.10);
+
+            nodeYs[stop] = lerp(SIM1_BASE_Y, SIM1_BASE_Y - 52, liftT);
+            nodeOpacities[stop] = 1 - delT;
+            nodeScales[stop] = lerp(1, 0.3, delT);
+            for (let i = stop + 1; i < N; i++) {
+              xs[i] -= closeT * SIM1_STEP_X;
+            }
+
+            if (p < 0.58) {
+              phaseText = "2. Target Ditemukan";
+              codeText = `// p menunjuk ${plan.x}`;
+              narrText = `Simpul ${plan.x} ditemukan. Siapkan penautan pintas sebelum melepas simpul.`;
+            } else if (p < 0.76) {
+              phaseText = stop === 0 ? "3. Geser s.awal" : "3. Pintas rantai";
+              codeText = stop === 0 ? "s.awal = p->berikut;" : "sebelum->berikut = p->berikut;";
+              narrText = stop === 0
+                ? "Karena simpul pertama yang dihapus (sebelum == NULL), s.awal digeser ke simpul kedua."
+                : `Penunjuk sebelum (${plan.nodes[stop-1]}) diarahkan melompati p ke ${stop+1 < N ? plan.nodes[stop+1] : "NULL"}.`;
+            } else if (p < 0.90) {
+              phaseText = "4. bebaskanSimpul(p)";
+              allocText = "Alloc: 4 | Del: 1";
+              codeText = "bebaskanSimpul(p); s.n--;";
+              narrText = "Simpul dilepas lalu dibebaskan agar tidak ada memory leak.";
+            } else {
+              phaseText = "5. Selesai";
+              allocText = "Alloc: 4 | Del: 1";
+              awalText = stop === 0 ? (plan.nodes[1] !== undefined ? String(plan.nodes[1]) : "NULL") : String(plan.nodes[0]);
+              nText = String(N - 1);
+              retText = "true";
+              codeText = "return true; // Himpunan berubah";
+              narrText = `Penghapusan selesai. Cukup 1 kali dealokasi dan cacah menjadi ${N - 1}.`;
+            }
+
+            for (let i = 0; i < N - 1; i++) {
+              const cut = (i === stop) || (i === stop - 1);
+              const wOp = cut ? (1 - bypassT) : 1;
+              wiresHtml += svgWire(xs[i] + SIM1_NW/2, nodeYs[i], xs[i+1] - SIM1_NW/2 - 2, nodeYs[i+1], "#22d3ee", "s1ArrowCyan", wOp);
+            }
+            if (stop > 0 && stop < N - 1 && bypassT > 0) {
+              wiresHtml += svgWire(xs[stop-1] + SIM1_NW/2, SIM1_BASE_Y, xs[stop+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#10b981", "s1ArrowEmerald", bypassT, false, 45 * (1 - closeT));
+            }
+          }
+          const headIdx = (plan.op === "hapus" && plan.foundExact && stop === 0 && p >= 0.58) ? 1 : 0;
+          ptrHtml += `<text x="${xs[headIdx]}" y="30" fill="#818cf8" font-size="11" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">s.awal</text>`;
+          ptrHtml += svgWire(xs[headIdx], 35, xs[headIdx], nodeYs[headIdx] - SIM1_NH/2 - 4, "#818cf8", "s1ArrowCyan");
+        } else if (plan.op === "trap_null") {
+          for (let i = 0; i < N - 1; i++) {
+            wiresHtml += svgWire(xs[i] + SIM1_NW/2, SIM1_BASE_Y, xs[i+1] - SIM1_NW/2 - 2, SIM1_BASE_Y, "#22d3ee", "s1ArrowCyan");
+          }
+          ptrHtml += `<text x="${xs[0]}" y="30" fill="#818cf8" font-size="11" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">s.awal</text>`;
+          ptrHtml += svgWire(xs[0], 35, xs[0], SIM1_BASE_Y - SIM1_NH/2 - 4, "#818cf8", "s1ArrowCyan");
+
+          if (p < 0.48) {
+            phaseText = "1. Berhenti di Awal";
+            codeText = "sebelum = NULL; p = s.awal; // 1 < 3, loop tidak jalan";
+            narrText = "Karena x=1 lebih kecil dari 3, loop berhenti di iterasi 0. Penunjuk sebelum masih bernilai NULL.";
+          } else {
+            phaseText = "CRASH: Segfault!";
+            retText = "SIGSEGV";
+            codeText = "sebelum->berikut = baru; // BUG: sebelum adalah NULL!";
+            narrText = "Bahaya dereference NULL: menulis ke sebelum->berikut saat sebelum == NULL langsung mematikan program!";
+            ptrHtml += `
+              <g transform="translate(55, ${SIM1_BASE_Y})">
+                <rect x="-42" y="-22" width="84" height="44" rx="10" fill="#450a0a" stroke="#f43f5e" stroke-width="2.5" />
+                <text x="0" y="-2" fill="#fda4af" font-size="10" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">NULL (0x0)</text>
+                <text x="0" y="13" fill="#f43f5e" font-size="9" font-family="Fira Code, monospace" font-weight="700" text-anchor="middle">SEGFAULT!</text>
+              </g>
+            `;
+          }
+        }
+
+        if (p < 0.88) {
+          ptrHtml += `
+            <g transform="translate(${pX}, 220)">
+              <rect x="-18" y="-12" width="36" height="22" rx="6" fill="#0891b2" />
+              <text x="0" y="3" fill="#ffffff" font-size="11" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">p</text>
+              <path d="M 0 -13 L 0 -38" stroke="#22d3ee" stroke-width="2" marker-end="url(#s1ArrowCyan)" />
+            </g>
+          `;
+          ptrHtml += `
+            <g transform="translate(${sebX}, 220)">
+              <rect x="-34" y="-12" width="68" height="22" rx="6" fill="#d97706" />
+              <text x="0" y="3" fill="#ffffff" font-size="10" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">sebelum</text>
+              <path d="M 0 -13 L 0 -38" stroke="#fbbf24" stroke-width="2" marker-end="url(#s1ArrowAmber)" />
+            </g>
+          `;
+        }
+      }
+
+      for (let i = 0; i < N; i++) {
+        const isTarget = (plan.op !== "idle" && p >= 0.42 && i === stop);
+        nodesHtml += svgNodeBox(xs[i], nodeYs[i], plan.nodes[i], {
+          stroke: isTarget && plan.op === "hapus" ? "#f43f5e" : "#6366f1",
+          opacity: nodeOpacities[i],
+          scale: nodeScales[i],
+          sub: `[${i}]`
+        });
+      }
+
+      wiresG.innerHTML = wiresHtml;
+      nodesG.innerHTML = nodesHtml;
+      floatG.innerHTML = floatHtml;
+      ptrG.innerHTML = ptrHtml;
+
+      document.getElementById("sim1AwalDisp").textContent = awalText;
+      document.getElementById("sim1NDisp").textContent = nText;
+      document.getElementById("sim1RetDisp").textContent = retText;
+      document.getElementById("sim1AllocBadge").textContent = allocText;
+      document.getElementById("sim1PhaseBadge").textContent = "Fase: " + phaseText;
+      document.getElementById("sim1CodeBadge").textContent = codeText;
+      document.getElementById("sim1Narration").textContent = narrText;
+    }
+
+    // ==========================================
+    // SIMULATOR 2: DUA PENUNJUK (PURE TRACE f(p))
+    // ==========================================
+    const SIM2_PRESETS = {
+      normal:   { A: [1, 3, 5, 9],    B: [3, 4, 5],       sorted: true },
+      lepas:    { A: [1, 3, 5],       B: [2, 4, 6],       sorted: true },
+      identik:  { A: [1, 3, 5],       B: [1, 3, 5],       sorted: true },
+      kosong:   { A: [1, 3, 5],       B: [],              sorted: true },
+      bagian:   { A: [1, 3, 5, 7, 9], B: [3, 7],          sorted: true },
+      unsorted: { A: [5, 1, 9],       B: [1, 5],          sorted: false }
+    };
+
+    let sim2PresetKey = "normal";
+    let sim2CurrentOp = "gabungan";
+    let sim2Trace = null;
+    let sim2Timeline = null;
+    let sim2Speed = 1.0;
+    let sim2Proxy = { p: 0 };
+
+    function buildSim2Trace(presetKey, op) {
+      const preset = SIM2_PRESETS[presetKey] || SIM2_PRESETS.normal;
+      const A = op === "selisihBA" ? preset.B.slice() : preset.A.slice();
+      const B = op === "selisihBA" ? preset.A.slice() : preset.B.slice();
+      const mode = op === "selisihBA" ? "selisih" : op;
+      const frames = [];
+
+      let i = 0, j = 0;
+      let H = [];
+      frames.push({
+        i, j, H: H.slice(),
+        rule: "Inisialisasi",
+        narr: `Mulai penelusuran serempak: i di awal A (${A.length} elemen), j di awal B (${B.length} elemen).`
+      });
+
+      while (i < A.length && j < B.length) {
+        const av = A[i], bv = B[j];
+        if (av < bv) {
+          let rule = `i (${av}) < j (${bv}): `;
+          if (mode === "gabungan" || mode === "selisih") {
+            H.push(av);
+            rule += "ambil i, maju i";
+          } else {
+            rule += "maju i (abaikan)";
+          }
+          i++;
+          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai A (${av}) lebih kecil daripada B (${bv}). ${rule}.` });
+        } else if (bv < av) {
+          let rule = `j (${bv}) < i (${av}): `;
+          if (mode === "gabungan") {
+            H.push(bv);
+            rule += "ambil j, maju j";
+          } else {
+            rule += "maju j (abaikan)";
+          }
+          j++;
+          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai B (${bv}) lebih kecil daripada A (${av}). ${rule}.` });
+        } else {
+          let rule = `i (${av}) == j (${bv}): `;
+          if (mode === "gabungan" || mode === "irisan") {
+            H.push(av);
+            rule += "ambil satu, maju i & j";
+          } else {
+            rule += "buang, maju i & j";
+          }
+          i++; j++;
+          frames.push({ i, j, H: H.slice(), rule, narr: `Nilai sama (${av}). ${rule}.` });
+        }
+      }
+
+      if (mode === "gabungan" || mode === "selisih") {
+        while (i < A.length) {
+          const av = A[i];
+          H.push(av);
+          i++;
+          frames.push({ i, j, H: H.slice(), rule: "Salin sisa A", narr: `B sudah habis. Menyalin sisa A (${av}) ke hasil H.` });
+        }
+      }
+      if (mode === "gabungan") {
+        while (j < B.length) {
+          const bv = B[j];
+          H.push(bv);
+          j++;
+          frames.push({ i, j, H: H.slice(), rule: "Salin sisa B", narr: `A sudah habis. Menyalin sisa B (${bv}) ke hasil H.` });
+        }
+      }
+
+      const lastNarr = preset.sorted
+        ? `Selesai! Himpunan hasil H berisi {${H.join(", ")}} (cacah ${H.length}).`
+        : `PERINGATAN: Karena A tidak terurut, hasil menjadi {${H.join(", ")}} (SALAH / melanggar sifat himpunan!).`;
+      frames.push({ i, j, H: H.slice(), rule: preset.sorted ? "Selesai" : "HASIL SALAH!", narr: lastNarr });
+
+      return { A, B, sorted: preset.sorted, frames };
+    }
+
+    function sim2ChangePreset(key) {
+      sim2PresetKey = key;
+      sim2Play(sim2CurrentOp);
+    }
+
+    function sim2Reset() {
+      if (sim2Timeline) { sim2Timeline.kill(); sim2Timeline = null; }
+      sim2Trace = buildSim2Trace(sim2PresetKey, sim2CurrentOp);
+      sim2Proxy.p = 0;
+      document.getElementById("sim2Slider").value = 0;
+      document.getElementById("sim2BtnPlay").textContent = "Putar";
+      sim2RenderFrame(0);
+    }
+
+    function sim2Play(op) {
+      if (sim2Timeline) sim2Timeline.kill();
+      sim2CurrentOp = op;
+      sim2Trace = buildSim2Trace(sim2PresetKey, op);
+      sim2Proxy.p = 0;
+
+      const tl = gsap.timeline({
+        onUpdate: () => {
+          const p = tl.progress();
+          document.getElementById("sim2Slider").value = (p * 100).toFixed(1);
+          sim2RenderFrame(p);
+        },
+        onComplete: () => {
+          document.getElementById("sim2BtnPlay").textContent = "Ulang";
+        }
+      });
+      tl.to(sim2Proxy, { p: 1, duration: 2.0, ease: "none" });
+      tl.timeScale(sim2Speed);
+      sim2Timeline = tl;
+      document.getElementById("sim2BtnPlay").textContent = "Jeda";
+    }
+
+    function sim2Scrub(val) {
+      if (!sim2Timeline) {
+        sim2Play(sim2CurrentOp);
+      }
+      sim2Timeline.pause();
+      document.getElementById("sim2BtnPlay").textContent = "Putar";
+      sim2Timeline.progress(clamp01(parseFloat(val) / 100));
+    }
+
+    function sim2TogglePlay() {
+      if (!sim2Timeline) {
+        sim2Play(sim2CurrentOp);
+        return;
+      }
+      if (sim2Timeline.progress() >= 0.999) {
+        sim2Timeline.restart();
+        document.getElementById("sim2BtnPlay").textContent = "Jeda";
+        return;
+      }
+      if (sim2Timeline.paused()) {
+        sim2Timeline.play();
+        document.getElementById("sim2BtnPlay").textContent = "Jeda";
+      } else {
+        sim2Timeline.pause();
+        document.getElementById("sim2BtnPlay").textContent = "Putar";
+      }
+    }
+
+    function sim2Step(dir) {
+      if (!sim2Timeline) {
+        sim2Play(sim2CurrentOp);
+        sim2Timeline.pause();
+      }
+      sim2Timeline.pause();
+      document.getElementById("sim2BtnPlay").textContent = "Putar";
+      const stepDelta = 1 / Math.max(1, sim2Trace.frames.length - 1);
+      sim2Timeline.progress(clamp01(sim2Timeline.progress() + dir * stepDelta));
+    }
+
+    function sim2Finish() {
+      if (!sim2Timeline) sim2Play(sim2CurrentOp);
+      sim2Timeline.pause();
+      sim2Timeline.progress(1);
+      document.getElementById("sim2BtnPlay").textContent = "Ulang";
+    }
+
+    function sim2SetSpeed(sp) {
+      sim2Speed = sp;
+      updateSpeedButtons("sim2", sp);
+      if (sim2Timeline) sim2Timeline.timeScale(sp);
+    }
+
+    function sim2RenderRow(arr, y, tag, color, activeIdx, startX = 145, spacing = 92) {
+      let html = `<text x="55" y="${y + 5}" fill="${color}" font-size="13" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">${tag}</text>`;
+      if (arr.length === 0) {
+        html += `<text x="${startX + 40}" y="${y + 5}" fill="#64748b" font-size="12" font-family="Fira Code, monospace" font-style="italic">(kosong / NULL)</text>`;
+        return html;
+      }
+      arr.forEach((v, idx) => {
+        const x = startX + idx * spacing;
+        const isActive = (idx === activeIdx);
+        html += `
+          <g transform="translate(${x}, ${y})">
+            <rect x="-30" y="-20" width="60" height="40" rx="9" fill="${isActive ? "#1e1b4b" : "#0f172a"}" stroke="${isActive ? "#fbbf24" : color}" stroke-width="${isActive ? 2.8 : 2}" />
+            <text x="0" y="5" fill="#ffffff" font-size="15" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">${v}</text>
+          </g>
+        `;
+        if (idx < arr.length - 1) {
+          html += `<path d="M ${x + 30} ${y} L ${x + spacing - 34} ${y}" stroke="#64748b" stroke-width="2" />`;
+        } else {
+          html += `<text x="${x + 62}" y="${y + 4}" fill="#64748b" font-size="10" font-family="Fira Code, monospace" text-anchor="middle">NULL</text>`;
+        }
+      });
+      return html;
+    }
+
+    function sim2RenderFrame(p) {
+      if (!sim2Trace || !sim2Trace.frames) sim2Trace = buildSim2Trace(sim2PresetKey, sim2CurrentOp);
+      const { A, B, sorted, frames } = sim2Trace;
+      const total = frames.length - 1;
+      const exact = clamp01(p) * total;
+      const idx = Math.min(total, Math.floor(exact));
+      const nextIdx = Math.min(total, idx + 1);
+      const frac = exact - idx;
+
+      const fCur = frames[idx];
+      const fNext = frames[nextIdx];
+      const iPos = lerp(fCur.i, fNext.i, frac);
+      const jPos = lerp(fCur.j, fNext.j, frac);
+
+      const gA = document.getElementById("sim2LayerA");
+      const gB = document.getElementById("sim2LayerB");
+      const gH = document.getElementById("sim2LayerH");
+      const gC = document.getElementById("sim2LayerCursors");
+      if (!gA || !gB || !gH || !gC) return;
+
+      const startX = 145;
+      const spacing = 92;
+      gA.innerHTML = sim2RenderRow(A, 60, sim2CurrentOp === "selisihBA" ? "B" : "A", "#22d3ee", fCur.i, startX, spacing);
+      gB.innerHTML = sim2RenderRow(B, 145, sim2CurrentOp === "selisihBA" ? "A" : "B", "#a855f7", fCur.j, startX, spacing);
+      gH.innerHTML = sim2RenderRow(fCur.H, 232, "Hasil H", sorted ? "#10b981" : "#f43f5e", -1, startX, 86);
+
+      const ix = startX + iPos * spacing;
+      const jx = startX + jPos * spacing;
+      gC.innerHTML = `
+        <g transform="translate(${ix}, 16)">
+          <rect x="-14" y="-10" width="28" height="19" rx="5" fill="#0891b2" />
+          <text x="0" y="3" fill="#ffffff" font-size="11" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">i</text>
+          <path d="M 0 10 L 0 21" stroke="#22d3ee" stroke-width="2" marker-end="url(#s2ArrowCyan)" />
+        </g>
+        <g transform="translate(${jx}, 101)">
+          <rect x="-14" y="-10" width="28" height="19" rx="5" fill="#7e22ce" />
+          <text x="0" y="3" fill="#ffffff" font-size="11" font-family="Fira Code, monospace" font-weight="800" text-anchor="middle">j</text>
+          <path d="M 0 10 L 0 21" stroke="#c084fc" stroke-width="2" marker-end="url(#s2ArrowPurple)" />
+        </g>
+      `;
+
+      document.getElementById("sim2StepDisp").textContent = `${idx}/${total}`;
+      document.getElementById("sim2HCountDisp").textContent = fCur.H.length;
+      const orderBadge = document.getElementById("sim2OrderBadge");
+      if (sorted) {
+        orderBadge.className = "px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700";
+        orderBadge.textContent = "Terurut Valid";
+      } else {
+        orderBadge.className = "px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-700 animate-pulse";
+        orderBadge.textContent = "A Tidak Terurut!";
+      }
+      document.getElementById("sim2RuleBadge").textContent = "Aturan: " + fCur.rule;
+      document.getElementById("sim2Narration").textContent = fCur.narr;
+    }
+
+    // Init on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      }
+      updateSlide();
+      sim1Reset();
+      sim2Reset();
+    });
+  </script>
+</body>
+</html>
