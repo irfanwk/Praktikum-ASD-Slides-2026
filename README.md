@@ -17,6 +17,7 @@ Presentasi dibangun menggunakan teknologi *single-page HTML mandiri (zero build-
 | **05** | Varian Linked List: Doubly & Circular (Invarian `p->next->prev==p`, Loop `do-while`) | [Buka Slide Modul 5](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w5_varian_linked_list.html) |
 | **06** | ADT Stack & Queue (LIFO, FIFO, Array Melingkar Modulo, Tail pada Queue) | [Buka Slide Modul 6](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w6_stack_queue.html) |
 | **09 (W10)** | ADT Set & Operasi Himpunan (Sorted Linked List, Two-Pointer, Sanity Check Data) | [Buka Slide Modul 9 (Pekan 10)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w10_adt_set.html) |
+| **10 (W11)** | Pohon Biner dan Penelusurannya (Preorder/Inorder/Postorder, Level-Order Antrean Array, `dariArray`) | [Buka Slide Modul 10 (Pekan 11)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w11_pohon_biner.html) |
 
 ---
 

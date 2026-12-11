@@ -1,8 +1,9 @@
 # Abaikan berkas modul PDF asli (ukurannya besar & materi internal kelas)
 *.pdf
 
-# Abaikan bahan ajar mentah pekan 10, dokumen Word, panduan asisten, dan kunci jawaban
+# Abaikan bahan ajar mentah pekan 10-11, dokumen Word, panduan asisten, dan kunci jawaban
 w10/
+w11/
 *.docx
 *KUNCI*
 *Panduan_Asisten*

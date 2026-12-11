@@ -227,7 +227,7 @@
       </a>
 
       <!-- MODUL 9 (PEKAN 10) -->
-      <a href="slide_w10_adt_set.html" class="md:col-span-2 card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-900/90 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+      <a href="slide_w10_adt_set.html" class="card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-900/90 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3.5">
             <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 font-mono font-bold text-xs border border-indigo-300 dark:border-indigo-800">
@@ -251,6 +251,31 @@
         </div>
       </a>
 
+      <!-- MODUL 10 (PEKAN 11) -->
+      <a href="slide_w11_pohon_biner.html" class="card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-cyan-200 dark:border-cyan-900/90 hover:border-cyan-500 dark:hover:border-cyan-500 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300 font-mono font-bold text-xs border border-cyan-300 dark:border-cyan-800">
+              MODUL 10 • PEKAN 11
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">12 Slide • Binary Tree &amp; GSAP</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white group-hover:text-cyan-500 transition mb-2">
+            Pohon Biner &amp; Penelusurannya
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+            Terminologi pohon, beda tingkat simpul vs tinggi sisi, empat penelusuran (preorder, inorder, postorder, level-order berantrean array), dealokasi postorder, konversi array (<code class="font-mono text-cyan-500">2i+1</code>, <code class="font-mono text-cyan-500">2i+2</code>), dan kasus batas bentuk pohon.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-cyan-700 dark:text-cyan-400">
+          <span class="flex items-center gap-1.5">
+            <span>Buka Presentasi</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950 font-mono text-[10px] border border-cyan-200 dark:border-cyan-800">0</kbd>
+          </span>
+          <span class="group-hover:translate-x-1.5 transition-transform text-base">➔</span>
+        </div>
+      </a>
+
     </div>
 
     <!-- SHORTCUT & NAVIGATION GUIDE FOOTER CARD -->
@@ -258,7 +283,7 @@
       <div class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
         <span>⌨️</span> Pintasan Keyboard Global (Berfungsi di Beranda & Seluruh Slide):
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 font-mono">
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 font-mono">
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
           <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">F</kbd> Layar Penuh
         </div>
@@ -279,6 +304,9 @@
         </div>
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
           <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">9</kbd> Modul 9
+        </div>
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">0</kbd> Modul 10
         </div>
       </div>
     </div>
@@ -402,6 +430,9 @@
       } else if (key === '9') {
         showToast('🚀', 'Membuka Modul 9 (Pekan 10): ADT Set...');
         setTimeout(() => { window.location.href = 'slide_w10_adt_set.html'; }, 300);
+      } else if (key === '0') {
+        showToast('🚀', 'Membuka Modul 10 (Pekan 11): Pohon Biner...');
+        setTimeout(() => { window.location.href = 'slide_w11_pohon_biner.html'; }, 300);
       }
     });
 
