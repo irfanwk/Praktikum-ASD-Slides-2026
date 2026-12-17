@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 11 (Pekan 12): Binary Tree &amp; Binary Search Tree | Praktikum Struktur Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            carbon: {
+              950: "#111315",
+              900: "#181C20",
+              850: "#1E2329",
+              800: "#262C33",
+              700: "#343C46"
+            },
+            paper: {
+              50: "#F5F2EB",
+              100: "#FFFDF9",
+              200: "#EAE4D7",
+              300: "#D6D0C4"
+            },
+            ochre: {
+              400: "#FBBF24",
+              500: "#F59E0B",
+              600: "#D97706",
+              700: "#B45309"
+            }
+          },
+          fontFamily: {
+            display: ["Archivo", "system-ui", "sans-serif"],
+            sans: ["IBM Plex Sans", "system-ui", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "Consolas", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F2EB;
+      --bg-surface: #FFFDF9;
+      --bg-muted: #ECE7DC;
+      --border-line: #D4CEC1;
+      --grid-dot: rgba(20, 22, 25, 0.08);
+      --text-main: #141619;
+      --text-sub: #4B5563;
+      --accent-amber: #B45309;
+      --accent-emerald: #047857;
+      --accent-rose: #BE123C;
+    }
+    html.dark {
+      --bg-canvas: #111315;
+      --bg-surface: #181C20;
+      --bg-muted: #20252B;
+      --border-line: #2E353E;
+      --grid-dot: rgba(255, 255, 255, 0.06);
+      --text-main: #F3F4F6;
+      --text-sub: #9CA3AF;
+      --accent-amber: #F59E0B;
+      --accent-emerald: #10B981;
+      --accent-rose: #F43F5E;
+    }
+    body {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      user-select: none;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Archivo", system-ui, sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+    .bp-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-line);
+    }
+    .bp-muted {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-line);
+    }
+    .slide-enter {
+      animation: bpEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes bpEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-enter { animation: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 125, 135, 0.4); border-radius: 4px; }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col justify-between transition-colors duration-200">
+
+  <!-- TOP HEADER -->
+  <header class="h-14 border-b border-[var(--border-line)] bg-[var(--bg-surface)]/95 backdrop-blur px-5 flex items-center justify-between z-30 shrink-0 select-none">
+    <div class="flex items-center gap-3">
+      <a href="index.html" title="Kembali ke Portal Modul" class="w-9 h-9 rounded-lg bg-amber-500 text-stone-950 flex items-center justify-center font-display font-black text-xs tracking-tight hover:bg-amber-400 transition">
+        M11
+      </a>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-sm sm:text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
+            Modul 11 (Pekan 12): Binary Tree &amp; BST
+          </span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold">
+            52321 • C++17
+          </span>
+        </div>
+        <p class="text-[11px] font-mono text-stone-600 dark:text-stone-400 hidden sm:block">
+          Traversal Rekursif • Array Mapping • Predecessor Delete • isBST Range
+        </p>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="flex items-center gap-3">
+      <div class="text-xs font-mono font-semibold px-3 py-1 rounded-md bp-muted text-stone-800 dark:text-stone-200">
+        <span id="currentSlideNum" class="text-amber-700 dark:text-amber-400 font-bold">1</span> / <span id="totalSlideNum">12</span>
+      </div>
+      <div class="w-28 sm:w-44 h-2 bg-stone-200 dark:bg-carbon-800 rounded-sm overflow-hidden">
+        <div id="progressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 8.33%;"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-1.5">
+      <a href="index.html" title="Beranda Portal" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition hidden sm:inline-flex items-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+      </a>
+      <button onclick="toggleSlideMenu()" id="btnSlideMenu" title="Daftar Slide (M)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"></path></svg>
+      </button>
+      <button onclick="toggleTheme()" id="btnTheme" title="Ganti Tema (T)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+        <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-stone-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+      <button onclick="toggleFullscreen()" id="btnFullscreen" title="Layar Penuh (F)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg id="fsIconExpand" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        <svg id="fsIconCompress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 4v6m0 0H4m6 0L3 3m10 7h6m-6 0V4m0 6l7-7"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE VIEWPORT CONTAINER -->
+  <main id="slideContainer" class="flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-8 py-3 flex items-center justify-center relative">
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide slide-enter w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Left 7 cols -->
+        <div class="lg:col-span-7 space-y-3.5 text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            PEKAN 12 • SESI LAB 150 MENIT (TANPA TP)
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.06]">
+            Binary Tree &amp; <br>
+            <span class="text-amber-600 dark:text-amber-400">Binary Search Tree</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed max-w-xl">
+            Menyusun data hierarkis di heap tanpa pustaka STL: dari traversal rekursif, pemetaan array ke pointer, aturan predecessor pada deletion, sampai verifikasi sifat BST lewat batas rentang nilai.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="nextSlide()" class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-display font-extrabold text-sm tracking-wide transition flex items-center gap-2 shadow-sm">
+              <span>Mulai Materi Lab</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </button>
+            <button onclick="goToSlide(5)" class="px-4 py-3 rounded-lg bp-card hover:border-amber-500 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold transition">
+              Langsung ke Simulator BST
+            </button>
+            <span class="text-xs font-mono text-stone-600 dark:text-stone-400">
+              <kbd class="px-1.5 py-0.5 rounded bp-muted">Space</kbd> / <kbd class="px-1.5 py-0.5 rounded bp-muted">→</kbd> lanjut
+            </span>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Live Blueprint Preview of Gambar 2 BST -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between border-b border-[var(--border-line)] pb-2 mb-2.5">
+            <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">FIG 02 • GAMBAR 2 BST</span>
+            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">9 node • height 3</span>
+          </div>
+          <svg viewBox="0 0 360 185" class="w-full h-44 select-none">
+            <line x1="140" y1="26" x2="72" y2="68" stroke="#64748B" stroke-width="2"/>
+            <line x1="140" y1="26" x2="245" y2="68" stroke="#64748B" stroke-width="2"/>
+            <line x1="72" y1="68" x2="108" y2="112" stroke="#64748B" stroke-width="2"/>
+            <line x1="245" y1="68" x2="190" y2="112" stroke="#64748B" stroke-width="2"/>
+            <line x1="245" y1="68" x2="296" y2="112" stroke="#64748B" stroke-width="2"/>
+            <line x1="190" y1="112" x2="155" y2="156" stroke="#64748B" stroke-width="2"/>
+            <line x1="190" y1="112" x2="225" y2="156" stroke="#64748B" stroke-width="2"/>
+            <line x1="296" y1="112" x2="332" y2="156" stroke="#64748B" stroke-width="2"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
+              <circle cx="140" cy="26" r="15" fill="#F59E0B" stroke="#111315" stroke-width="2"/><text x="140" y="30" fill="#111315">5</text>
+              <circle cx="72" cy="68" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="72" y="72" fill="#F3F4F6">3</text>
+              <circle cx="245" cy="68" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="245" y="72" fill="#F3F4F6">9</text>
+              <circle cx="108" cy="112" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="108" y="116" fill="#F3F4F6">4</text>
+              <circle cx="190" cy="112" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="190" y="116" fill="#F3F4F6">7</text>
+              <circle cx="296" cy="112" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="296" y="116" fill="#F3F4F6">12</text>
+              <circle cx="155" cy="156" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="155" y="160" fill="#F3F4F6">6</text>
+              <circle cx="225" cy="156" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="225" y="160" fill="#F3F4F6">8</text>
+              <circle cx="332" cy="156" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="332" y="160" fill="#F3F4F6">20</text>
+            </g>
+          </svg>
+          <div class="mt-2 pt-2 border-t border-[var(--border-line)] flex items-center justify-between font-mono text-[11px] text-stone-600 dark:text-stone-400">
+            <span>insert: 5 9 7 3 8 12 6 4 20</span>
+            <span class="text-amber-700 dark:text-amber-400 font-bold">min: 3 | max: 20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-pillar horizontal strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div class="bp-card rounded-lg p-3 border-l-4 border-l-amber-500">
+          <div class="font-mono text-xs font-bold text-amber-700 dark:text-amber-400">01 • LATIHAN 1–2</div>
+          <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">Binary Tree &amp; Array</div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5">Traversal, operasi dasar, postorder <code class="font-mono">destroyTree</code>, dan <code class="font-mono">fromArray</code>.</p>
+        </div>
+        <div class="bp-card rounded-lg p-3 border-l-4 border-l-sky-500">
+          <div class="font-mono text-xs font-bold text-sky-700 dark:text-sky-400">02 • LATIHAN 3–4</div>
+          <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">Operasi Inti BST</div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5"><code class="font-mono">insert</code> pakai <code class="font-mono">Node *&amp;</code>, hitung <code class="font-mono">comparisons</code>, dan <code class="font-mono">deleteKey</code> predecessor.</p>
+        </div>
+        <div class="bp-card rounded-lg p-3 border-l-4 border-l-emerald-500">
+          <div class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">03 • LATIHAN 5 &amp; BONUS</div>
+          <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">Validasi &amp; Balance</div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5"><code class="font-mono">isBST</code> batas rentang, desain uji No. 28, dan <code class="font-mono">buildBalanced</code>.</p>
+        </div>
+        <div class="bp-card rounded-lg p-3 border-l-4 border-l-rose-500">
+          <div class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">04 • LATIHAN 6</div>
+          <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mt-0.5">Program CLI perintah.cpp</div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5">Program <code class="font-mono">perintah.cpp</code> lolos <code class="font-mono">diff</code> dan nol memory leak.</p>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 2: THE WHY & KONVENSI MODUL -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          01 • Latar Belakang &amp; Kontrak Modul 11
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white mt-0.5">
+          Dari Pencarian Linear ke Cabang Biner &amp; Aturan Prosedural
+        </h2>
+      </div>
+
+      <!-- Top Comparison Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bp-card rounded-xl p-4 border-t-4 border-t-rose-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-display font-bold text-base text-stone-900 dark:text-white">Linked List / Sorted List (Modul 4 &amp; 9)</span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">O(N) langkah</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            Setiap node hanya punya satu arah (<code class="font-mono">next</code>). Untuk memeriksa nilai di tengah data, program harus melangkah satu per satu dari <code class="font-mono">head</code> tanpa bisa melompat.
+          </p>
+        </div>
+
+        <div class="bp-card rounded-xl p-4 border-t-4 border-t-emerald-500">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-display font-bold text-base text-stone-900 dark:text-white">Binary Search Tree (Modul 11)</span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">O(height) langkah</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            Setiap node memisahkan nilai lebih kecil ke <code class="font-mono">left</code> dan lebih besar ke <code class="font-mono">right</code>. Satu perbandingan membuang seluruh subtree lawan saat pohon tetap seimbang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Split: Konvensi Table + 3 Rules -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bp-card rounded-xl p-4">
+          <div class="font-mono text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
+            KONVENSI WAJIB DI tree.h (DIPERIKSA OLEH PENGUJI)
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <tbody class="divide-y divide-[var(--border-line)]">
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">height</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300">Dihitung dalam <b>edge</b>: tree kosong <code class="font-mono font-bold">-1</code>, satu node <code class="font-mono font-bold">0</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">duplikat</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300">Kunci kembar ditolak: <code class="font-mono">insert</code> mengembalikan <code class="font-mono">false</code> dan tree tetap utuh.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">delete 2 child</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300">Memakai <b>predecessor</b> (nilai terbesar di <code class="font-mono">left subtree</code>), bukan successor.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">alokasi</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300">Wajib lewat <code class="font-mono">createNode</code> / <code class="font-mono">freeNode</code> agar <code class="font-mono">newCount == deleteCount</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">array 0-based</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300"><code class="font-mono">left child = 2i + 1</code>, <code class="font-mono">right child = 2i + 2</code>, sel kosong bernilai <code class="font-mono">-1</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono font-bold text-amber-700 dark:text-amber-400">Node *&amp;p</td>
+                <td class="py-1.5 text-stone-700 dark:text-stone-300">Wajib pass-by-reference pada <code class="font-mono">insert</code>, <code class="font-mono">deleteKey</code>, dan <code class="font-mono">destroyTree</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+          <div class="rounded-xl p-3.5 bg-stone-900 dark:bg-carbon-950 border border-stone-700 text-stone-100 font-mono text-xs">
+            <div class="text-amber-400 font-bold mb-1">struct Node &amp; Sequence (tree.h)</div>
+            <pre class="leading-relaxed text-[11px]"><code>struct Node {
+    int   key;
+    Node *left;
+    Node *right;
+};
+// Sequence: items[64], n</code></pre>
+          </div>
+
+          <div class="rounded-xl p-3.5 border border-rose-500/50 bg-rose-500/10 text-xs space-y-1.5 text-stone-800 dark:text-rose-100">
+            <div class="font-display font-extrabold text-rose-700 dark:text-rose-300 uppercase tracking-wide">
+              Tiga Aturan Pengikat Lab (Nilai 0 Bila Dilanggar)
+            </div>
+            <div>1. Jangan mengubah signature fungsi di <code class="font-mono">tree.h</code> (boleh tambah helper).</div>
+            <div>2. Jangan mengubah <code class="font-mono">uji_mandiri.cpp</code> (hanya <code class="font-mono">uji_saya.h</code> yang boleh diisi).</div>
+            <div>3. Dilarang memakai <code class="font-mono">class</code>, method, <code class="font-mono">template</code>, STL, atau variabel global untuk root.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 3: LATIHAN 1 - BINARY TREE & TRAVERSAL -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            02 • Latihan 1 (No. 1–7) • Binary Tree
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+            Traversal Rekursif, Tinggi Berbasis Edge &amp; Dealokasi Postorder
+          </h2>
+        </div>
+        <div class="flex gap-1.5 font-mono text-xs">
+          <button onclick="setMiniTrav('pre')" id="btnMiniPre" class="px-2.5 py-1 rounded bg-amber-500 text-stone-950 font-bold">Preorder</button>
+          <button onclick="setMiniTrav('in')" id="btnMiniIn" class="px-2.5 py-1 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold">Inorder</button>
+          <button onclick="setMiniTrav('post')" id="btnMiniPost" class="px-2.5 py-1 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold">Postorder</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left 5 cols: Interactive Gambar 1 -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-xs font-bold text-stone-700 dark:text-stone-300">FIG 01 • GAMBAR 1 (TREE CONTOH)</span>
+            <span class="font-mono text-[11px] text-amber-700 dark:text-amber-400 font-bold" id="miniTravLabel">PREORDER</span>
+          </div>
+          <svg id="miniTreeSvg" viewBox="0 0 320 185" class="w-full h-44 select-none">
+            <line x1="175" y1="26" x2="95" y2="70" stroke="#64748B" stroke-width="2"/>
+            <line x1="175" y1="26" x2="245" y2="70" stroke="#64748B" stroke-width="2"/>
+            <line x1="95" y1="70" x2="48" y2="116" stroke="#64748B" stroke-width="2"/>
+            <line x1="95" y1="70" x2="145" y2="116" stroke="#64748B" stroke-width="2"/>
+            <line x1="245" y1="70" x2="282" y2="116" stroke="#64748B" stroke-width="2"/>
+            <line x1="145" y1="116" x2="112" y2="160" stroke="#64748B" stroke-width="2"/>
+            <g id="miniTreeNodes"></g>
+          </svg>
+          <div class="bp-muted rounded-lg p-2.5 font-mono text-xs">
+            <div class="text-stone-600 dark:text-stone-400 text-[11px] mb-0.5">Urutan hasil di <code class="font-bold">Sequence u</code>:</div>
+            <div id="miniTravSeq" class="text-sm font-bold text-amber-700 dark:text-amber-300">1 2 4 5 7 3 6</div>
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Operations & 2 Lab Traps -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+          <div class="bp-card rounded-xl p-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="space-y-1">
+                <div class="font-mono font-bold text-sky-700 dark:text-sky-400">No. 1–3: preorder / inorder / postorder</div>
+                <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+                  Hentikan rekursi saat <code class="font-mono">p == nullptr</code>. Posisi <code class="font-mono">appendSequence(u, p-&gt;key)</code> saja yang berpindah: sebelum kiri, di tengah, atau sesudah kanan.
+                </p>
+                <div class="text-[11px] font-mono text-rose-700 dark:text-rose-400 font-semibold">
+                  Jebakan: jangan panggil clearSequence(u) di dalam fungsi rekursif.
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="font-mono font-bold text-emerald-700 dark:text-emerald-400">No. 4–6: countNodes, countLeaves, height</div>
+                <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+                  <code class="font-mono">countLeaves</code> butuh dua base case: <code class="font-mono">nullptr -&gt; 0</code> dan node tanpa child <code class="font-mono">-&gt; 1</code>. <code class="font-mono">height</code> memakai basis <code class="font-mono">-1</code> untuk tree kosong agar satu node menghasilkan <code class="font-mono">1 + max(-1, -1) = 0</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bp-card rounded-xl p-3.5 border-l-4 border-l-amber-500 text-xs space-y-1">
+              <div class="font-display font-bold text-stone-900 dark:text-white">Latihan 1a: Mengapa Basis Height = -1?</div>
+              <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+                Mengganti basis <code class="font-mono">-1</code> menjadi <code class="font-mono">0</code> mengubah hitungan dari jumlah <b>edge</b> ke jumlah <b>node</b> di jalur terpanjang, sehingga seluruh nilai height bergeser naik satu.
+              </p>
+            </div>
+
+            <div class="bp-card rounded-xl p-3.5 border-l-4 border-l-rose-500 text-xs space-y-1">
+              <div class="font-display font-bold text-rose-700 dark:text-rose-300">Latihan 1b: destroyTree Wajib Postorder</div>
+              <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+                Memanggil <code class="font-mono">freeNode(p)</code> sebelum <code class="font-mono">destroyTree(p-&gt;left)</code> memicu <b>heap-use-after-free</b> dan <b>segmentation fault</b> karena pointer anak dibaca dari blok yang sudah dibebaskan. Akhiri dengan <code class="font-mono">p = nullptr;</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 4: LATIHAN 2 - DARI ARRAY KE POINTER -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          03 • Latihan 2 (No. 8) • Representasi Array 0-Based
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Membangun Pointer Tree dari Array dengan <code class="font-mono">fromArray(a, n, i)</code>
+        </h2>
+      </div>
+
+      <!-- Full-width Array Ribbon -->
+      <div class="bp-card rounded-xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">
+            Array Gambar 1 (n = 10): <code class="text-amber-700 dark:text-amber-300">{1, 2, 3, 4, 5, -1, 6, -1, -1, 7}</code>
+          </span>
+          <span class="font-mono text-xs text-stone-600 dark:text-stone-400">
+            left child = <code class="font-bold text-sky-700 dark:text-sky-400">2i + 1</code> • right child = <code class="font-bold text-emerald-700 dark:text-emerald-400">2i + 2</code>
+          </span>
+        </div>
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 font-mono text-center text-xs">
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=0</div><div class="font-bold text-amber-600 dark:text-amber-400 text-sm">1</div><div class="text-[10px] text-stone-500">root</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=1</div><div class="font-bold text-sky-700 dark:text-sky-300 text-sm">2</div><div class="text-[10px] text-stone-500">2(0)+1</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=2</div><div class="font-bold text-emerald-700 dark:text-emerald-300 text-sm">3</div><div class="text-[10px] text-stone-500">2(0)+2</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=3</div><div class="font-bold text-stone-900 dark:text-white text-sm">4</div><div class="text-[10px] text-stone-500">2(1)+1</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=4</div><div class="font-bold text-stone-900 dark:text-white text-sm">5</div><div class="text-[10px] text-stone-500">2(1)+2</div></div>
+          <div class="rounded-lg border border-rose-500/40 bg-rose-500/10 p-1.5"><div class="text-[10px] text-rose-600 dark:text-rose-400">i=5</div><div class="font-bold text-rose-700 dark:text-rose-300 text-sm">-1</div><div class="text-[10px] text-rose-600 dark:text-rose-400">kosong</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=6</div><div class="font-bold text-stone-900 dark:text-white text-sm">6</div><div class="text-[10px] text-stone-500">2(2)+2</div></div>
+          <div class="rounded-lg border border-rose-500/40 bg-rose-500/10 p-1.5"><div class="text-[10px] text-rose-600 dark:text-rose-400">i=7</div><div class="font-bold text-rose-700 dark:text-rose-300 text-sm">-1</div><div class="text-[10px] text-rose-600 dark:text-rose-400">kosong</div></div>
+          <div class="rounded-lg border border-rose-500/40 bg-rose-500/10 p-1.5"><div class="text-[10px] text-rose-600 dark:text-rose-400">i=8</div><div class="font-bold text-rose-700 dark:text-rose-300 text-sm">-1</div><div class="text-[10px] text-rose-600 dark:text-rose-400">kosong</div></div>
+          <div class="rounded-lg bp-muted p-1.5"><div class="text-[10px] text-stone-500">i=9</div><div class="font-bold text-stone-900 dark:text-white text-sm">7</div><div class="text-[10px] text-stone-500">2(4)+1</div></div>
+        </div>
+      </div>
+
+      <!-- Bottom Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 space-y-2">
+          <div class="font-display font-bold text-base text-stone-900 dark:text-white">
+            Urutan Kondisi Basis: Cek Batas Indeks Lebih Dulu
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+            <div class="p-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200">
+              <div class="font-bold mb-1">AMAN (Short-Circuit)</div>
+              <code>if (i &gt;= n || a[i] == -1)</code>
+              <div class="text-[11px] opacity-85 mt-1 font-sans">Saat <code class="font-mono">i &gt;= n</code>, <code class="font-mono">a[i]</code> tidak pernah dibaca.</div>
+            </div>
+            <div class="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-900 dark:text-rose-200">
+              <div class="font-bold mb-1">BAHAYA (Out-of-Bounds)</div>
+              <code>if (a[i] == -1 || i &gt;= n)</code>
+              <div class="text-[11px] opacity-85 mt-1 font-sans">Membaca memori liar sebelum tahu <code class="font-mono">i</code> melewati <code class="font-mono">n</code>.</div>
+            </div>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300">
+            Jika valid, buat node dengan <code class="font-mono font-bold">createNode(a[i])</code>, pasang <code class="font-mono">left = fromArray(a, n, 2*i+1)</code> dan <code class="font-mono">right = fromArray(a, n, 2*i+2)</code>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 space-y-2">
+          <div class="font-display font-bold text-base text-stone-900 dark:text-white">
+            Latihan 2a: Pemborosan Memori pada Skewed Tree
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            Representasi array padat hanya efisien saat pohon mendekati lengkap. Pada right-skewed tree, setiap langkah turun ke <code class="font-mono">right child</code> melompat dari indeks <code class="font-mono">i</code> ke <code class="font-mono">2i + 2</code>.
+          </p>
+          <div class="bp-muted rounded-lg p-3 font-mono text-xs space-y-1 text-stone-800 dark:text-stone-200">
+            <div>Level 0 (root)  -&gt; indeks <b>0</b></div>
+            <div>Level 1 (right) -&gt; indeks <b>2(0) + 2 = 2</b> (sel 1 kosong)</div>
+            <div>Level k (right) -&gt; indeks melonjak eksponensial ~ <b>2^(k+1) - 2</b></div>
+          </div>
+          <p class="text-xs text-amber-800 dark:text-amber-300 font-medium">
+            Hitung sendiri di Lembar Jawaban 2a: banyak sel terbuang pada Gambar 1 dan ukuran array untuk rantai kanan 1 -&gt; 2 -&gt; 3 -&gt; 4.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 5: LATIHAN 3 - BST INSERT, SEARCH, MIN, MAX -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          04 • Latihan 3 (No. 9–12) • Binary Search Tree
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Invarian Urutan BST, <code class="font-mono">Node *&amp;p</code> &amp; Penghitung <code class="font-mono">comparisons</code>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 cols: insert & Node *& -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="bp-card rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-stone-900 dark:text-white">bool insert(Node *&amp;p, int x)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">Pass-by-Reference</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              Setiap penyisipan turun mengikuti kunci: bila <code class="font-mono">x &lt; p-&gt;key</code> masuk ke <code class="font-mono">p-&gt;left</code>, bila <code class="font-mono">x &gt; p-&gt;key</code> masuk ke <code class="font-mono">p-&gt;right</code>. Saat <code class="font-mono">p == nullptr</code>, barulah node baru dibuat dengan <code class="font-mono">p = createNode(x)</code>. Bila kunci sudah ada (<code class="font-mono">x == p-&gt;key</code>), kembalikan <code class="font-mono">false</code>.
+            </p>
+            <div class="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-xs text-stone-800 dark:text-rose-100">
+              <b>Mengapa wajib <code class="font-mono">Node *&amp;p</code>?</b> Tanpa simbol <code class="font-mono">&amp;</code>, <code class="font-mono">p</code> hanya salinan lokal. Node baru memang tercacat di <code class="font-mono">newCount</code>, tetapi pointer <code class="font-mono">root</code> atau child milik pemanggil tetap <code class="font-mono">nullptr</code> sehingga node terlepas dan bocor.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bp-card rounded-xl p-3.5 text-xs space-y-1">
+              <div class="font-mono font-bold text-emerald-700 dark:text-emerald-400">int findMin(const Node *p)</div>
+              <p class="text-stone-700 dark:text-stone-300">
+                Nilai terkecil selalu berada di ujung paling kiri. Cukup ikuti <code class="font-mono">p-&gt;left</code> selama tidak <code class="font-mono">nullptr</code>.
+              </p>
+            </div>
+            <div class="bp-card rounded-xl p-3.5 text-xs space-y-1">
+              <div class="font-mono font-bold text-amber-700 dark:text-amber-400">int findMax(const Node *p)</div>
+              <p class="text-stone-700 dark:text-stone-300">
+                Nilai terbesar selalu berada di ujung paling kanan. Cukup ikuti <code class="font-mono">p-&gt;right</code> selama tidak <code class="font-mono">nullptr</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: search & comparisons++ -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-stone-900 dark:text-white">bool search(const Node *p, int x)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold">Latihan 3 No. 10</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              Mulai dari <code class="font-mono">p</code>, ulangi selama <code class="font-mono">p != nullptr</code>: naikkan <code class="font-mono font-bold text-amber-700 dark:text-amber-300">comparisons++</code> tepat SATU kali untuk node yang sedang dicek, cocokkan dengan <code class="font-mono">p-&gt;key</code>, lalu belok kiri atau kanan.
+            </p>
+          </div>
+
+          <div class="rounded-lg bg-stone-900 dark:bg-carbon-950 border border-stone-700 p-3 font-mono text-xs text-stone-200 space-y-1">
+            <div class="text-stone-400">// Contoh dari Modul halaman 5:</div>
+            <div class="text-emerald-400">Gambar 2, search  5 : ada  comparisons = 1</div>
+            <div class="text-stone-400 pt-1">// Cek posisi increment di loop:</div>
+            <div>while (p != nullptr) {</div>
+            <div class="text-amber-300">    comparisons++;   // 1x per node</div>
+            <div>    if (x == p-&gt;key) return true;</div>
+            <div>    p = (x &lt; p-&gt;key) ? p-&gt;left : p-&gt;right;</div>
+            <div>}</div>
+          </div>
+
+          <div class="bp-muted rounded-lg p-2.5 text-xs text-stone-700 dark:text-stone-300">
+            <b>Kesalahan umum:</b> menaruh <code class="font-mono">comparisons++</code> di luar loop (selalu 1) atau menghitung terpisah untuk <code class="font-mono">==</code> dan <code class="font-mono">&lt;</code> (terhitung ganda per node).
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 6: SIMULATOR 1 (GSAP 60 FPS) -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            05 • Simulator Interaktif • GSAP 60 FPS Deterministik
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-black text-stone-900 dark:text-white">
+            Workbench Operasi BST &amp; Simulasi Bug Memori
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="sim1Preset" class="text-xs font-mono font-bold text-stone-700 dark:text-stone-300">Tree:</label>
+          <select id="sim1Preset" onchange="sim1ChangePreset(this.value)" class="px-2.5 py-1.5 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] text-xs font-mono text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="gambar2" class="bg-white dark:bg-carbon-900 text-stone-900 dark:text-stone-100">Gambar 2 BST (9 node, height 3)</option>
+            <option value="balanced7" class="bg-white dark:bg-carbon-900 text-stone-900 dark:text-stone-100">Balanced 7 (4 2 6 1 3 5 7)</option>
+            <option value="skewed4" class="bg-white dark:bg-carbon-900 text-stone-900 dark:text-stone-100">Skewed Right (1 -&gt; 2 -&gt; 3 -&gt; 4)</option>
+            <option value="single" class="bg-white dark:bg-carbon-900 text-stone-900 dark:text-stone-100">Satu Node (7, height 0)</option>
+            <option value="empty" class="bg-white dark:bg-carbon-900 text-stone-900 dark:text-stone-100">Tree Kosong (nullptr, height -1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <!-- Control Column -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-2">
+          <div class="bp-card rounded-xl p-3 space-y-1.5">
+            <div class="font-mono text-[11px] font-bold text-stone-600 dark:text-stone-400 uppercase">Operasi BST (Gambar 2 / Preset)</div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono text-xs">
+              <button onclick="sim1Play('search_hit')" id="btnS1SearchHit" class="py-1.5 px-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition">search(8) ada</button>
+              <button onclick="sim1Play('search_miss')" id="btnS1SearchMiss" class="py-1.5 px-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold transition">search(10) miss</button>
+              <button onclick="sim1Play('insert_new')" id="btnS1InsertNew" class="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">insert(10) baru</button>
+              <button onclick="sim1Play('insert_dup')" id="btnS1InsertDup" class="py-1.5 px-2 rounded-lg bg-stone-700 hover:bg-stone-600 text-white font-bold transition">insert(7) kembar</button>
+              <button onclick="sim1Play('delete_leaf')" id="btnS1DelLeaf" class="py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">delete(4) 0 child</button>
+              <button onclick="sim1Play('delete_one')" id="btnS1DelOne" class="py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold transition">delete(12) 1 child</button>
+            </div>
+            <button onclick="sim1Play('delete_two')" id="btnS1DelTwo" class="w-full py-1.5 px-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-mono font-bold text-xs transition">
+              deleteKey(9) 2 children -&gt; Predecessor 8
+            </button>
+
+            <div class="pt-1 border-t border-[var(--border-line)] space-y-1">
+              <div class="font-mono text-[10px] font-bold text-rose-700 dark:text-rose-400 uppercase">Simulasi Jebakan (Counter-Example)</div>
+              <div class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                <button onclick="sim1Play('trap_no_ref')" id="btnS1TrapRef" class="py-1.5 px-2 rounded-lg border border-rose-500/50 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold transition">
+                  insert tanpa &amp;
+                </button>
+                <button onclick="sim1Play('trap_dup_pred')" id="btnS1TrapPred" class="py-1.5 px-2 rounded-lg border border-rose-500/50 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-bold transition">
+                  lupa hapus pred
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrubber Card -->
+          <div class="bp-card rounded-xl p-3 font-mono text-xs space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-stone-600 dark:text-stone-400">
+              <span class="font-bold">SCRUBBER TIMELINE</span>
+              <div class="flex gap-1">
+                <button onclick="sim1SetSpeed(0.5)" id="s1Spd05" class="px-1.5 py-0.5 rounded bp-muted text-stone-800 dark:text-stone-200">0.5x</button>
+                <button onclick="sim1SetSpeed(1.0)" id="s1Spd10" class="px-1.5 py-0.5 rounded bg-amber-500 text-stone-950 font-bold">1x</button>
+                <button onclick="sim1SetSpeed(2.0)" id="s1Spd20" class="px-1.5 py-0.5 rounded bp-muted text-stone-800 dark:text-stone-200">2x</button>
+              </div>
+            </div>
+            <input type="range" id="sim1Slider" min="0" max="100" value="0" step="0.1" oninput="sim1Scrub(this.value)" class="w-full accent-amber-500 cursor-pointer text-stone-900 dark:text-stone-100">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <button onclick="sim1Step(-1)" title="Langkah Sebelumnya" class="px-2 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-bold">&lt;</button>
+                <button onclick="sim1TogglePlay()" id="sim1BtnPlay" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold">Putar</button>
+                <button onclick="sim1Step(1)" title="Langkah Berikutnya" class="px-2 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-bold">&gt;</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="sim1Finish()" class="px-2 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">Akhir</button>
+                <button onclick="sim1Reset()" class="px-2 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Stage Column -->
+        <div class="lg:col-span-8 flex flex-col justify-between gap-2">
+          <div class="bp-card rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <div class="flex items-center gap-3 text-stone-800 dark:text-stone-200">
+              <span>Langkah: <b id="s1StepDisp" class="text-amber-700 dark:text-amber-400">0/0</b></span>
+              <span>Comparisons: <b id="s1CompDisp" class="text-sky-700 dark:text-sky-400">0</b></span>
+              <span>Alokasi (new/del): <b id="s1AllocDisp" class="text-emerald-700 dark:text-emerald-400">9/0</b></span>
+            </div>
+            <span id="s1PhaseBadge" class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-bold">Siap</span>
+          </div>
+
+          <div class="bp-card rounded-xl px-3 py-1.5 font-mono text-xs flex items-center gap-2">
+            <span class="text-stone-500 dark:text-stone-400 font-bold shrink-0">TRACE C++:</span>
+            <code id="s1CodeBadge" class="text-sky-700 dark:text-amber-300 font-semibold truncate">// Pilih preset tree dan operasi di kiri</code>
+          </div>
+
+          <div class="rounded-xl bg-[#0D1014] border border-stone-700 overflow-hidden shadow-md">
+            <svg id="sim1Svg" viewBox="0 0 880 285" class="w-full h-[265px] select-none">
+              <defs>
+                <marker id="s1ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B" />
+                </marker>
+                <marker id="s1ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F43F5E" />
+                </marker>
+              </defs>
+              <g id="s1LayerEdges"></g>
+              <g id="s1LayerNodes"></g>
+              <g id="s1LayerOverlay"></g>
+              <g id="s1LayerPanel"></g>
+              <g id="s1LayerCursor"></g>
+            </svg>
+          </div>
+
+          <div id="s1Narration" class="bp-card rounded-xl px-3 py-2 text-xs text-stone-800 dark:text-stone-200 min-h-[38px] flex items-center">
+            Pilih operasi atau geser slider bolak-balik untuk mengamati pergerakan pointer dan Allocation Balance.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 7: LATIHAN 4 - DELETEKEY & PREDECESSOR -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          06 • Latihan 4 (No. 13) • Menghapus Node BST
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Tiga Kasus <code class="font-mono">deleteKey(Node *&amp;p, int x)</code> &amp; Aturan Predecessor
+        </h2>
+      </div>
+
+      <!-- 3 Cases Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bp-card rounded-xl p-4 border-t-4 border-t-emerald-500 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base text-stone-900 dark:text-white">Kasus 1: 0 Child (Leaf)</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">Mudah</span>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            Contoh <code class="font-mono">deleteKey(4)</code> pada Gambar 2. Kedua pointer child bernilai <code class="font-mono">nullptr</code>. Simpan <code class="font-mono">old = p</code>, set <code class="font-mono">p = nullptr</code> (lewat referensi <code class="font-mono">*&amp;</code>), lalu <code class="font-mono">freeNode(old)</code>.
+          </p>
+        </div>
+
+        <div class="bp-card rounded-xl p-4 border-t-4 border-t-sky-500 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base text-stone-900 dark:text-white">Kasus 2: 1 Child</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold">Bypass</span>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            Contoh <code class="font-mono">deleteKey(12)</code> yang hanya punya right child <code class="font-mono">20</code>. Simpan <code class="font-mono">old = p</code>, arahkan <code class="font-mono">p</code> ke child yang ada (Kasus 1 &amp; 2 bisa digabung!), lalu <code class="font-mono">freeNode(old)</code>.
+          </p>
+        </div>
+
+        <div class="bp-card rounded-xl p-4 border-t-4 border-t-amber-500 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-base text-stone-900 dark:text-white">Kasus 3: 2 Children</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold">Predecessor</span>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            Contoh <code class="font-mono">deleteKey(9)</code>: ambil <code class="font-mono">findMax(p-&gt;left)</code> (hasilnya <code class="font-mono">8</code>), salin ke <code class="font-mono">p-&gt;key</code>, lalu panggil <code class="font-mono">deleteKey(p-&gt;left, 8)</code> agar node asli <code class="font-mono">8</code> dibebaskan tepat satu kali.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Split: Proof & Predecessor vs Successor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 space-y-2">
+          <div class="font-display font-bold text-sm text-stone-900 dark:text-white">
+            Mengapa Predecessor Pasti Jatuh ke Kasus Mudah (Latihan 4a)?
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            Predecessor adalah node paling kanan di <code class="font-mono">left subtree</code>. Karena paling kanan, predecessor <b>tidak mungkin punya right child</b> (kalau punya, right child itu yang lebih besar). Paling banyak ia hanya punya satu <code class="font-mono">left child</code>, sehingga penghapusan keduanya dijamin berhenti di Kasus 1 atau Kasus 2 tanpa rekursi berantai.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 space-y-2 border-l-4 border-l-rose-500">
+          <div class="font-display font-bold text-sm text-rose-700 dark:text-rose-300">
+            Predecessor vs Successor (Latihan 4b)
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            Secara teori, mengganti node 2 child dengan <b>successor</b> (<code class="font-mono">findMin(p-&gt;right)</code>) tetap mempertahankan sifat BST. Namun <code class="font-mono">uji_mandiri.cpp</code> kasus 22–23 memeriksa bentuk preorder spesifik sesuai konvensi modul (<b>predecessor</b>), sehingga kode yang memakai successor akan dinyatakan <code class="font-mono font-bold text-rose-600 dark:text-rose-400">GAGAL</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 8: LATIHAN 5 - ISBST & KASUS UJI 28 -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          07 • Latihan 5 (No. 14–15) • Validasi Invarian BST
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Mengapa Cek Child Langsung Keliru, dan Cara Merancang <code class="font-mono">uji_saya.h</code>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left 5 cols: Gambar 3 Trap -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">FIG 03 • GAMBAR 3 (BUKAN BST)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">5(3(-, 6), 9)</span>
+            </div>
+            <svg viewBox="0 0 300 155" class="w-full h-36 select-none">
+              <line x1="150" y1="26" x2="90" y2="76" stroke="#64748B" stroke-width="2"/>
+              <line x1="150" y1="26" x2="210" y2="76" stroke="#64748B" stroke-width="2"/>
+              <line x1="90" y1="76" x2="132" y2="126" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="4,3"/>
+              <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
+                <circle cx="150" cy="26" r="16" fill="#1E2329" stroke="#F59E0B" stroke-width="2"/><text x="150" y="30" fill="#F3F4F6">5</text>
+                <circle cx="90" cy="76" r="15" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="90" y="80" fill="#F3F4F6">3</text>
+                <circle cx="210" cy="76" r="15" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="210" y="80" fill="#F3F4F6">9</text>
+                <circle cx="132" cy="126" r="15" fill="#450A0A" stroke="#F43F5E" stroke-width="2.5"/><text x="132" y="130" fill="#FDA4AF">6</text>
+              </g>
+              <rect x="148" y="114" width="144" height="20" rx="4" fill="#450A0A" stroke="#F43F5E" stroke-width="1"/>
+              <text x="220" y="128" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">6 &gt; 5 di left subtree!</text>
+            </svg>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            Di node <code class="font-mono">3</code>, child kanannya <code class="font-mono">6 &gt; 3</code> tampak sah secara lokal. Namun <code class="font-mono">6</code> berada di <b>left subtree</b> dari <code class="font-mono">5</code> yang seharusnya hanya memuat nilai <code class="font-mono">&lt; 5</code>.
+          </p>
+        </div>
+
+        <!-- Right 7 cols: inRange + Case 28 strategy -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+          <div class="bp-card rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400">Solusi: Bawa Rentang Batas (low, high)</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bp-muted text-stone-700 dark:text-stone-300">pakai long long</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              Setiap node wajib memenuhi <code class="font-mono font-bold">low &lt; p-&gt;key &amp;&amp; p-&gt;key &lt; high</code> (ketat, tidak pakai <code class="font-mono">&lt;=</code> agar kunci kembar ditolak). Saat turun ke kiri persempit <code class="font-mono">high = p-&gt;key</code>; saat turun ke kanan persempit <code class="font-mono">low = p-&gt;key</code>.
+            </p>
+            <div class="rounded-lg bg-stone-900 dark:bg-carbon-950 border border-stone-700 px-3 py-2 font-mono text-xs text-stone-200">
+              <span class="text-amber-300">// Batas awal di luar rentang int 32-bit (aman di Windows &amp; Linux):</span><br>
+              inRange(p, -2147483649LL, 2147483648LL);
+            </div>
+          </div>
+
+          <div class="bp-card rounded-xl p-4 border-l-4 border-l-amber-500 space-y-1.5">
+            <div class="font-display font-bold text-sm text-stone-900 dark:text-white">
+              Latihan 5 No. 15: Strategi Merancang Kasus Uji No. 28 (<code class="font-mono">uji_saya.h</code>)
+            </div>
+            <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+              Kasus 25–26 hanya menguji empat tree. Agar nilai penuh, kasus 28 harus menangkap bug yang <b>lolos</b> dari kasus 25–26, bukan sekadar mengganti angka Gambar 3:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono pt-0.5">
+              <div class="p-2 rounded bp-muted text-stone-800 dark:text-stone-200">Ide A: tree berkunci kembar (tangkap bug <code class="font-bold">&lt;= / &gt;=</code>)</div>
+              <div class="p-2 rounded bp-muted text-stone-800 dark:text-stone-200">Ide B: pelanggaran BST baru muncul di level 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 9: NERACA ONGKOS & BUILD BALANCED -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            08 • Analisis Biaya &amp; Pengayaan (No. 16) • Bagian B
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+            Dampak Urutan Insert pada Biaya Search &amp; <code class="font-mono">buildBalanced</code>
+          </h2>
+        </div>
+        <div class="flex gap-1.5 font-mono text-xs">
+          <button onclick="setCostView('skew')" id="btnCostSkew" class="px-3 py-1.5 rounded bg-rose-600 text-white font-bold">Insert Terurut (Buruk)</button>
+          <button onclick="setCostView('bal')" id="btnCostBal" class="px-3 py-1.5 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold">Insert Seimbang / Midpoint</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left 7 cols: Interactive SVG & Scaling Slider -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span id="costTitle" class="font-bold text-rose-700 dark:text-rose-400">insert 1 2 3 4 5 6 7 -&gt; Skewed Tree (height = 6)</span>
+            <span id="costBadge" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold">Praktis Linked List</span>
+          </div>
+
+          <svg id="costSvg" viewBox="0 0 540 165" class="w-full h-40 rounded-lg bg-[#0D1014] border border-stone-700 select-none"></svg>
+
+          <!-- Interactive N Scale Explorer -->
+          <div class="bp-muted rounded-lg p-3 space-y-1.5 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-stone-800 dark:text-stone-200">Skala Jumlah Kunci: <span id="costNVal" class="text-amber-700 dark:text-amber-400">N = 127</span></span>
+              <span class="text-[11px] text-stone-600 dark:text-stone-400">Geser untuk bandingkan pertumbuhan tinggi</span>
+            </div>
+            <input type="range" id="costNSlider" min="0" max="4" step="1" value="2" oninput="updateCostScale(this.value)" class="w-full accent-amber-500 cursor-pointer text-stone-900 dark:text-stone-100">
+            <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+              <div class="p-2 rounded bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-200">
+                Skewed (terurut): height = <b id="costSkewH">126</b>, rerata ≈ <b id="costSkewAvg">64.0</b> cmp
+              </div>
+              <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200">
+                Balanced (mid): height = <b id="costBalH">6</b>, maks ≈ <b id="costBalAvg">7</b> cmp
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Formulas & Pengayaan -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+          <div class="bp-card rounded-xl p-4 space-y-2">
+            <div class="font-display font-bold text-sm text-stone-900 dark:text-white">
+              Rumus Comparisons pada <code class="font-mono">search(root, x)</code> (Latihan 3a–3c)
+            </div>
+            <div class="space-y-1.5 text-xs text-stone-700 dark:text-stone-300">
+              <div class="p-2 rounded bp-muted font-mono">
+                Kunci ada: <b>depth(node) + 1</b>
+              </div>
+              <div class="p-2 rounded bp-muted font-mono">
+                Kunci tidak ada: <b>depth(node terakhir) + 1</b>
+              </div>
+              <p class="leading-relaxed pt-1">
+                Jika <i>N</i> kunci masuk dalam keadaan terurut, semua node hanya memakai <code class="font-mono">right child</code>. Rerata pencariannya menjadi <code class="font-mono font-bold">(N + 1) / 2</code>, sama persis dengan pencarian beruntun pada linked list Modul 4.
+              </p>
+            </div>
+          </div>
+
+          <div class="bp-card rounded-xl p-4 border-l-4 border-l-emerald-500 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-sm text-stone-900 dark:text-white">Pengayaan No. 16: buildBalanced (+5)</span>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">Divide &amp; Conquer</span>
+            </div>
+            <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+              Dari array terurut <code class="font-mono">a[left..right]</code>, bila <code class="font-mono">left &gt; right</code> kembalikan <code class="font-mono">nullptr</code>. Pilih elemen tengah <code class="font-mono">mid = (left + right) / 2</code> sebagai root, lalu bangun kiri dari <code class="font-mono">[left..mid-1]</code> dan kanan dari <code class="font-mono">[mid+1..right]</code>.
+            </p>
+            <div class="text-[11px] font-mono text-amber-800 dark:text-amber-300">
+              Jalankan ./uji untuk catat angka asli N = 7 &amp; N = 1000 di Bagian B.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 10: LATIHAN 6 - PERINTAH.CPP CLI -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          09 • Latihan 6 • Program Pengelola BST Berbasis Perintah
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Kontrak Input/Output <code class="font-mono">perintah.cpp</code> &amp; Jebakan <code class="font-mono">scanf</code>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 cols: Spec Table -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4 overflow-x-auto">
+          <div class="font-mono text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
+            FORMAT KELUARAN WAJIB PERSIS (DIUJI DENGAN <code class="text-amber-700 dark:text-amber-400">diff</code>)
+          </div>
+          <table class="w-full text-left text-xs font-mono border-collapse">
+            <thead>
+              <tr class="border-b-2 border-[var(--border-line)] text-stone-600 dark:text-stone-400">
+                <th class="py-1.5 pr-3">Perintah</th>
+                <th class="py-1.5">Format Keluaran Persis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+              <tr><td class="py-1.5 pr-3 font-bold">INSERT x</td><td class="py-1.5"><code class="text-emerald-700 dark:text-emerald-300">INSERT x: berhasil</code> / <code class="text-amber-700 dark:text-amber-300">INSERT x: sudah ada</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">SEARCH x</td><td class="py-1.5"><code>SEARCH x: ada</code> / <code>SEARCH x: tidak ada</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">DELETE x</td><td class="py-1.5"><code>DELETE x: berhasil</code> / <code>DELETE x: tidak ada</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">PRE / IN / POST</td><td class="py-1.5"><code>NAMA: 20 30 ...</code> | kosong: <code>INORDER: (kosong)</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">INFO</td><td class="py-1.5"><code>INFO: node n, leaf d, height t, min a, max b</code> / <code>INFO: tree kosong</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">EXIT / EOF</td><td class="py-1.5"><code>destroyTree(root)</code> lalu <code>EXIT: n node dibebaskan</code></td></tr>
+              <tr><td class="py-1.5 pr-3 font-bold">lainnya</td><td class="py-1.5"><code>perintah tidak dikenal: NAMA</code> + buang sisa baris</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right 5 cols: Parsing Rules & Runtime Traps -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+          <div class="bp-card rounded-xl p-3.5 border-l-4 border-l-rose-500 text-xs space-y-1.5">
+            <div class="font-display font-bold text-rose-700 dark:text-rose-300">Jebakan 1: INFO pada Tree Kosong</div>
+            <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+              <code class="font-mono">findMin</code> dan <code class="font-mono">findMax</code> mengasumsikan tree tidak kosong. Selalu periksa <code class="font-mono">if (root == nullptr)</code> lebih dulu di cabang <code class="font-mono">INFO</code> sebelum memanggil keduanya agar tidak terjadi segmentation fault.
+            </p>
+          </div>
+
+          <div class="bp-card rounded-xl p-3.5 border-l-4 border-l-amber-500 text-xs space-y-1.5">
+            <div class="font-display font-bold text-amber-800 dark:text-amber-300">Jebakan 2: Sisa Argumen Perintah Asing</div>
+            <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+              Masukan seperti <code class="font-mono">TAMBAH 5</code> menyisakan angka <code class="font-mono">5</code> di stdin. Bila tidak dibuang memakai <code class="font-mono">scanf("%*[^\n]")</code>, token <code class="font-mono">5</code> akan terbaca pada iterasi berikutnya sebagai perintah tidak dikenal baru.
+            </p>
+          </div>
+
+          <div class="bp-muted rounded-xl p-3 font-mono text-xs text-stone-800 dark:text-stone-200">
+            Jangan tulis ulang algoritma tree di <code class="font-bold">main()</code>: cukup panggil fungsi <code class="font-bold">tree.h</code> dan pastikan <code class="font-bold">perintah[16]</code> dibaca lewat <code class="font-bold">scanf("%15s", perintah)</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 11: DEBUGGING & PETA 28 KASUS UJI -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          10 • Panduan Diagnosis • uji_mandiri.cpp
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Peta 28 Kasus Uji &amp; Gejala Bug yang Sering Muncul
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 5 cols: Map -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-stone-700 dark:text-stone-300">CAKUPAN PENGUJI MANDIRI</div>
+          <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+            <div class="p-2 rounded bp-muted"><b>1–11:</b> Latihan 1 (Traversal, dasar, destroy)</div>
+            <div class="p-2 rounded bp-muted"><b>12–14:</b> Latihan 2 (fromArray)</div>
+            <div class="p-2 rounded bp-muted"><b>15–19:</b> Latihan 3 (insert, search, min/max)</div>
+            <div class="p-2 rounded bp-muted"><b>20–24:</b> Latihan 4 (deleteKey 0/1/2 child)</div>
+            <div class="p-2 rounded bp-muted"><b>25–26:</b> Latihan 5 (isBST)</div>
+            <div class="p-2 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"><b>27:</b> Pengayaan (buildBalanced)</div>
+          </div>
+          <div class="p-2.5 rounded border border-amber-500/40 bg-amber-500/10 text-xs text-stone-800 dark:text-amber-100">
+            <b>Bagian C (No. 28):</b> Kasus rancangan sendiri di <code class="font-mono">uji_saya.h</code>.<br>
+            <b>Catatan awal:</b> Kerangka kosong sudah meluluskan kasus 4 &amp; 26 secara kebetulan (tidak dinilai jika fungsi masih kosong).
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Symptom Table -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4 overflow-x-auto">
+          <div class="font-mono text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">TABEL DIAGNOSIS GEJALA GAGAL</div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b-2 border-[var(--border-line)] text-stone-600 dark:text-stone-400">
+                <th class="py-1.5 pr-3">Gejala di Keluaran Penguji</th>
+                <th class="py-1.5">Kemungkinan Penyebab Utama</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kasus 15–19 GAGAL &amp; bocor 10 node</td>
+                <td class="py-1.5">Parameter <code class="font-mono">insert</code> lupa memakai referensi <code class="font-mono">Node *&amp;p</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kasus 11 GAGAL: root BUKAN nullptr</td>
+                <td class="py-1.5"><code class="font-mono">destroyTree</code> lupa menyetel <code class="font-mono">p = nullptr</code> atau tidak memakai <code class="font-mono">*&amp;p</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kasus 22–23 kunci dobel / dibebaskan 0</td>
+                <td class="py-1.5">Predecessor disalin ke <code class="font-mono">p-&gt;key</code> tapi lupa dihapus dari <code class="font-mono">p-&gt;left</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kasus 22–23 gagal bentuk preorder</td>
+                <td class="py-1.5">Memakai successor (<code class="font-mono">right subtree</code>) alih-alih predecessor.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kasus 26 GAGAL pada 5(3(-,6),9)</td>
+                <td class="py-1.5"><code class="font-mono">isBST</code> hanya memeriksa child langsung tanpa batas <code class="font-mono">(low, high)</code>.</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-3 font-mono text-rose-700 dark:text-rose-400">Kebocoran memori &gt; 0</td>
+                <td class="py-1.5">Memakai <code class="font-mono">delete</code> langsung alih-alih <code class="font-mono">freeNode</code>, atau ada node tertinggal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 12: WORKFLOW, RUBRIK & CHECKLIST -->
+    <div class="slide slide-enter hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          11 • Penutup • Kompilasi, Rubrik &amp; Pengumpulan
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-stone-900 dark:text-white mt-0.5">
+          Alur Kerja Bertahap &amp; Checklist <code class="font-mono">11_Lab_&lt;NIM&gt;</code>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Commands & Workflow -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="rounded-xl bg-stone-900 dark:bg-carbon-950 border border-stone-700 p-4 space-y-2 text-stone-100">
+            <div class="font-mono text-xs font-bold text-amber-400">PERINTAH KOMPILASI &amp; UJI RESMI (NOL WARNING)</div>
+            <pre class="font-mono text-[11px] sm:text-xs bg-black/50 p-3 rounded-lg border border-stone-800 overflow-x-auto leading-relaxed"><code>g++ -std=c++17 -Wall -Wextra -pedantic uji_mandiri.cpp -o uji
+./uji
+
+g++ -std=c++17 -Wall -Wextra -pedantic perintah.cpp -o perintah
+./perintah &lt; contoh_masukan.txt &gt; keluaran_saya.txt
+diff keluaran_saya.txt keluaran_harapan.txt</code></pre>
+            <p class="text-xs text-stone-300">
+              Kerjakan satu nomor lalu langsung kompilasi dan uji. Jangan menunggu seluruh 16 fungsi selesai baru menjalankan <code class="font-mono text-amber-300">./uji</code>.
+            </p>
+          </div>
+
+          <div class="bp-card rounded-xl p-4 space-y-2">
+            <div class="font-display font-bold text-sm text-stone-900 dark:text-white">Bobot Nilai Sesi (Total 100 + Bonus 5)</div>
+            <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 font-mono text-center text-xs">
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L1</div><b>18</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L2</div><b>8</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L3</div><b>18</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L4</div><b>20</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L5</div><b>12</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">L6</div><b>18</b></div>
+              <div class="p-2 rounded bp-muted"><div class="text-[10px] text-stone-500">Clean</div><b>6</b></div>
+              <div class="p-2 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><div class="text-[10px]">Bonus</div><b>+5</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Submission Checklist -->
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="font-display font-bold text-base text-stone-900 dark:text-white">
+              Isi Berkas Arsip <code class="font-mono text-amber-700 dark:text-amber-400">11_Lab_&lt;NIM&gt;</code>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+              <div class="p-2.5 rounded-lg bp-muted flex items-start gap-2.5">
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-400">01</span>
+                <span><code class="font-mono font-bold">tree.h</code>, <code class="font-mono font-bold">perintah.cpp</code>, dan <code class="font-mono font-bold">uji_saya.h</code> yang sudah mencantumkan Nama dan NIM di header komentar.</span>
+              </div>
+              <div class="p-2.5 rounded-lg bp-muted flex items-start gap-2.5">
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-400">02</span>
+                <span>Screenshot keluaran lengkap <code class="font-mono">./uji</code> (Bagian A, B, C, serta baris <b>tidak ada kebocoran</b>) dan hasil <code class="font-mono">diff</code> Latihan 6 yang kosong.</span>
+              </div>
+              <div class="p-2.5 rounded-lg bp-muted flex items-start gap-2.5">
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-400">03</span>
+                <span>Lembar jawaban lengkap (1a, 1b, 2a, salinan Bagian B, 3a–3c, 4a–4b, gambar kasus 28 pada 5a, dan Pengayaan bila dikerjakan).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-xs text-emerald-900 dark:text-emerald-200 font-medium">
+            Pastikan baris terakhir penguji berbunyi <b>tidak ada kebocoran</b> dan kompilasi bersih tanpa warning agar nilai Kebersihan (6 poin) penuh.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM CONTROL BAR -->
+  <footer class="h-14 border-t border-[var(--border-line)] bg-[var(--bg-surface)]/95 backdrop-blur px-5 flex items-center justify-between z-30 shrink-0 select-none">
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" id="btnPrevSlide" class="px-3.5 py-1.5 rounded-lg bp-muted hover:border-amber-500 text-stone-800 dark:text-stone-200 text-xs font-bold transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        <span>Sebelumnya</span>
+      </button>
+      <button onclick="nextSlide()" id="btnNextSlide" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-extrabold transition flex items-center gap-1.5">
+        <span>Selanjutnya</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+
+    <div id="slideDotsContainer" class="hidden md:flex items-center gap-1.5"></div>
+
+    <div class="text-[11px] text-stone-600 dark:text-stone-400 font-mono hidden sm:block">
+      <kbd class="px-1.5 py-0.5 rounded bp-muted">←</kbd> <kbd class="px-1.5 py-0.5 rounded bp-muted">→</kbd> | Menu: <kbd class="px-1.5 py-0.5 rounded bp-muted">M</kbd> | Tema: <kbd class="px-1.5 py-0.5 rounded bp-muted">T</kbd> | Full: <kbd class="px-1.5 py-0.5 rounded bp-muted">F</kbd>
+    </div>
+  </footer>
+
+  <!-- SLIDE MENU MODAL -->
+  <div id="slideMenuModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bp-card rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-[var(--border-line)] flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-stone-900 dark:text-white text-base">
+          Daftar Slide: Modul 11 (Pekan 12) Binary Tree &amp; BST
+        </h3>
+        <button onclick="toggleSlideMenu()" class="p-1.5 rounded-lg bp-muted text-stone-700 dark:text-stone-300 font-mono text-xs font-bold">ESC</button>
+      </div>
+      <div id="slideMenuList" class="p-3 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    //  NAVIGATION, THEME & FULLSCREEN CONTROLLER
+    // =====================================================================
+    const slideTitles = [
+      "01. Cover: Binary Tree & Binary Search Tree",
+      "02. Latar Belakang, Konvensi & Aturan Lab",
+      "03. Latihan 1: Traversal Rekursif, Height & Destroy",
+      "04. Latihan 2: fromArray & Skewed Space Trap",
+      "05. Latihan 3: BST insert, search, findMin & findMax",
+      "06. Simulator 1: Workbench Operasi BST & Trap Memori",
+      "07. Latihan 4: deleteKey 3 Kasus & Predecessor",
+      "08. Latihan 5: isBST Range Check & Kasus Uji 28",
+      "09. Simulator 2: Biaya Urutan Insert & buildBalanced",
+      "10. Latihan 6: Program CLI perintah.cpp & Jebakan scanf",
+      "11. Panduan Diagnosis & Peta 28 Kasus Uji",
+      "12. Kompilasi, Rubrik & Checklist 11_Lab_<NIM>"
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const totalSlides = slides.length;
+    document.getElementById("totalSlideNum").textContent = totalSlides;
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide) {
+          s.classList.remove("hidden");
+          s.classList.add("slide-enter");
+        } else {
+          s.classList.add("hidden");
+          s.classList.remove("slide-enter");
+        }
+      });
+      document.getElementById("currentSlideNum").textContent = currentSlide + 1;
+      document.getElementById("progressBar").style.width = (((currentSlide + 1) / totalSlides) * 100) + "%";
+
+      const prevBtn = document.getElementById("btnPrevSlide");
+      const nextBtn = document.getElementById("btnNextSlide");
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      renderDots();
+      renderMenu();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < totalSlides) {
+        currentSlide = idx;
+        updateSlide();
+      }
+    }
+
+    function renderDots() {
+      const container = document.getElementById("slideDotsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.title = slideTitles[i] || `Slide ${i + 1}`;
+        dot.className = i === currentSlide
+          ? "h-2 w-6 rounded-full bg-amber-500 transition-all"
+          : "h-2 w-2 rounded-full bg-stone-400 dark:bg-stone-600 hover:bg-amber-400 transition-all";
+        dot.onclick = () => goToSlide(i);
+        container.appendChild(dot);
+      }
+    }
+
+    function renderMenu() {
+      const list = document.getElementById("slideMenuList");
+      if (!list) return;
+      list.innerHTML = "";
+      slideTitles.forEach((title, idx) => {
+        const btn = document.createElement("button");
+        const active = idx === currentSlide;
+        btn.className = active
+          ? "w-full text-left px-3 py-2 rounded-lg bg-amber-500 text-stone-950 font-mono text-xs font-bold"
+          : "w-full text-left px-3 py-2 rounded-lg bp-muted hover:border-amber-500 text-stone-800 dark:text-stone-200 font-mono text-xs";
+        btn.textContent = title;
+        btn.onclick = () => {
+          goToSlide(idx);
+          toggleSlideMenu();
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function toggleSlideMenu() {
+      const modal = document.getElementById("slideMenuModal");
+      if (!modal) return;
+      modal.classList.toggle("hidden");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle("dark");
+      localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function toggleFullscreen() {
+      const doc = document;
+      const el = doc.documentElement;
+      const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+      if (!isFs) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+        else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+      }
+    }
+
+    function updateFullscreenIcons() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const exp = document.getElementById("fsIconExpand");
+      const cmp = document.getElementById("fsIconCompress");
+      if (exp && cmp) {
+        exp.classList.toggle("hidden", isFs);
+        cmp.classList.toggle("hidden", !isFs);
+      }
+    }
+    document.addEventListener("fullscreenchange", updateFullscreenIcons);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenIcons);
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const modal = document.getElementById("slideMenuModal");
+      const isMenuOpen = modal && !modal.classList.contains("hidden");
+      if (isMenuOpen && e.key === "Escape") {
+        toggleSlideMenu();
+        return;
+      }
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === "ArrowLeft" || e.key === "Backspace" || e.key === "PageUp") {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        toggleSlideMenu();
+      } else if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        toggleTheme();
+      } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    // =====================================================================
+    //  SLIDE 3 INTERACTIVE MINI-TREE (GAMBAR 1 TRAVERSAL HIGHLIGHT)
+    // =====================================================================
+    const MINI_NODES = {
+      1: { x: 175, y: 26 },
+      2: { x: 95, y: 70 },
+      3: { x: 245, y: 70 },
+      4: { x: 48, y: 116 },
+      5: { x: 145, y: 116 },
+      6: { x: 282, y: 116 },
+      7: { x: 112, y: 160 }
+    };
+    const MINI_TRAV = {
+      pre: { label: "PREORDER (Root - Left - Right)", order: [1, 2, 4, 5, 7, 3, 6] },
+      in: { label: "INORDER (Left - Root - Right)", order: [4, 2, 7, 5, 1, 3, 6] },
+      post: { label: "POSTORDER (Left - Right - Root)", order: [4, 7, 5, 2, 6, 3, 1] }
+    };
+
+    function setMiniTrav(mode) {
+      const cfg = MINI_TRAV[mode] || MINI_TRAV.pre;
+      const g = document.getElementById("miniTreeNodes");
+      const seqEl = document.getElementById("miniTravSeq");
+      const lblEl = document.getElementById("miniTravLabel");
+      if (!g || !seqEl || !lblEl) return;
+
+      lblEl.textContent = cfg.label;
+      seqEl.textContent = cfg.order.join(" ");
+
+      let html = "";
+      Object.entries(MINI_NODES).forEach(([k, pos]) => {
+        const ordIdx = cfg.order.indexOf(Number(k)) + 1;
+        html += `
+          <g transform="translate(${pos.x}, ${pos.y})">
+            <circle r="15" fill="#181C20" stroke="#F59E0B" stroke-width="2" />
+            <text x="0" y="4" fill="#F3F4F6" font-size="11" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${k}</text>
+            <rect x="10" y="-17" width="14" height="13" rx="3" fill="#F59E0B" />
+            <text x="17" y="-8" fill="#111315" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${ordIdx}</text>
+          </g>
+        `;
+      });
+      g.innerHTML = html;
+
+      ["pre", "in", "post"].forEach((m) => {
+        const id = "btnMini" + m.charAt(0).toUpperCase() + m.slice(1);
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = "px-2.5 py-1 rounded bg-amber-500 text-stone-950 font-bold";
+        } else {
+          btn.className = "px-2.5 py-1 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold";
+        }
+      });
+    }
+
+    // =====================================================================
+    //  SLIDE 6: DETERMINISTIC GSAP 60 FPS BST WORKBENCH (PURE f(p))
+    // =====================================================================
+    if (typeof window.gsap !== "undefined") {
+      gsap.ticker.lagSmoothing(0);
+    }
+    if (!window._rafTickerInterval) {
+      window._rafTickerInterval = setInterval(() => {
+        if (typeof window.gsap !== "undefined") gsap.ticker.tick();
+      }, 16);
+    }
+
+    const SIM1_PRESETS = {
+      gambar2: {
+        name: "Gambar 2 BST",
+        root: "5",
+        height: 3,
+        nodes: {
+          "5":  { key: 5,  x: 195, y: 46,  left: "3",  right: "9" },
+          "3":  { key: 3,  x: 80,  y: 108, left: null, right: "4" },
+          "4":  { key: 4,  x: 135, y: 170, left: null, right: null },
+          "9":  { key: 9,  x: 380, y: 108, left: "7",  right: "12" },
+          "7":  { key: 7,  x: 285, y: 170, left: "6",  right: "8" },
+          "6":  { key: 6,  x: 235, y: 232, left: null, right: null },
+          "8":  { key: 8,  x: 335, y: 232, left: null, right: null },
+          "12": { key: 12, x: 435, y: 170, left: null, right: "20" },
+          "20": { key: 20, x: 485, y: 232, left: null, right: null }
+        }
+      },
+      balanced7: {
+        name: "Balanced 7",
+        root: "4",
+        height: 2,
+        nodes: {
+          "4": { key: 4, x: 260, y: 54,  left: "2", right: "6" },
+          "2": { key: 2, x: 150, y: 130, left: "1", right: "3" },
+          "6": { key: 6, x: 370, y: 130, left: "5", right: "7" },
+          "1": { key: 1, x: 95,  y: 210, left: null, right: null },
+          "3": { key: 3, x: 205, y: 210, left: null, right: null },
+          "5": { key: 5, x: 315, y: 210, left: null, right: null },
+          "7": { key: 7, x: 425, y: 210, left: null, right: null }
+        }
+      },
+      skewed4: {
+        name: "Skewed Right",
+        root: "1",
+        height: 3,
+        nodes: {
+          "1": { key: 1, x: 120, y: 48,  left: null, right: "2" },
+          "2": { key: 2, x: 210, y: 108, left: null, right: "3" },
+          "3": { key: 3, x: 300, y: 168, left: null, right: "4" },
+          "4": { key: 4, x: 390, y: 228, left: null, right: null }
+        }
+      },
+      single: {
+        name: "Satu Node",
+        root: "7",
+        height: 0,
+        nodes: {
+          "7": { key: 7, x: 260, y: 110, left: null, right: null }
+        }
+      },
+      empty: {
+        name: "Kosong",
+        root: null,
+        height: -1,
+        nodes: {}
+      }
+    };
+
+    function clonePreset(key) {
+      return JSON.parse(JSON.stringify(SIM1_PRESETS[key] || SIM1_PRESETS.gambar2));
+    }
+
+    function sim1MakeState(presetKey, opts) {
+      const base = clonePreset(presetKey);
+      return {
+        root: base.root,
+        nodes: base.nodes,
+        cursor: opts.cursor || null,
+        cursorLabel: opts.cursorLabel || "p",
+        path: opts.path || [],
+        found: opts.found || null,
+        danger: opts.danger || null,
+        bypass: opts.bypass || null,
+        removed: opts.removed || [],
+        extraNodes: opts.extraNodes || [],
+        extraEdges: opts.extraEdges || [],
+        labelOverrides: opts.labelOverrides || {},
+        comp: opts.comp || 0,
+        newC: opts.newC !== undefined ? opts.newC : Object.keys(base.nodes).length,
+        delC: opts.delC || 0,
+        retVal: opts.retVal || "-",
+        phase: opts.phase || "Siap",
+        code: opts.code || "// Siap",
+        narr: opts.narr || "Siap."
+      };
+    }
+
+    function buildSim1Frames(presetKey, opKey) {
+      const base = clonePreset(presetKey);
+      const baseN = Object.keys(base.nodes).length;
+
+      // Handle empty preset cleanly for every operation
+      if (presetKey === "empty") {
+        if (opKey === "insert_new") {
+          return [
+            sim1MakeState("empty", { phase: "Mulai insert(10)", code: "insert(root, 10) -> p == nullptr", narr: "root bernilai nullptr. Siapkan alokasi node baru.", retVal: "..." }),
+            sim1MakeState("empty", {
+              phase: "Alokasi & Tautkan",
+              code: "if (p == nullptr) { p = createNode(10); return true; }",
+              narr: "Karena parameter Node *&p memakai referensi, root langsung menunjuk node 10. Allocation balance: new 1, del 0.",
+              extraNodes: [{ id: "10", key: 10, x: 260, y: 110, fill: "#064E3B", stroke: "#10B981" }],
+              newC: 1, retVal: "true"
+            })
+          ];
+        }
+        if (opKey === "trap_no_ref") {
+          return [
+            sim1MakeState("empty", { phase: "Trap: insert tanpa &", code: "bool insert(Node *p, int x)", narr: "Parameter p dikirim by-value (salinan lokal bernilai nullptr)." }),
+            sim1MakeState("empty", {
+              phase: "MEMORY LEAK!",
+              code: "p = createNode(10); // hanya ubah variabel lokal!",
+              narr: "Node 10 dibuat di heap (new=1), tetapi root milik pemanggil tetap nullptr saat fungsi selesai!",
+              extraNodes: [{ id: "10", key: 10, x: 380, y: 175, fill: "#450A0A", stroke: "#F43F5E", tag: "LEAK" }],
+              danger: "10", newC: 1, retVal: "true (BOCOR)"
+            })
+          ];
+        }
+        return [
+          sim1MakeState("empty", { phase: "Tree Kosong", code: "if (p == nullptr) return false;", narr: "Pada tree kosong (nullptr), pencarian atau penghapusan langsung mengembalikan false.", comp: 0, retVal: "false" })
+        ];
+      }
+
+      // Generic search/insert/delete on Gambar 2 (or adapted cleanly for other presets)
+      if (opKey === "search_hit") {
+        const target = presetKey === "gambar2" ? 8 : (presetKey === "balanced7" ? 5 : (presetKey === "skewed4" ? 3 : 7));
+        const frames = [sim1MakeState(presetKey, { phase: "Mulai search(" + target + ")", code: "search(root, " + target + "); // comparisons = 0" })];
+        let cur = base.root;
+        const path = [];
+        let comp = 0;
+        while (cur) {
+          const nd = base.nodes[cur];
+          comp++;
+          path.push(cur);
+          if (nd.key === target) {
+            frames.push(sim1MakeState(presetKey, {
+              cursor: cur, path: [...path], found: cur, comp, retVal: "true",
+              phase: "Ketemu!", code: "if (x == p->key) return true;",
+              narr: `Kunci ${target} sama dengan node ${nd.key}. Total ${comp} comparison.`
+            }));
+            break;
+          }
+          const dir = target < nd.key ? "left" : "right";
+          frames.push(sim1MakeState(presetKey, {
+            cursor: cur, path: [...path], comp, retVal: "...",
+            phase: `Cek node ${nd.key}`,
+            code: `comparisons++; // ${comp} -> belok ${dir}`,
+            narr: `Bandingkan ${target} dengan ${nd.key} (${target < nd.key ? "<" : ">"}): turun ke ${dir} child.`
+          }));
+          cur = nd[dir];
+        }
+        return frames;
+      }
+
+      if (opKey === "search_miss") {
+        const target = presetKey === "gambar2" ? 10 : 99;
+        const frames = [sim1MakeState(presetKey, { phase: "Mulai search(" + target + ")", code: "search(root, " + target + "); // comparisons = 0" })];
+        let cur = base.root;
+        const path = [];
+        let comp = 0;
+        let last = null;
+        while (cur) {
+          const nd = base.nodes[cur];
+          comp++;
+          path.push(cur);
+          last = cur;
+          const dir = target < nd.key ? "left" : "right";
+          frames.push(sim1MakeState(presetKey, {
+            cursor: cur, path: [...path], comp, retVal: "...",
+            phase: `Cek node ${nd.key}`,
+            code: `comparisons++; // ${comp} -> ${target} ${target < nd.key ? "<" : ">"} ${nd.key}`,
+            narr: `Bandingkan ${target} dengan ${nd.key}: lanjut ke ${dir} child.`
+          }));
+          cur = nd[dir];
+        }
+        frames.push(sim1MakeState(presetKey, {
+          cursor: last, path: [...path], comp, retVal: "false",
+          phase: "nullptr (Tidak Ada)",
+          code: "while (p != nullptr) berhenti -> return false;",
+          narr: `Berhenti di pointer nullptr setelah ${comp} comparison. Kunci ${target} tidak ada di BST.`
+        }));
+        return frames;
+      }
+
+      if (opKey === "insert_new") {
+        if (presetKey !== "gambar2") {
+          const newVal = presetKey === "balanced7" ? 8 : (presetKey === "skewed4" ? 5 : 10);
+          const lastKey = presetKey === "balanced7" ? "7" : (presetKey === "skewed4" ? "4" : "7");
+          const lnd = base.nodes[lastKey];
+          const nx = Math.min(490, lnd.x + 42);
+          const ny = Math.min(255, lnd.y + 42);
+          return [
+            sim1MakeState(presetKey, { cursor: base.root, path: [base.root], phase: `Mulai insert(${newVal})`, code: `insert(root, ${newVal})` }),
+            sim1MakeState(presetKey, { cursor: lastKey, path: [base.root, lastKey], phase: `Capai ${lastKey}`, code: `insert(p->right, ${newVal})`, narr: `Turun ke cabang kanan sampai bertemu nullptr di bawah ${lastKey}.` }),
+            sim1MakeState(presetKey, {
+              cursor: lastKey, path: [base.root, lastKey], newC: baseN + 1, retVal: "true",
+              phase: "Alokasi & Tautkan",
+              code: `p = createNode(${newVal}); return true;`,
+              extraNodes: [{ id: String(newVal), key: newVal, x: nx, y: ny, fill: "#064E3B", stroke: "#10B981" }],
+              extraEdges: [{ x1: lnd.x, y1: lnd.y, x2: nx, y2: ny, color: "#10B981" }],
+              narr: `Node ${newVal} dibuat (newCount +1) dan ditautkan lewat Node *&p.`
+            })
+          ];
+        }
+        return [
+          sim1MakeState("gambar2", { cursor: "5", path: ["5"], phase: "Mulai di root 5", code: "if (10 > 5) insert(p->right, 10);", narr: "10 > 5, bergerak ke right subtree (node 9)." }),
+          sim1MakeState("gambar2", { cursor: "9", path: ["5", "9"], phase: "Cek node 9", code: "if (10 > 9) insert(p->right, 10);", narr: "10 > 9, bergerak ke right child (node 12)." }),
+          sim1MakeState("gambar2", { cursor: "12", path: ["5", "9", "12"], phase: "Cek node 12", code: "if (10 < 12) insert(p->left, 10);", narr: "10 < 12, p->left bernilai nullptr." }),
+          sim1MakeState("gambar2", {
+            cursor: "12", path: ["5", "9", "12"], newC: 10, retVal: "true",
+            phase: "createNode(10)",
+            code: "if (p == nullptr) { p = createNode(10); return true; }",
+            extraNodes: [{ id: "10", key: 10, x: 392, y: 232, fill: "#064E3B", stroke: "#10B981" }],
+            extraEdges: [{ x1: 435, y1: 170, x2: 392, y2: 232, color: "#10B981" }],
+            narr: "Node 10 dialokasikan dan langsung mengisi slot 12->left melalui referensi Node *&p."
+          })
+        ];
+      }
+
+      if (opKey === "insert_dup") {
+        const dupKey = presetKey === "gambar2" ? 7 : (presetKey === "balanced7" ? 6 : (presetKey === "skewed4" ? 3 : 7));
+        const path = presetKey === "gambar2" ? ["5", "9", "7"] : (presetKey === "balanced7" ? ["4", "6"] : (presetKey === "skewed4" ? ["1", "2", "3"] : ["7"]));
+        const endId = path[path.length - 1];
+        return [
+          sim1MakeState(presetKey, { cursor: base.root, path: [base.root], phase: `Cari posisi ${dupKey}`, code: `insert(root, ${dupKey})`, narr: `Telusuri BST untuk menyisipkan ${dupKey}.` }),
+          sim1MakeState(presetKey, {
+            cursor: endId, path, danger: endId, retVal: "false", newC: baseN,
+            phase: "Kunci Kembar Ditolak",
+            code: "return false; // x == p->key, tidak ada createNode",
+            narr: `Kunci ${dupKey} sudah ada di tree. Tidak ada node baru dibuat dan insert mengembalikan false.`
+          })
+        ];
+      }
+
+      if (opKey === "trap_no_ref") {
+        if (presetKey !== "gambar2") {
+          return [
+            sim1MakeState(presetKey, { cursor: base.root, path: [base.root], phase: "Pass by Value (Node *p)", code: "bool insert(Node *p, int x) // TANPA &!", narr: "Fungsi menerima salinan alamat pointer, bukan referensi ke pointer asli." }),
+            sim1MakeState(presetKey, {
+              cursor: base.root, path: [base.root], newC: baseN + 1, retVal: "true (BOCOR)",
+              extraNodes: [{ id: "99", key: 99, x: 420, y: 245, fill: "#450A0A", stroke: "#F43F5E", tag: "LEAK" }],
+              phase: "MEMORY LEAK!",
+              code: "p = createNode(x); // pointer parent TIDAK berubah!",
+              narr: "Node baru dibuat di heap (+1 newCount), tapi tidak pernah tertaut ke tree! Saat program selesai, node itu hilang."
+            })
+          ];
+        }
+        return [
+          sim1MakeState("gambar2", { cursor: "5", path: ["5"], phase: "Pass by Value (Node *p)", code: "bool insert(Node *p, int 10) // TANPA &", narr: "Parameter p adalah salinan lokal. Perubahan pada p tidak mengubah 12->left." }),
+          sim1MakeState("gambar2", { cursor: "12", path: ["5", "9", "12"], phase: "Sampai di 12->left (nullptr)", code: "insert(p->left, 10) -> salinan p = nullptr", narr: "Salinan p menerima salinan nilai nullptr dari 12->left." }),
+          sim1MakeState("gambar2", {
+            cursor: "12", path: ["5", "9", "12"], newC: 10, retVal: "true (BOCOR)",
+            extraNodes: [{ id: "10", key: 10, x: 392, y: 246, fill: "#450A0A", stroke: "#F43F5E", tag: "LEAK" }],
+            phase: "MEMORY LEAK (1 NODE HILANG)",
+            code: "p = createNode(10); // 12->left tetap nullptr!",
+            narr: "Node 10 tercipta (new=10), tetapi 12->left tetap nullptr! destroyTree hanya membebaskan 9 node dan 1 node bocor."
+          })
+        ];
+      }
+
+      if (opKey === "delete_leaf") {
+        if (presetKey !== "gambar2") {
+          const leafId = presetKey === "balanced7" ? "1" : (presetKey === "skewed4" ? "4" : "7");
+          return [
+            sim1MakeState(presetKey, { cursor: base.root, path: [base.root], phase: `Cari leaf ${leafId}`, code: `deleteKey(root, ${leafId})` }),
+            sim1MakeState(presetKey, { cursor: leafId, path: [base.root, leafId], danger: leafId, phase: `Leaf ${leafId} ditemukan`, code: "p->left == nullptr && p->right == nullptr", narr: `Node ${leafId} tidak memiliki child.` }),
+            sim1MakeState(presetKey, { removed: [leafId], delC: 1, retVal: "true", phase: "freeNode & p = nullptr", code: "freeNode(old); p = nullptr;", narr: `Node ${leafId} dibebaskan (del=1) dan pointer dari parent menjadi nullptr.` })
+          ];
+        }
+        return [
+          sim1MakeState("gambar2", { cursor: "5", path: ["5"], phase: "Cari 4 dari root 5", code: "4 < 5 -> deleteKey(p->left, 4)", narr: "4 < 5, turun ke left child (node 3)." }),
+          sim1MakeState("gambar2", { cursor: "3", path: ["5", "3"], phase: "Cek node 3", code: "4 > 3 -> deleteKey(p->right, 4)", narr: "4 > 3, turun ke right child (node 4)." }),
+          sim1MakeState("gambar2", { cursor: "4", path: ["5", "3", "4"], danger: "4", phase: "Node 4 (0 Child)", code: "Node *old = p; p = nullptr; freeNode(old);", narr: "Node 4 adalah leaf. Pointer 3->right diubah ke nullptr lalu node 4 di-freeNode." }),
+          sim1MakeState("gambar2", { removed: ["4"], delC: 1, retVal: "true", phase: "Selesai (Preorder: 5 3 9 7 6 8 12 20)", code: "deleteCount += 1; return true;", narr: "Tepat 1 node dibebaskan. Preorder baru: 5 3 9 7 6 8 12 20." })
+        ];
+      }
+
+      if (opKey === "delete_one") {
+        if (presetKey !== "gambar2") {
+          return buildSim1Frames(presetKey, "delete_leaf");
+        }
+        return [
+          sim1MakeState("gambar2", { cursor: "5", path: ["5"], phase: "Cari 12", code: "12 > 5 -> deleteKey(p->right, 12)", narr: "12 > 5, turun ke node 9." }),
+          sim1MakeState("gambar2", { cursor: "9", path: ["5", "9"], phase: "Cek node 9", code: "12 > 9 -> deleteKey(p->right, 12)", narr: "12 > 9, tiba di node 12." }),
+          sim1MakeState("gambar2", {
+            cursor: "12", path: ["5", "9", "12"], danger: "12",
+            bypass: { from: "9", to: "20", over: "12" },
+            phase: "Bypass 1 Child (12 -> 20)",
+            code: "Node *old = p; p = p->right; freeNode(old);",
+            narr: "Node 12 hanya punya right child 20. Pointer 9->right langsung diarahkan ke 20 sebelum freeNode(12)."
+          }),
+          sim1MakeState("gambar2", {
+            removed: ["12"], bypass: { from: "9", to: "20", over: "12" }, delC: 1, retVal: "true",
+            phase: "Selesai (Preorder: 5 3 4 9 7 6 8 20)",
+            code: "deleteCount += 1; return true;",
+            narr: "Node 12 dibebaskan (del=1), node 20 tetap terhubung langsung di kanan 9."
+          })
+        ];
+      }
+
+      if (opKey === "delete_two") {
+        if (presetKey === "single" || presetKey === "skewed4") {
+          return buildSim1Frames(presetKey, "delete_leaf");
+        }
+        if (presetKey === "balanced7") {
+          return [
+            sim1MakeState("balanced7", { cursor: "4", path: ["4"], danger: "4", phase: "Node 4 (2 Children)", code: "int rep = findMax(p->left);", narr: "Node 4 punya 2 child. Cari predecessor (terbesar di left subtree)." }),
+            sim1MakeState("balanced7", { cursor: "2", path: ["4", "2"], danger: "4", phase: "Masuk left subtree (2)", code: "while (q->right != nullptr) q = q->right;", narr: "Dari 2, berjalan ke right child paling ujung." }),
+            sim1MakeState("balanced7", { cursor: "3", path: ["4", "2", "3"], danger: "4", found: "3", phase: "Predecessor = 3", code: "rep = 3; p->key = 3;", narr: "Node 3 tidak punya right child. Salin nilai 3 ke posisi root." }),
+            sim1MakeState("balanced7", {
+              removed: ["3"], labelOverrides: { "4": "3" }, delC: 1, retVal: "true",
+              phase: "Hapus 3 asli & Selesai",
+              code: "deleteKey(p->left, 3); // 1 node dibebaskan",
+              narr: "Hapus node 3 asli dari left subtree. Root kini bernilai 3, del=1."
+            })
+          ];
+        }
+        return [
+          sim1MakeState("gambar2", { cursor: "5", path: ["5"], phase: "Cari 9", code: "9 > 5 -> deleteKey(p->right, 9)", narr: "9 > 5, turun ke right subtree." }),
+          sim1MakeState("gambar2", { cursor: "9", path: ["5", "9"], danger: "9", phase: "Node 9 (2 Children)", code: "int replacement = findMax(p->left);", narr: "Node 9 punya 2 child (7 dan 12). Cari predecessor di p->left." }),
+          sim1MakeState("gambar2", { cursor: "7", path: ["5", "9", "7"], danger: "9", cursorLabel: "pred?", phase: "Mulai di p->left (7)", code: "while (q->right != nullptr) q = q->right;", narr: "Di left subtree (mulai 7), jalan terus ke kanan mencari kunci terbesar." }),
+          sim1MakeState("gambar2", { cursor: "8", path: ["5", "9", "7", "8"], danger: "9", found: "8", cursorLabel: "pred", phase: "Predecessor Ditemukan = 8", code: "replacement = 8; // 8->right == nullptr", narr: "Node 8 tidak punya right child, sehingga 8 adalah predecessor dari 9." }),
+          sim1MakeState("gambar2", {
+            cursor: "9", path: ["5", "9"], found: "9", labelOverrides: { "9": "8" }, danger: "8",
+            phase: "Salin 8 ke Node 9",
+            code: "p->key = 8; deleteKey(p->left, 8);",
+            narr: "Salin kunci 8 menimpa 9, lalu panggil deleteKey(p->left, 8) untuk membebaskan node 8 asli."
+          }),
+          sim1MakeState("gambar2", {
+            removed: ["8"], labelOverrides: { "9": "8" }, delC: 1, retVal: "true",
+            phase: "Selesai (Preorder: 5 3 4 8 7 6 12 20)",
+            code: "deleteCount += 1; return true;",
+            narr: "Node 8 asli dibebaskan (del=1). Tree tetap BST valid dan sesuai konvensi modul."
+          })
+        ];
+      }
+
+      if (opKey === "trap_dup_pred") {
+        if (presetKey !== "gambar2") return buildSim1Frames(presetKey, "delete_two");
+        return [
+          sim1MakeState("gambar2", { cursor: "9", path: ["5", "9"], danger: "9", phase: "Trap: Salin Tanpa Hapus", code: "p->key = findMax(p->left); // lupa deleteKey!", narr: "Menyalin predecessor 8 ke node target, tetapi lupa memanggil deleteKey(p->left, 8)." }),
+          sim1MakeState("gambar2", {
+            cursor: "8", path: ["5", "9", "7", "8"], danger: "8", labelOverrides: { "9": "8" }, delC: 0, retVal: "BUG (0 freed)",
+            phase: "DUPLIKAT 8 & GAGAL KASUS 22!",
+            code: "preorder: 5 3 4 8 7 6 8 12 20 // 0 node dibebaskan!",
+            narr: "Nilai 8 muncul dua kali dan deleteCount = 0. Penguji melaporkan kunci kembar serta node dibebaskan 0."
+          })
+        ];
+      }
+
+      return [sim1MakeState(presetKey, {})];
+    }
+
+    let sim1Preset = "gambar2";
+    let sim1Op = "search_hit";
+    let sim1Frames = buildSim1Frames(sim1Preset, sim1Op);
+    let sim1State = { progress: 0 };
+    let sim1Tween = null;
+    let sim1Speed = 1.0;
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function sim1Render(progressPct) {
+      const p = Math.max(0, Math.min(100, Number(progressPct)));
+      const total = sim1Frames.length - 1;
+      let idx = 0, frac = 0;
+      if (total > 0) {
+        const scaled = (p / 100) * total;
+        idx = Math.min(total, Math.floor(scaled));
+        frac = idx < total ? (scaled - idx) : 0;
+      }
+      const f = sim1Frames[idx];
+      const fNext = sim1Frames[Math.min(total, idx + 1)];
+      const base = clonePreset(sim1Preset);
+
+      const edgesG = document.getElementById("s1LayerEdges");
+      const nodesG = document.getElementById("s1LayerNodes");
+      const overG = document.getElementById("s1LayerOverlay");
+      const panelG = document.getElementById("s1LayerPanel");
+      const cursorG = document.getElementById("s1LayerCursor");
+      if (!edgesG || !nodesG || !overG || !panelG || !cursorG) return;
+
+      let edgesHtml = "";
+      let nodesHtml = "";
+      let overHtml = "";
+      let cursorHtml = "";
+
+      const entries = Object.entries(f.nodes);
+      if (entries.length === 0) {
+        nodesHtml += `
+          <rect x="135" y="102" width="250" height="56" rx="8" fill="#181C20" stroke="#475569" stroke-dasharray="5,4" stroke-width="2" />
+          <text x="260" y="135" fill="#94A3B8" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">root == nullptr (kosong)</text>
+        `;
+      } else {
+        // Root badge
+        const rNode = f.nodes[f.root];
+        if (rNode) {
+          edgesHtml += `
+            <rect x="${rNode.x - 24}" y="6" width="48" height="16" rx="4" fill="#F59E0B" />
+            <text x="${rNode.x}" y="17" fill="#111315" font-size="10" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">root</text>
+            <line x1="${rNode.x}" y1="22" x2="${rNode.x}" y2="${rNode.y - 18}" stroke="#F59E0B" stroke-width="2" />
+          `;
+        }
+
+        // Standard edges (skip removed or bypassed edge)
+        entries.forEach(([id, nd]) => {
+          if (f.removed.includes(id)) return;
+          ["left", "right"].forEach((side) => {
+            const chId = nd[side];
+            if (!chId || f.removed.includes(chId)) return;
+            if (f.bypass && (id === f.bypass.from && chId === f.bypass.over)) return;
+            if (f.bypass && (id === f.bypass.over && chId === f.bypass.to)) return;
+            const ch = f.nodes[chId];
+            const inPath = f.path.includes(id) && f.path.includes(chId);
+            const stroke = inPath ? "#F59E0B" : "#475569";
+            const sw = inPath ? 3.2 : 2.2;
+            edgesHtml += `<line x1="${nd.x}" y1="${nd.y}" x2="${ch.x}" y2="${ch.y}" stroke="${stroke}" stroke-width="${sw}" />`;
+          });
+        });
+
+        // Bypass edge if 1-child delete
+        if (f.bypass && f.nodes[f.bypass.from] && f.nodes[f.bypass.to]) {
+          const pFrom = f.nodes[f.bypass.from];
+          const pTo = f.nodes[f.bypass.to];
+          edgesHtml += `<path d="M ${pFrom.x} ${pFrom.y} Q ${(pFrom.x + pTo.x)/2 + 34} ${(pFrom.y + pTo.y)/2 - 12} ${pTo.x} ${pTo.y}" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="5,3" marker-end="url(#s1ArrowAmber)" />`;
+        }
+
+        // Nodes
+        entries.forEach(([id, nd]) => {
+          if (f.removed.includes(id)) return;
+          const isCur = f.cursor === id;
+          const isFound = f.found === id;
+          const isDanger = f.danger === id;
+          const inPath = f.path.includes(id);
+          let fill = "#181C20";
+          let stroke = "#475569";
+          if (inPath) { fill = "#1E293B"; stroke = "#F59E0B"; }
+          if (isFound) { fill = "#064E3B"; stroke = "#10B981"; }
+          if (isDanger) { fill = "#450A0A"; stroke = "#F43F5E"; }
+          if (isCur && !isDanger && !isFound) { stroke = "#FBBF24"; }
+
+          const labelTxt = f.labelOverrides[id] !== undefined ? f.labelOverrides[id] : nd.key;
+          nodesHtml += `
+            <g transform="translate(${nd.x}, ${nd.y})">
+              <circle r="18" fill="${fill}" stroke="${stroke}" stroke-width="${(isCur || isDanger || isFound) ? 3.2 : 2.2}" />
+              <text x="0" y="5" fill="#F9FAFB" font-size="13" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${labelTxt}</text>
+            </g>
+          `;
+        });
+      }
+
+      // Extra edges & nodes (e.g. insert or leaked node)
+      f.extraEdges.forEach((eg) => {
+        edgesHtml += `<line x1="${eg.x1}" y1="${eg.y1}" x2="${eg.x2}" y2="${eg.y2}" stroke="${eg.color || '#10B981'}" stroke-width="3" />`;
+      });
+      f.extraNodes.forEach((en) => {
+        overHtml += `
+          <g transform="translate(${en.x}, ${en.y})">
+            <circle r="18" fill="${en.fill}" stroke="${en.stroke}" stroke-width="3" />
+            <text x="0" y="5" fill="#F9FAFB" font-size="13" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${en.key}</text>
+            ${en.tag ? `<rect x="-20" y="21" width="40" height="14" rx="3" fill="#E11D48" /><text x="0" y="31" fill="#FFFFFF" font-size="9" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${en.tag}</text>` : ""}
+          </g>
+        `;
+      });
+
+      // Smooth GSAP interpolated cursor
+      if (f.cursor && base.nodes[f.cursor]) {
+        const nd1 = base.nodes[f.cursor];
+        const nd2 = (fNext && fNext.cursor && base.nodes[fNext.cursor]) ? base.nodes[fNext.cursor] : nd1;
+        const cx = lerp(nd1.x, nd2.x, frac);
+        const cy = lerp(nd1.y, nd2.y, frac);
+        cursorHtml += `
+          <g transform="translate(${cx + 26}, ${cy - 18})">
+            <rect x="-16" y="-9" width="32" height="16" rx="4" fill="${f.danger ? '#E11D48' : '#F59E0B'}" />
+            <text x="0" y="2.5" fill="${f.danger ? '#FFFFFF' : '#111315'}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${f.cursorLabel}</text>
+          </g>
+        `;
+      }
+
+      // Inspector Panel (x: 540..865)
+      const leakAlert = f.extraNodes.some(n => n.tag === "LEAK") || (sim1Op === "trap_dup_pred" && idx > 0);
+      panelG.innerHTML = `
+        <line x1="532" y1="14" x2="532" y2="271" stroke="#2E353E" stroke-width="2" />
+        <text x="550" y="32" fill="#F59E0B" font-size="12" font-family="JetBrains Mono, monospace" font-weight="800">INSPEKSI MEMORI &amp; TRACE</text>
+
+        <rect x="550" y="45" width="148" height="44" rx="7" fill="#181C20" stroke="#2E353E" stroke-width="1.5" />
+        <text x="562" y="63" fill="#9CA3AF" font-size="10" font-family="JetBrains Mono, monospace">comparisons</text>
+        <text x="562" y="81" fill="#38BDF8" font-size="16" font-family="JetBrains Mono, monospace" font-weight="800">${f.comp}</text>
+
+        <rect x="708" y="45" width="154" height="44" rx="7" fill="#181C20" stroke="${leakAlert ? '#F43F5E' : '#2E353E'}" stroke-width="1.5" />
+        <text x="720" y="63" fill="#9CA3AF" font-size="10" font-family="JetBrains Mono, monospace">return / status</text>
+        <text x="720" y="81" fill="${leakAlert ? '#FDA4AF' : '#10B981'}" font-size="14" font-family="JetBrains Mono, monospace" font-weight="800">${f.retVal}</text>
+
+        <rect x="550" y="99" width="312" height="50" rx="7" fill="${leakAlert ? '#2A0D14' : '#181C20'}" stroke="${leakAlert ? '#F43F5E' : '#2E353E'}" stroke-width="1.5" />
+        <text x="562" y="118" fill="#9CA3AF" font-size="10" font-family="JetBrains Mono, monospace">Allocation Balance (createNode vs freeNode)</text>
+        <text x="562" y="138" fill="#F9FAFB" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700">new = ${f.newC}  |  del = ${f.delC}  |  aktif = ${f.newC - f.delC}</text>
+
+        <rect x="550" y="159" width="312" height="108" rx="7" fill="#181C20" stroke="#2E353E" stroke-width="1.5" />
+        <text x="562" y="179" fill="#FBBF24" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">Jalur Node yang Dilewati:</text>
+        <text x="562" y="203" fill="#E5E7EB" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700">${f.path.length ? f.path.map(id => f.nodes[id] ? f.nodes[id].key : id).join(" -> ") : "(belum melangkah)"}</text>
+        <text x="562" y="232" fill="#9CA3AF" font-size="10.5" font-family="JetBrains Mono, monospace">Preset: ${base.name} (height = ${base.height})</text>
+        <text x="562" y="251" fill="${leakAlert ? '#FDA4AF' : '#34D399'}" font-size="10.5" font-family="JetBrains Mono, monospace">${leakAlert ? "PERINGATAN: Invarian / Memori Terlanggar" : "Invarian BST &amp; Pointer Aman"}</text>
+      `;
+
+      edgesG.innerHTML = edgesHtml;
+      nodesG.innerHTML = nodesHtml;
+      overG.innerHTML = overHtml;
+      cursorG.innerHTML = cursorHtml;
+
+      document.getElementById("s1StepDisp").textContent = `${idx}/${total}`;
+      document.getElementById("s1CompDisp").textContent = f.comp;
+      document.getElementById("s1AllocDisp").textContent = `${f.newC}/${f.delC}`;
+      document.getElementById("s1PhaseBadge").textContent = f.phase;
+      document.getElementById("s1CodeBadge").textContent = f.code;
+      document.getElementById("s1Narration").textContent = f.narr;
+      document.getElementById("sim1Slider").value = p;
+    }
+
+    function sim1Scrub(val) {
+      if (sim1Tween) sim1Tween.pause();
+      sim1State.progress = Number(val);
+      sim1Render(sim1State.progress);
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+    }
+
+    function sim1Play(opKey) {
+      if (opKey) {
+        sim1Op = opKey;
+        sim1Frames = buildSim1Frames(sim1Preset, sim1Op);
+        sim1State.progress = 0;
+      }
+      if (sim1Tween) sim1Tween.kill();
+      const dur = Math.max(1.0, (sim1Frames.length - 1) * 0.65) / sim1Speed;
+      document.getElementById("sim1BtnPlay").textContent = "Jeda";
+      sim1Tween = gsap.to(sim1State, {
+        progress: 100,
+        duration: dur,
+        ease: "none",
+        onUpdate: () => sim1Render(sim1State.progress),
+        onComplete: () => {
+          document.getElementById("sim1BtnPlay").textContent = "Putar";
+        }
+      });
+    }
+
+    function sim1TogglePlay() {
+      if (sim1Tween && sim1Tween.isActive()) {
+        sim1Tween.pause();
+        document.getElementById("sim1BtnPlay").textContent = "Lanjut";
+        return;
+      }
+      if (sim1State.progress >= 99.9) sim1State.progress = 0;
+      if (sim1Tween) sim1Tween.kill();
+      const rem = (100 - sim1State.progress) / 100;
+      const dur = Math.max(0.4, (sim1Frames.length - 1) * 0.65 * rem) / sim1Speed;
+      document.getElementById("sim1BtnPlay").textContent = "Jeda";
+      sim1Tween = gsap.to(sim1State, {
+        progress: 100,
+        duration: dur,
+        ease: "none",
+        onUpdate: () => sim1Render(sim1State.progress),
+        onComplete: () => {
+          document.getElementById("sim1BtnPlay").textContent = "Putar";
+        }
+      });
+    }
+
+    function sim1Step(dir) {
+      if (sim1Tween) sim1Tween.pause();
+      const total = Math.max(1, sim1Frames.length - 1);
+      const stepPct = 100 / total;
+      const curStep = Math.round(sim1State.progress / stepPct);
+      const nextStep = Math.max(0, Math.min(total, curStep + dir));
+      sim1State.progress = nextStep * stepPct;
+      sim1Render(sim1State.progress);
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+    }
+
+    function sim1Finish() {
+      if (sim1Tween) sim1Tween.pause();
+      sim1State.progress = 100;
+      sim1Render(100);
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+    }
+
+    function sim1Reset() {
+      if (sim1Tween) sim1Tween.kill();
+      sim1Frames = buildSim1Frames(sim1Preset, sim1Op);
+      sim1State.progress = 0;
+      sim1Render(0);
+      document.getElementById("sim1BtnPlay").textContent = "Putar";
+    }
+
+    function sim1ChangePreset(val) {
+      sim1Preset = val;
+      sim1Reset();
+    }
+
+    function sim1SetSpeed(spd) {
+      sim1Speed = spd;
+      const map = { 0.5: "s1Spd05", 1.0: "s1Spd10", 2.0: "s1Spd20" };
+      Object.entries(map).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = Number(k) === spd
+          ? "px-1.5 py-0.5 rounded bg-amber-500 text-stone-950 font-bold"
+          : "px-1.5 py-0.5 rounded bp-muted text-stone-800 dark:text-stone-200";
+      });
+    }
+
+    // =====================================================================
+    //  SLIDE 9: COST & SHAPE EXPLORER (SKEWED VS BALANCED)
+    // =====================================================================
+    function setCostView(mode) {
+      const svg = document.getElementById("costSvg");
+      const title = document.getElementById("costTitle");
+      const badge = document.getElementById("costBadge");
+      const bSkew = document.getElementById("btnCostSkew");
+      const bBal = document.getElementById("btnCostBal");
+      if (!svg || !title || !badge) return;
+
+      if (mode === "skew") {
+        title.textContent = "insert 1 2 3 4 5 6 7 -> Skewed Tree (height = 6)";
+        title.className = "font-bold text-rose-700 dark:text-rose-400";
+        badge.textContent = "Praktis Linked List";
+        badge.className = "px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold";
+        bSkew.className = "px-3 py-1.5 rounded bg-rose-600 text-white font-bold";
+        bBal.className = "px-3 py-1.5 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold";
+
+        let edges = "", nodes = "";
+        for (let i = 0; i < 7; i++) {
+          const x = 65 + i * 68;
+          const y = 20 + i * 18;
+          if (i < 6) edges += `<line x1="${x}" y1="${y}" x2="${x+68}" y2="${y+18}" stroke="#F43F5E" stroke-width="2.2" />`;
+          nodes += `<circle cx="${x}" cy="${y}" r="13" fill="#450A0A" stroke="#F43F5E" stroke-width="2" />
+                    <text x="${x}" y="${y+4}" fill="#F9FAFB" font-size="11" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${i+1}</text>
+                    <text x="${x}" y="${y+24}" fill="#FDA4AF" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">${i+1} cmp</text>`;
+        }
+        svg.innerHTML = edges + nodes;
+      } else {
+        title.textContent = "insert 4 2 6 1 3 5 7 -> Balanced Tree (height = 2)";
+        title.className = "font-bold text-emerald-700 dark:text-emerald-400";
+        badge.textContent = "Setiap Cabang Penuh";
+        badge.className = "px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold";
+        bBal.className = "px-3 py-1.5 rounded bg-emerald-600 text-white font-bold";
+        bSkew.className = "px-3 py-1.5 rounded bp-card text-stone-800 dark:text-stone-200 font-semibold";
+
+        const coords = {
+          4: { x: 270, y: 30, cmp: 1 },
+          2: { x: 150, y: 82, cmp: 2 },
+          6: { x: 390, y: 82, cmp: 2 },
+          1: { x: 90,  y: 134, cmp: 3 },
+          3: { x: 210, y: 134, cmp: 3 },
+          5: { x: 330, y: 134, cmp: 3 },
+          7: { x: 450, y: 134, cmp: 3 }
+        };
+        const links = [[4,2],[4,6],[2,1],[2,3],[6,5],[6,7]];
+        let edges = "", nodes = "";
+        links.forEach(([a,b]) => {
+          edges += `<line x1="${coords[a].x}" y1="${coords[a].y}" x2="${coords[b].x}" y2="${coords[b].y}" stroke="#10B981" stroke-width="2.2" />`;
+        });
+        Object.entries(coords).forEach(([k, c]) => {
+          nodes += `<circle cx="${c.x}" cy="${c.y}" r="14" fill="#064E3B" stroke="#10B981" stroke-width="2" />
+                    <text x="${c.x}" y="${c.y+4}" fill="#F9FAFB" font-size="11" font-family="JetBrains Mono, monospace" font-weight="800" text-anchor="middle">${k}</text>
+                    <text x="${c.x+24}" y="${c.y+3}" fill="#6EE7B7" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">${c.cmp}c</text>`;
+        });
+        svg.innerHTML = edges + nodes;
+      }
+    }
+
+    const SCALE_POINTS = [7, 31, 127, 511, 2047];
+    function updateCostScale(idx) {
+      const n = SCALE_POINTS[Number(idx)] || 127;
+      const skewH = n - 1;
+      const skewAvg = ((n + 1) / 2).toFixed(1);
+      const balH = Math.floor(Math.log2(n));
+      const balMax = balH + 1;
+      document.getElementById("costNVal").textContent = `N = ${n}`;
+      document.getElementById("costSkewH").textContent = skewH;
+      document.getElementById("costSkewAvg").textContent = skewAvg;
+      document.getElementById("costBalH").textContent = balH;
+      document.getElementById("costBalAvg").textContent = balMax;
+    }
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      }
+      updateSlide();
+      setMiniTrav("pre");
+      sim1Reset();
+      setCostView("skew");
+      updateCostScale(2);
+    });
+  </script>
+</body>
+</html>
