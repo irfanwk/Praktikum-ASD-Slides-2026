@@ -1,20 +1,24 @@
-# Abaikan berkas modul PDF asli (ukurannya besar & materi internal kelas)
+# Abaikan berkas modul PDF asli & dokumen Word (ukurannya besar & materi internal kelas)
 *.pdf
-
-# Abaikan bahan ajar mentah pekan 10-12, dokumen Word, panduan asisten, dan kunci jawaban
-w10/
-w11/
-w12/
+*.doc
 *.docx
-*KUNCI*
-*Panduan_Asisten*
+
+# Abaikan bahan ajar mentah mingguan, panduan asisten/asprak, kunci jawaban, dan berkas rahasia
+w[0-9]*/
+W[0-9]*/
+*[Kk][Uu][Nn][Cc][Ii]*
+*[Pp][Aa][Nn][Dd][Uu][Aa][Nn]*
+*[Aa][Ss][Ii][Ss][Tt][Ee][Nn]*
+*[Aa][Ss][Pp][Rr][Aa][Kk]*
+*[Rr][Aa][Hh][Aa][Ss][Ii][Aa]*
+*_solusi*
+*_Berkas_Mahasiswa*
 
 # Abaikan internal cache agen AI & prompt plans
 .hermes/
 .hermes/*
 
-# Abaikan catatan instruksi lokal asisten & tools scratch
-AGENTS.md
+# Abaikan symlink lokal lowercase & skrip generator/scratch (AGENTS.md tetap di-track)
 agents.md
 *.py
 
