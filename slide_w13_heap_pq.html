@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 12 (Pekan 13): Heap &amp; Priority Queue | Praktikum Struktur Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            carbon: {
+              950: "#111315",
+              900: "#181C20",
+              850: "#1E2329",
+              800: "#262C33",
+              700: "#343C46"
+            },
+            paper: {
+              50: "#F5F2EB",
+              100: "#FFFDF9",
+              200: "#EAE4D7",
+              300: "#D6D0C4"
+            },
+            coral: {
+              400: "#FB7185",
+              500: "#F43F5E",
+              600: "#E11D48",
+              700: "#BE123C"
+            }
+          },
+          fontFamily: {
+            display: ["Archivo", "system-ui", "sans-serif"],
+            sans: ["IBM Plex Sans", "system-ui", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "Consolas", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F2EB;
+      --bg-surface: #FFFDF9;
+      --bg-muted: #ECE7DC;
+      --border-line: #D4CEC1;
+      --grid-dot: rgba(20, 22, 25, 0.08);
+      --text-main: #141619;
+      --text-sub: #4B5563;
+      --accent-primary: #E11D48;
+      --accent-emerald: #047857;
+      --accent-sky: #0369A1;
+      --accent-amber: #B45309;
+      --code-bg: #181C20;
+      --code-fg: #E5E7EB;
+    }
+    html.dark {
+      --bg-canvas: #111315;
+      --bg-surface: #181C20;
+      --bg-muted: #20252B;
+      --border-line: #2E353E;
+      --grid-dot: rgba(255, 255, 255, 0.06);
+      --text-main: #F3F4F6;
+      --text-sub: #9CA3AF;
+      --accent-primary: #F43F5E;
+      --accent-emerald: #10B981;
+      --accent-sky: #38BDF8;
+      --accent-amber: #F59E0B;
+      --code-bg: #0D1014;
+      --code-fg: #E5E7EB;
+    }
+    body {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      user-select: none;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Archivo", system-ui, sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+    .bp-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-line);
+    }
+    .bp-muted {
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-line);
+    }
+    .code-box {
+      background-color: var(--code-bg);
+      color: var(--code-fg);
+      border: 1px solid var(--border-line);
+    }
+    .sim-select, .sim-input {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+    }
+    html.dark .sim-select, html.dark .sim-input {
+      background-color: #181C20;
+      color: #F3F4F6;
+      border: 1px solid #343C46;
+    }
+    .sim-select option {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+    html.dark .sim-select option {
+      background-color: #181C20;
+      color: #F3F4F6;
+    }
+    input[type="range"] {
+      accent-color: #F43F5E;
+    }
+    .slide-enter {
+      animation: bpEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes bpEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-enter { animation: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 125, 135, 0.4); border-radius: 4px; }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col justify-between transition-colors duration-200">
+
+  <!-- TOP HEADER -->
+  <header class="h-14 border-b border-[var(--border-line)] bg-[var(--bg-surface)]/95 backdrop-blur px-5 flex items-center justify-between z-30 shrink-0 select-none">
+    <div class="flex items-center gap-3">
+      <a href="index.html" title="Kembali ke Portal Modul" class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center font-display font-black text-xs tracking-tight hover:bg-rose-500 transition">
+        M12
+      </a>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-sm sm:text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
+            Modul 12 (Pekan 13): Heap &amp; Priority Queue
+          </span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-300 font-semibold">
+            52321 • C++17
+          </span>
+        </div>
+        <p class="text-[11px] font-mono text-stone-600 dark:text-stone-400 hidden sm:block">
+          Complete Tree Array • reheapUp/Down • heapSort • Boarding Queue
+        </p>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="flex items-center gap-3">
+      <div class="text-xs font-mono font-semibold px-3 py-1 rounded-md bp-muted text-stone-800 dark:text-stone-200">
+        <span id="currentSlideNum" class="text-rose-700 dark:text-rose-400 font-bold">1</span> / <span id="totalSlideNum">12</span>
+      </div>
+      <div class="w-28 sm:w-44 h-2 bg-stone-200 dark:bg-carbon-800 rounded-sm overflow-hidden">
+        <div id="progressBar" class="h-full bg-rose-500 transition-all duration-300" style="width: 8.33%;"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-1.5">
+      <a href="index.html" title="Beranda Portal" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition hidden sm:inline-flex items-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+      </a>
+      <button onclick="toggleSlideMenu()" id="btnSlideMenu" title="Daftar Slide (M)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"></path></svg>
+      </button>
+      <button onclick="toggleTheme()" id="btnTheme" title="Ganti Tema (T)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+        <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-stone-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+      <button onclick="toggleFullscreen()" id="btnFullscreen" title="Layar Penuh (F)" class="p-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-carbon-800 transition">
+        <svg id="fsIconExpand" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        <svg id="fsIconCompress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 4v6m0 0H4m6 0L3 3m10 7h6m-6 0V4m0 6l7-7"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE VIEWPORT CONTAINER -->
+  <main id="slideContainer" class="flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-8 py-3 flex items-center justify-center relative">
+    <!-- SLIDE 1: COVER -->
+    <div class="slide slide-enter w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-3.5 text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-300 font-mono text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            PEKAN 13 • SESI LAB 150 MENIT • PRAKTIKUM SEBELUM KULIAH
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.06]">
+            Heap &amp; <br>
+            <span class="text-rose-600 dark:text-rose-400">Priority Queue</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed max-w-xl">
+            Menyimpan complete binary tree di array tanpa pointer: mulai dari pemetaan indeks 0-based, operasi perbaikan <code class="font-mono text-rose-700 dark:text-rose-400 font-semibold">reheapUp</code>/<code class="font-mono text-rose-700 dark:text-rose-400 font-semibold">reheapDown</code>, pengurutan in-place <code class="font-mono text-rose-700 dark:text-rose-400 font-semibold">heapSort</code>, sampai antrean boarding pesawat dua tingkat.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="nextSlide()" class="px-6 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-display font-extrabold text-sm tracking-wide transition flex items-center gap-2 shadow-sm">
+              <span>Mulai Materi Lab</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </button>
+            <button onclick="goToSlide(5)" class="px-4 py-3 rounded-lg bp-card hover:border-rose-500 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold transition">
+              Langsung ke Simulator Heap
+            </button>
+            <span class="text-xs font-mono text-stone-600 dark:text-stone-400">
+              <kbd class="px-1.5 py-0.5 rounded bp-muted">Space</kbd> / <kbd class="px-1.5 py-0.5 rounded bp-muted">→</kbd> lanjut
+            </span>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Gambar 2 Max-Heap Preview -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between border-b border-[var(--border-line)] pb-2 mb-2.5">
+            <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">FIG 02 • MAX-HEAP CONTOH (DALE 9.2a)</span>
+            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">10 node • height 3</span>
+          </div>
+          <svg viewBox="0 0 360 192" class="w-full h-44 select-none">
+            <g stroke="#64748B" stroke-width="2">
+              <line x1="180" y1="24" x2="100" y2="66"/>
+              <line x1="180" y1="24" x2="260" y2="66"/>
+              <line x1="100" y1="66" x2="54" y2="112"/>
+              <line x1="100" y1="66" x2="146" y2="112"/>
+              <line x1="260" y1="66" x2="220" y2="112"/>
+              <line x1="260" y1="66" x2="300" y2="112"/>
+              <line x1="54" y1="112" x2="26" y2="158"/>
+              <line x1="54" y1="112" x2="82" y2="158"/>
+              <line x1="146" y1="112" x2="122" y2="158"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" text-anchor="middle">
+              <circle cx="180" cy="24" r="15" fill="#E11D48" stroke="#111315" stroke-width="2"/><text x="180" y="28" fill="#FFFFFF">100</text>
+              <circle cx="100" cy="66" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="100" y="70" fill="#F3F4F6">80</text>
+              <circle cx="260" cy="66" r="14" fill="#1E2329" stroke="#38BDF8" stroke-width="2"/><text x="260" y="70" fill="#F3F4F6">90</text>
+              <circle cx="54" cy="112" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="54" y="116" fill="#F3F4F6">40</text>
+              <circle cx="146" cy="112" r="14" fill="#1E2329" stroke="#F59E0B" stroke-width="2"/><text x="146" y="116" fill="#F3F4F6">70</text>
+              <circle cx="220" cy="112" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="220" y="116" fill="#F3F4F6">60</text>
+              <circle cx="300" cy="112" r="14" fill="#1E2329" stroke="#10B981" stroke-width="2"/><text x="300" y="116" fill="#F3F4F6">10</text>
+              <circle cx="26" cy="158" r="13" fill="#1E2329" stroke="#94A3B8" stroke-width="1.8"/><text x="26" y="162" fill="#F3F4F6">20</text>
+              <circle cx="82" cy="158" r="13" fill="#1E2329" stroke="#94A3B8" stroke-width="1.8"/><text x="82" y="162" fill="#F3F4F6">30</text>
+              <circle cx="122" cy="158" r="13" fill="#1E2329" stroke="#F59E0B" stroke-width="1.8"/><text x="122" y="162" fill="#F3F4F6">50</text>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--text-sub)" text-anchor="middle">
+              <text x="180" y="7">[0]</text><text x="76" y="69">[1]</text><text x="284" y="69">[2]</text>
+              <text x="30" y="115">[3]</text><text x="170" y="115">[4]</text><text x="196" y="115">[5]</text><text x="324" y="115">[6]</text>
+              <text x="26" y="182">[7]</text><text x="82" y="182">[8]</text><text x="122" y="182">[9]</text>
+            </g>
+          </svg>
+          <div class="mt-2 pt-2 border-t border-[var(--border-line)]">
+            <div class="grid grid-cols-10 gap-1 font-mono text-[10px] text-center">
+              <div class="rounded bg-rose-600 text-white py-1 font-bold">100</div>
+              <div class="rounded bp-muted py-1 font-semibold">80</div>
+              <div class="rounded bp-muted py-1 font-semibold">90</div>
+              <div class="rounded bp-muted py-1 font-semibold">40</div>
+              <div class="rounded border border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-300 py-1 font-bold">70</div>
+              <div class="rounded bp-muted py-1 font-semibold">60</div>
+              <div class="rounded bp-muted py-1 font-semibold">10</div>
+              <div class="rounded bp-muted py-1 font-semibold">20</div>
+              <div class="rounded bp-muted py-1 font-semibold">30</div>
+              <div class="rounded border border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-300 py-1 font-bold">50</div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-stone-600 dark:text-stone-400 mt-1.5">
+              <span>Tanpa pointer: <code class="text-rose-700 dark:text-rose-400">2i+1</code>, <code class="text-rose-700 dark:text-rose-400">2i+2</code></span>
+              <span>Node [4]=70 hanya punya left [9]=50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Pillars -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+        <div class="bp-card rounded-lg p-3">
+          <div class="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400">LATIHAN 1–2</div>
+          <div class="text-xs sm:text-sm font-semibold mt-0.5 text-stone-900 dark:text-stone-100">Indeks, reheapUp &amp; reheapDown</div>
+        </div>
+        <div class="bp-card rounded-lg p-3">
+          <div class="font-mono text-[11px] font-bold text-sky-700 dark:text-sky-400">LATIHAN 3–4</div>
+          <div class="text-xs sm:text-sm font-semibold mt-0.5 text-stone-900 dark:text-stone-100">PriorityQueue, buildHeap &amp; heapSort</div>
+        </div>
+        <div class="bp-card rounded-lg p-3">
+          <div class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400">LATIHAN 5–6</div>
+          <div class="text-xs sm:text-sm font-semibold mt-0.5 text-stone-900 dark:text-stone-100">Boarding Pesawat &amp; perintah.cpp</div>
+        </div>
+        <div class="bp-card rounded-lg p-3">
+          <div class="font-mono text-[11px] font-bold text-amber-700 dark:text-amber-400">PENGAYAAN</div>
+          <div class="text-xs sm:text-sm font-semibold mt-0.5 text-stone-900 dark:text-stone-100">kLargest dengan Min-Heap ukuran k</div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 2: THE WHY, PRIORITY QUEUE ADT & ATURAN LAB -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">02 • THE WHY &amp; ATURAN LAB</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Mengapa FIFO Tidak Cukup? ADT Priority Queue
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Antrean Gerbang Bandara • Grup 1–5
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 cols: Analogi & Tabel Perbandingan Struktur Data -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-stone-900 dark:text-white mb-1.5">
+              Analogi Fisik: Gerbang Boarding Pesawat
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              Queue FIFO (Pekan 7) mengeluarkan elemen berdasarkan urutan kedatangan. Di bandara, penumpang <strong>Grup 1</strong> tetap naik lebih dulu meski tiba paling akhir. <strong>Priority Queue</strong> mendefinisikan ADT di mana <code class="font-mono text-rose-700 dark:text-rose-400">dequeue</code> selalu mengeluarkan elemen dengan prioritas <strong>tertinggi</strong> yang tersedia saat itu.
+            </p>
+          </div>
+
+          <div class="bp-card rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white">
+                ADT vs Struktur Data: Pilihan Mempengaruhi Biaya
+              </h3>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Heap selalu seimbang</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border-line)] text-stone-600 dark:text-stone-400">
+                    <th class="py-1.5 pr-2">Struktur Data</th>
+                    <th class="py-1.5 px-2">enqueue</th>
+                    <th class="py-1.5 px-2">dequeue</th>
+                    <th class="py-1.5 pl-2 font-sans">Alasan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Array tak terurut</td>
+                    <td class="py-1.5 px-2 text-emerald-700 dark:text-emerald-400">O(1)</td>
+                    <td class="py-1.5 px-2 text-rose-700 dark:text-rose-400">O(n)</td>
+                    <td class="py-1.5 pl-2 font-sans text-stone-600 dark:text-stone-400">Taruh di akhir; dequeue pindai maksimum</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Array terurut</td>
+                    <td class="py-1.5 px-2 text-rose-700 dark:text-rose-400">O(n)</td>
+                    <td class="py-1.5 px-2 text-emerald-700 dark:text-emerald-400">O(1)</td>
+                    <td class="py-1.5 pl-2 font-sans text-stone-600 dark:text-stone-400">Geser elemen saat sisip; maks di ujung</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">BST (Pekan 12)</td>
+                    <td class="py-1.5 px-2 text-amber-700 dark:text-amber-400">O(log n)*</td>
+                    <td class="py-1.5 px-2 text-amber-700 dark:text-amber-400">O(log n)*</td>
+                    <td class="py-1.5 pl-2 font-sans text-stone-600 dark:text-stone-400">*Jatuh ke O(n) bila data datang terurut (skewed)</td>
+                  </tr>
+                  <tr class="bg-rose-500/10">
+                    <td class="py-2 pr-2 font-bold text-rose-800 dark:text-rose-300">Heap (Modul 12)</td>
+                    <td class="py-2 px-2 font-bold text-emerald-700 dark:text-emerald-400">O(log n)</td>
+                    <td class="py-2 px-2 font-bold text-emerald-700 dark:text-emerald-400">O(log n)</td>
+                    <td class="py-2 pl-2 font-sans font-semibold text-stone-900 dark:text-stone-100">Tree selalu complete, tidak pernah condong</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Kontrak Operasi & 3 Aturan Lab -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white mb-2">
+              Kontrak 6 Operasi ADT Priority Queue
+            </h3>
+            <div class="space-y-1.5 text-xs font-mono">
+              <div class="flex justify-between p-1.5 rounded bp-muted">
+                <span class="font-bold text-stone-900 dark:text-stone-100">makeEmpty / isEmpty / isFull</span>
+                <span class="text-emerald-700 dark:text-emerald-400">O(1)</span>
+              </div>
+              <div class="flex justify-between p-1.5 rounded bp-muted">
+                <span class="font-bold text-stone-900 dark:text-stone-100">enqueue(pq, x)</span>
+                <span class="text-stone-600 dark:text-stone-300">false bila penuh</span>
+              </div>
+              <div class="flex justify-between p-1.5 rounded bp-muted">
+                <span class="font-bold text-stone-900 dark:text-stone-100">dequeue(pq, &amp;x)</span>
+                <span class="text-stone-600 dark:text-stone-300">false bila kosong</span>
+              </div>
+              <div class="flex justify-between p-1.5 rounded bp-muted">
+                <span class="font-bold text-stone-900 dark:text-stone-100">peek(pq, &amp;x)</span>
+                <span class="text-stone-600 dark:text-stone-300">baca root, tak ubah isi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 border-2 border-rose-500/40 bg-rose-500/5">
+            <h3 class="font-display text-sm font-extrabold text-rose-800 dark:text-rose-300 mb-2">
+              Tiga Aturan Lab yang Tidak Boleh Dilanggar
+            </h3>
+            <ul class="text-xs sm:text-sm space-y-1.5 text-stone-800 dark:text-stone-200 list-disc pl-4">
+              <li><strong>C++ Prosedural Murni:</strong> dilarang <code class="font-mono text-rose-700 dark:text-rose-400">class</code>, template, variabel antrean global, maupun STL (<code class="font-mono">std::priority_queue</code>, <code class="font-mono">std::sort</code>).</li>
+              <li><strong>Jangan Ubah Signature &amp; Penguji:</strong> header fungsi di <code class="font-mono">heap.h</code> dan isi <code class="font-mono">uji_mandiri.cpp</code> bersifat tetap.</li>
+              <li><strong>Baseline Kerangka:</strong> awalnya tercatat <code class="font-mono font-bold">LULUS 3 dari 25</code> (kasus 4, 7, 10 kebetulan cocok dengan return semu).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 3: DUA SIFAT MAX-HEAP & HEAP DI ARRAY (LATIHAN 1) -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">03 • LATIHAN 1 (NO. 1–4)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Dua Sifat Max-Heap &amp; Rumus Indeks 0-Based
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Klik sel array di kanan untuk cek parent / child
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 5 cols: Dua Sifat, Beda dari BST, Jebakan parentOf(0) -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-3.5 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-800 dark:text-sky-300 font-mono text-xs font-bold shrink-0">SIFAT 1</span>
+              <p class="text-xs sm:text-sm text-stone-800 dark:text-stone-200"><strong>Bentuk (Complete Tree):</strong> tiap level penuh, kecuali level terakhir diisi dari <strong>kiri tanpa celah</strong>. Tinggi selalu <code class="font-mono font-bold">⌊log₂ n⌋</code>.</p>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold shrink-0">SIFAT 2</span>
+              <p class="text-xs sm:text-sm text-stone-800 dark:text-stone-200"><strong>Urutan (Max-Heap):</strong> untuk setiap node, <code class="font-mono font-bold">parent ≥ child</code>. Key kembar sah; <code class="font-mono">left</code> tidak harus &lt; <code class="font-mono">right</code> (<strong>Heap ≠ BST</strong>).</p>
+            </div>
+            <div class="text-[11px] font-mono text-stone-600 dark:text-stone-400 pt-1 border-t border-[var(--border-line)]">
+              Catatan: struktur data "heap" ini berbeda dari memori heap <code class="text-rose-700 dark:text-rose-400">new/delete</code>.
+            </div>
+          </div>
+
+          <div class="code-box rounded-xl p-3.5 font-mono text-xs leading-relaxed">
+            <div class="text-stone-400 mb-1">// Pemetaan array mulai indeks 0 (child ada jika idx &lt; length)</div>
+            <div><span class="text-sky-400">leftOf(i)</span>   = <span class="text-amber-300">2 * i + 1</span></div>
+            <div><span class="text-sky-400">rightOf(i)</span>  = <span class="text-amber-300">2 * i + 2</span></div>
+            <div><span class="text-emerald-400">parentOf(i)</span> = <span class="text-rose-400">(i &lt;= 0) ? -1 : (i - 1) / 2</span></div>
+          </div>
+
+          <div class="rounded-xl p-3.5 border border-amber-500/50 bg-amber-500/10 text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+            <div class="font-mono text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">JEBAKAN LATIHAN 1a: parentOf(0)</div>
+            Pembagian integer C++ memotong ke arah nol: <code class="font-mono font-bold">(0 - 1) / 2 == 0</code>, bukan <code class="font-mono font-bold">-1</code>. Tanpa guard <code class="font-mono">if (i &lt;= 0) return -1;</code>, root menjadi parent dirinya sendiri dan loop naik tidak berhenti.
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Interactive Index Explorer + Gambar 1 Checker -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+            <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">EKSPLORER INDEKS (GAMBAR 2 • length = 10)</span>
+            <div class="flex items-center gap-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">i</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">parent</span>
+              <span class="px-2 py-0.5 rounded bg-sky-600 text-white font-bold">left / right</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Tree -->
+          <svg id="idxExplorerSvg" viewBox="0 0 480 182" class="w-full h-44 select-none"></svg>
+
+          <!-- Interactive Clickable Array Cells -->
+          <div id="idxArrayRow" class="grid grid-cols-10 gap-1.5 font-mono text-center"></div>
+
+          <!-- Live Calculation Box -->
+          <div id="idxInfoBox" class="p-2.5 rounded-lg bp-muted font-mono text-xs flex flex-wrap items-center justify-between gap-2 text-stone-800 dark:text-stone-200"></div>
+
+          <!-- Mini Gambar 1 Check Toggle -->
+          <div class="pt-2 border-t border-[var(--border-line)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-mono">
+              <span class="text-stone-600 dark:text-stone-400">Gambar 1:</span>
+              <button onclick="setG1Case('a')" id="btnG1a" class="px-2 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-semibold">(a) 90,70,80,40,75</button>
+              <button onclick="setG1Case('b')" id="btnG1b" class="px-2 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-semibold">(b) BST</button>
+              <button onclick="setG1Case('c')" id="btnG1c" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">(c) Kembar</button>
+            </div>
+            <div id="g1Verdict" class="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 4: ENQUEUE & REHEAPUP -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">04 • LATIHAN 2A (NO. 5)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Enqueue &amp; <code class="text-rose-600 dark:text-rose-400">reheapUp</code>: Bentuk Dulu, Urutan Kemudian
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          1 perbandingan per langkah naik • O(log n)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Dua Langkah & Pseudocode -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4 space-y-2.5">
+            <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-white">Dua Langkah Wajib Enqueue</h3>
+            <div class="p-2.5 rounded-lg bp-muted text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+              <strong class="text-sky-700 dark:text-sky-400 font-mono">1. Jaga Bentuk:</strong> tempatkan key baru di <code class="font-mono font-bold">items[length]</code>, lalu naikkan <code class="font-mono font-bold">length++</code>. Tree tetap complete, namun sifat urutan mungkin terlanggar di jalur node tersebut ke root.
+            </div>
+            <div class="p-2.5 rounded-lg bp-muted text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+              <strong class="text-rose-700 dark:text-rose-400 font-mono">2. Perbaiki Urutan (reheapUp):</strong> selama <code class="font-mono">bottom &gt; root</code> dan <code class="font-mono">a[parent] &lt; a[bottom]</code>, tukar keduanya lalu lanjutkan dari posisi <code class="font-mono">parent</code>.
+            </div>
+          </div>
+
+          <div class="code-box rounded-xl p-4 font-mono text-xs leading-relaxed">
+            <div class="text-stone-400 mb-1">// Pola reheapUp(a, root, bottom) — root selalu 0 di modul ini</div>
+            <pre class="whitespace-pre-wrap"><span class="text-sky-400">jika</span> bottom &gt; root:
+    parent = parentOf(bottom)
+    <span class="text-amber-300">comparisons++</span>               <span class="text-stone-400">// 1 perbandingan per langkah naik</span>
+    <span class="text-sky-400">jika</span> a[parent] &lt; a[bottom]:
+        swapItems(a[parent], a[bottom])
+        reheapUp(a, root, parent)</pre>
+          </div>
+
+          <div class="rounded-xl p-3 border border-emerald-500/40 bg-emerald-500/10 text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+            <strong>Mengapa penukaran aman bagi subtree lain?</strong> Elemen yang naik selalu lebih besar dari parent lamanya, sehingga pasti tetap lebih besar dari seluruh child lain di bawah parent tersebut.
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Trace Gambar 3 (enqueue 110) & Berhenti Tengah (enqueue 75) -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">TRACE GAMBAR 3 • enqueue(110)</span>
+              <span class="font-mono text-xs font-semibold text-stone-600 dark:text-stone-400">3 tukar • 3 comparisons</span>
+            </div>
+            <div class="space-y-1.5 font-mono text-xs text-stone-800 dark:text-stone-200">
+              <div class="p-2 rounded bp-muted flex justify-between">
+                <span>Masuk di [10] (parent [4]=70)</span>
+                <span class="text-rose-700 dark:text-rose-400 font-bold">70 &lt; 110 → tukar</span>
+              </div>
+              <div class="p-2 rounded bp-muted flex justify-between">
+                <span>Di [4] (parent [1]=80)</span>
+                <span class="text-rose-700 dark:text-rose-400 font-bold">80 &lt; 110 → tukar</span>
+              </div>
+              <div class="p-2 rounded bp-muted flex justify-between">
+                <span>Di [1] (parent [0]=100)</span>
+                <span class="text-rose-700 dark:text-rose-400 font-bold">100 &lt; 110 → tukar</span>
+              </div>
+              <div class="p-2 rounded bg-emerald-500/15 border border-emerald-500/40 flex justify-between">
+                <span>Di [0]: bottom == root</span>
+                <span class="text-emerald-700 dark:text-emerald-300 font-bold">STOP (0 cmp ekstra)</span>
+              </div>
+            </div>
+            <div class="mt-2.5 text-[11px] font-mono text-stone-600 dark:text-stone-400">
+              Hasil: <span class="text-stone-900 dark:text-stone-100 font-bold">110 100 90 40 80 60 10 20 30 50 70</span>
+            </div>
+          </div>
+
+          <div class="bp-card rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-sky-700 dark:text-sky-400">KASUS BERHENTI TENGAH • enqueue(75)</span>
+              <span class="font-mono text-xs font-semibold text-stone-600 dark:text-stone-400">1 tukar • 2 comparisons</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              75 masuk di <code class="font-mono">[10]</code> → dibanding parent <code class="font-mono">[4]=70</code> (tukar, cmp=1) → di <code class="font-mono">[4]</code> dibanding parent <code class="font-mono">[1]=80</code> (75 &lt; 80, cmp=2) → <strong>berhenti</strong>.
+            </p>
+            <div class="mt-2 text-[11px] font-mono text-stone-600 dark:text-stone-400">
+              Hasil: <span class="text-stone-900 dark:text-stone-100 font-bold">100 80 90 40 75 60 10 20 30 50 70</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 5: DEQUEUE & REHEAPDOWN -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">05 • LATIHAN 2B (NO. 6)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Dequeue &amp; <code class="text-rose-600 dark:text-rose-400">reheapDown</code>: 3 Kasus &amp; Jebakan Child
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Tie-break Dale: bila sama besar, pilih right child
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Dequeue Steps & 3 Cases Table -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white mb-2">
+              Urutan Wajib Dequeue (Jangan Terbalik!)
+            </h3>
+            <ol class="text-xs sm:text-sm space-y-1.5 text-stone-800 dark:text-stone-200 list-decimal pl-4">
+              <li>Cek kosong → bila kosong, return <code class="font-mono text-rose-700 dark:text-rose-400">false</code>.</li>
+              <li><strong>Salin</strong> <code class="font-mono font-bold">x = items[0]</code> <strong>lebih dulu</strong> sebelum menimpa root!</li>
+              <li>Pindahkan elemen terakhir <code class="font-mono font-bold">items[length - 1]</code> ke <code class="font-mono">items[0]</code>, lalu <code class="font-mono font-bold">length--</code> (menjaga bentuk complete).</li>
+              <li>Panggil <code class="font-mono font-bold">reheapDown(items, 0, length - 1)</code>.</li>
+            </ol>
+          </div>
+
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white mb-2">
+              Tiga Keadaan Node di <code class="font-mono text-sky-700 dark:text-sky-400">reheapDown(a, root, bottom)</code>
+            </h3>
+            <table class="w-full text-left text-xs font-mono border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border-line)] text-stone-600 dark:text-stone-400">
+                  <th class="py-1.5 pr-2">Kondisi</th>
+                  <th class="py-1.5 px-2">Uji Indeks</th>
+                  <th class="py-1.5 px-2">Calon</th>
+                  <th class="py-1.5 pl-2">Cmp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+                <tr>
+                  <td class="py-2 pr-2 font-sans font-semibold">Leaf (tanpa child)</td>
+                  <td class="py-2 px-2 text-stone-500 dark:text-stone-400">left &gt; bottom</td>
+                  <td class="py-2 px-2 font-sans">Berhenti</td>
+                  <td class="py-2 pl-2 font-bold">0</td>
+                </tr>
+                <tr class="bg-amber-500/10">
+                  <td class="py-2 pr-2 font-sans font-bold text-amber-800 dark:text-amber-300">Hanya left child</td>
+                  <td class="py-2 px-2 font-bold text-amber-800 dark:text-amber-300">left == bottom</td>
+                  <td class="py-2 px-2">maxChild = left</td>
+                  <td class="py-2 pl-2 font-bold">1</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-sans font-semibold">Punya dua child</td>
+                  <td class="py-2 px-2 text-sky-700 dark:text-sky-400">left &lt; bottom</td>
+                  <td class="py-2 px-2">max(left, right)</td>
+                  <td class="py-2 pl-2 font-bold">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Two Critical Traps (Gambar 5 & Gambar 6) -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4 border-l-4 border-l-rose-500">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">JEBAKAN 1 • GAMBAR 5 (PILIH CHILD SALAH)</span>
+              <span class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Latihan 2a</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-2">
+              Saat <strong>50</strong> di root memiliki child <strong>80</strong> (kiri) dan <strong>90</strong> (kanan): jika salah menukar ke 80, maka <strong>80</strong> menjadi parent dari <strong>90</strong>. Pelanggaran itu berada di atas jalur aktif sehingga tidak pernah diperbaiki.
+            </p>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300">
+                <strong>Benar (pilih 90):</strong><br>90 → 80, 60 (valid)
+              </div>
+              <div class="p-2 rounded bg-rose-500/10 border border-rose-500/40 text-rose-800 dark:text-rose-300">
+                <strong>Salah (pilih 80):</strong><br>80 → 50, 90 (80 &lt; 90!)
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-card rounded-xl p-4 border-l-4 border-l-amber-500">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold text-amber-800 dark:text-amber-300">JEBAKAN 2 • GAMBAR 6 (LUPA left == bottom)</span>
+              <span class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Kasus Uji 9 &amp; heapSort</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-2">
+              Heap hanya <code class="font-mono font-bold">a[0..3]</code> (<code class="font-mono">bottom = 3</code>), sedangkan <code class="font-mono font-bold">a[4] = 99</code> berada <strong>di luar batas heap</strong>. Jika <code class="font-mono">reheapDown</code> membaca <code class="font-mono">a[right]</code> saat <code class="font-mono">left == bottom</code>, nilai 99 tersedot masuk ke dalam heap!
+            </p>
+            <div class="flex items-center gap-1 font-mono text-xs text-center">
+              <div class="flex-1 py-1 rounded bp-muted">[0] 5</div>
+              <div class="flex-1 py-1 rounded bp-muted">[1] 40</div>
+              <div class="flex-1 py-1 rounded bp-muted">[2] 30</div>
+              <div class="flex-1 py-1 rounded bp-muted">[3] 20</div>
+              <div class="w-1 bg-rose-500 self-stretch rounded"></div>
+              <div class="flex-1 py-1 rounded bg-rose-500/15 border border-rose-500 text-rose-800 dark:text-rose-300 font-bold">[4] 99</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 6: SIMULATOR 1 (GSAP 60 FPS HEAP WORKBENCH) -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">06 • SIMULATOR 1 (GSAP 60 FPS DETERMINISTIK)</span>
+          <h2 class="font-display text-xl sm:text-3xl font-black text-stone-900 dark:text-white">
+            Workbench Heap: <code class="text-rose-600 dark:text-rose-400">reheapUp</code>, <code class="text-rose-600 dark:text-rose-400">reheapDown</code> &amp; Counter-Example Traps
+          </h2>
+        </div>
+
+        <!-- Scenario Selector & Speed -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sim1Scenario" onchange="sim1Select(this.value)" class="sim-select rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold">
+            <option value="enq110">Enqueue 110 (Gambar 3: naik ke root)</option>
+            <option value="enq75">Enqueue 75 (berhenti di bawah 80)</option>
+            <option value="deq100">Dequeue 100 (Gambar 4: turun 2 langkah)</option>
+            <option value="trap_left">Trap: Selalu pilih Left Child (Gambar 5)</option>
+            <option value="trap_oob">Trap: Lupa left == bottom (Gambar 6)</option>
+          </select>
+          <div class="flex items-center rounded-lg overflow-hidden border border-[var(--border-line)] font-mono text-xs">
+            <button onclick="sim1SetSpeed(0.5)" id="sim1Spd05" class="px-2 py-1.5 bp-card text-stone-800 dark:text-stone-200">0.5x</button>
+            <button onclick="sim1SetSpeed(1)" id="sim1Spd1" class="px-2 py-1.5 bg-rose-600 text-white font-bold">1x</button>
+            <button onclick="sim1SetSpeed(2)" id="sim1Spd2" class="px-2 py-1.5 bp-card text-stone-800 dark:text-stone-200">2x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+        <!-- Left 8 cols: Tree SVG + Array Tape + Timeline Controls -->
+        <div class="lg:col-span-8 bp-card rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span id="sim1Badge" class="px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-800 dark:text-rose-300 font-bold">Enqueue 110</span>
+            <div class="flex items-center gap-3 text-stone-700 dark:text-stone-300">
+              <span>bottom: <strong id="sim1Bottom" class="text-sky-700 dark:text-sky-400">10</strong></span>
+              <span>comparisons: <strong id="sim1Comp" class="text-amber-700 dark:text-amber-400">0</strong></span>
+              <span>heap valid: <strong id="sim1Valid" class="text-emerald-700 dark:text-emerald-400">YA</strong></span>
+            </div>
+          </div>
+
+          <!-- SVG Stage -->
+          <div class="w-full rounded-lg bp-muted p-1.5">
+            <svg id="sim1Svg" viewBox="0 0 600 225" class="w-full h-52 sm:h-56 select-none">
+              <defs>
+                <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+                </marker>
+                <marker id="arrowSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                </marker>
+              </defs>
+              <g id="sim1LayerEdges"></g>
+              <g id="sim1LayerArcs"></g>
+              <g id="sim1LayerNodes"></g>
+            </svg>
+          </div>
+
+          <!-- Synchronized Array Tape -->
+          <div>
+            <div class="text-[10px] font-mono text-stone-500 dark:text-stone-400 mb-1 flex justify-between">
+              <span>REPRESENTASI ARRAY (garis merah = batas bottom)</span>
+              <span id="sim1ArrText" class="font-semibold text-stone-700 dark:text-stone-300"></span>
+            </div>
+            <div id="sim1ArrayTape" class="grid grid-cols-11 gap-1 font-mono text-center"></div>
+          </div>
+
+          <!-- Playback & Scrubber -->
+          <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[var(--border-line)]">
+            <button onclick="sim1Play()" id="sim1BtnPlay" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-mono text-xs font-bold transition">▶ Play</button>
+            <button onclick="sim1Reset()" class="px-3 py-1.5 rounded-lg bp-muted hover:border-rose-500 text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold transition">↺ Reset</button>
+            <input id="sim1Scrubber" type="range" min="0" max="100" value="0" oninput="sim1Scrub(this.value)" class="flex-1 min-w-[140px] cursor-pointer">
+            <span id="sim1Pct" class="font-mono text-xs font-bold w-10 text-right text-stone-800 dark:text-stone-200">0%</span>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Live Phase, Active Code & Narration -->
+        <div class="lg:col-span-4 flex flex-col gap-2.5">
+          <div class="bp-card rounded-xl p-3.5">
+            <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400">FASE AKTIF</div>
+            <div id="sim1Phase" class="font-display text-base font-extrabold text-stone-900 dark:text-white mt-0.5">Siap</div>
+          </div>
+
+          <div class="code-box rounded-xl p-3.5 font-mono text-xs leading-relaxed flex-1">
+            <div class="text-stone-400 text-[10px] mb-1">OPERASI SAAT INI</div>
+            <pre id="sim1Code" class="whitespace-pre-wrap text-emerald-300"></pre>
+          </div>
+
+          <div class="bp-card rounded-xl p-3.5 flex-1">
+            <div class="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400 mb-1">PENJELASAN LANGKAH</div>
+            <p id="sim1Narr" class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 7: ADT PRIORITY QUEUE & PENGUKURAN COMPARISONS -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">07 • LATIHAN 3 (NO. 7–10) &amp; BAGIAN B</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            ADT <code class="text-rose-600 dark:text-rose-400">PriorityQueue</code> &amp; Akuntansi <code class="text-amber-600 dark:text-amber-400">comparisons</code>
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          MAX_ITEMS = 100 • Variabel global comparisons
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Struct & Contract Checklist -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="code-box rounded-xl p-4 font-mono text-xs leading-relaxed">
+            <div class="text-stone-400">// heap.h — Representasi PriorityQueue</div>
+            <pre><span class="text-sky-400">const int</span> MAX_ITEMS = <span class="text-amber-300">100</span>;
+<span class="text-sky-400">struct</span> PriorityQueue {
+    <span class="text-sky-400">int</span> items[MAX_ITEMS];  <span class="text-stone-400">// max-heap pada indeks 0..length-1</span>
+    <span class="text-sky-400">int</span> length;            <span class="text-stone-400">// jumlah elemen aktif</span>
+};
+<span class="text-sky-400">inline long</span> comparisons = <span class="text-amber-300">0</span>;</pre>
+          </div>
+
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white mb-2">
+              Checklist Implementasi No. 7–10
+            </h3>
+            <ul class="text-xs sm:text-sm space-y-1.5 text-stone-800 dark:text-stone-200 list-disc pl-4">
+              <li><code class="font-mono font-bold">makeEmpty / isEmpty / isFull</code>: kelola <code class="font-mono">pq.length</code> dalam <code class="font-mono">O(1)</code>.</li>
+              <li><code class="font-mono font-bold">enqueue(pq, x)</code>: bila penuh return <code class="font-mono">false</code>; simpan di <code class="font-mono">items[length]</code>, <code class="font-mono">length++</code>, panggil <code class="font-mono">reheapUp(items, 0, length - 1)</code>.</li>
+              <li><code class="font-mono font-bold">dequeue(pq, &amp;x)</code>: bila kosong return <code class="font-mono">false</code>; <strong>salin root ke <code class="font-mono">x</code> dulu</strong>, pindahkan elemen terakhir ke root, <code class="font-mono">length--</code>, panggil <code class="font-mono">reheapDown</code>.</li>
+              <li><code class="font-mono font-bold">peek(pq, &amp;x)</code>: salin <code class="font-mono">items[0]</code> tanpa mengubah <code class="font-mono">length</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Bagian B Verification & Sorted Array Tradeoff -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white">
+                Target Verifikasi 3 Baris Awal Bagian B
+              </h3>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Wajib persis</span>
+            </div>
+            <div class="code-box rounded-lg p-3 font-mono text-xs leading-relaxed">
+              <div>enqueue 35 20 50 10 45 60 30 : comparisons = <span class="text-amber-300 font-bold">8</span></div>
+              <div>dequeue pertama (keluar 60)  : comparisons = <span class="text-amber-300 font-bold">3</span></div>
+              <div>dequeue kedua   (keluar 50)  : comparisons = <span class="text-amber-300 font-bold">4</span></div>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 mt-2.5 leading-relaxed">
+              <strong>Mengapa turun lebih mahal dari naik?</strong> Saat naik (<code class="font-mono">reheapUp</code>) hanya ada 1 parent → <strong>1 perbandingan</strong> per langkah. Saat turun (<code class="font-mono">reheapDown</code>) dengan 2 child butuh <strong>2 perbandingan</strong>: memilih child terbesar, lalu membandingkannya dengan node saat ini.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 border border-sky-500/40 bg-sky-500/10">
+            <h3 class="font-display text-sm font-extrabold text-sky-900 dark:text-sky-300 mb-1.5">
+              Refleksi Latihan 3b: Heap vs Array Terurut
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
+              Saat menjalankan Bagian B untuk 100 data (<em>acak</em>, <em>terurut naik</em>, <em>terurut turun</em>), amati pola mana yang membuat array terurut unggul jauh, dan jelaskan di lembar jawaban mengapa keunggulan kasus khusus itu tidak dapat diandalkan pada antrean boarding nyata.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 8: BUILDHEAP & HEAPSORT (LATIHAN 4) -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">08 • LATIHAN 4 (NO. 11–12)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            <code class="text-rose-600 dark:text-rose-400">buildHeap</code> Bottom-Up &amp; <code class="text-emerald-600 dark:text-emerald-400">heapSort</code> In-Place
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          O(n log n) • O(1) memori ekstra • Terurut NAIK
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Algorithm Patterns -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-white mb-1.5">
+              1. <code class="font-mono text-rose-600 dark:text-rose-400">buildHeap(a, n)</code> — Mulai dari <code class="font-mono">n/2 - 1</code> Mundur ke <code class="font-mono">0</code>
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-2">
+              Semua leaf (indeks <code class="font-mono">n/2 .. n-1</code>) sudah memenuhi sifat heap. Node terakhir yang punya child ada di <code class="font-mono font-bold">n/2 - 1</code>. Berjalan <strong>mundur</strong> memastikan kedua subtree di bawah <code class="font-mono">i</code> sudah heap sebelum <code class="font-mono">reheapDown(a, i, n - 1)</code> dipanggil.
+            </p>
+            <div class="code-box rounded-lg p-3 font-mono text-xs">
+              <pre><span class="text-sky-400">untuk</span> i = n/2 - 1 <span class="text-amber-300">turun sampai</span> 0:
+    reheapDown(a, i, n - 1)</pre>
+            </div>
+          </div>
+
+          <div class="bp-card rounded-xl p-4">
+            <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-white mb-1.5">
+              2. <code class="font-mono text-emerald-600 dark:text-emerald-400">heapSort(a, n)</code> — Tukar Root ke Ujung Kanan
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed mb-2">
+              Setelah <code class="font-mono">buildHeap</code>, elemen terbesar ada di <code class="font-mono">a[0]</code>. Tukar dengan <code class="font-mono">a[last]</code>, perpendek batas heap menjadi <code class="font-mono font-bold">last - 1</code>, lalu panggil <code class="font-mono">reheapDown</code>.
+            </p>
+            <div class="code-box rounded-lg p-3 font-mono text-xs">
+              <pre>buildHeap(a, n)
+<span class="text-sky-400">untuk</span> last = n - 1 <span class="text-amber-300">turun sampai</span> 1:
+    swapItems(a[0], a[last])
+    reheapDown(a, 0, <span class="text-rose-400 font-bold">last - 1</span>)  <span class="text-stone-400">// bukan last!</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Step-by-Step Table of 30 10 50 20 40 60 -->
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">JEJAK CONTOH MODUL: 30 10 50 20 40 60</span>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">Heap | Terurut</span>
+            </div>
+            <div class="space-y-1.5 font-mono text-xs">
+              <div class="flex items-center justify-between p-2 rounded bp-muted">
+                <span class="text-stone-600 dark:text-stone-400">Awal</span>
+                <span class="font-bold text-stone-900 dark:text-stone-100">30 10 50 20 40 60</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-sky-500/10 border border-sky-500/40">
+                <span class="text-sky-800 dark:text-sky-300 font-bold">Sesudah buildHeap</span>
+                <span class="font-bold text-stone-900 dark:text-stone-100">60 40 50 20 10 30</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bp-muted">
+                <span class="text-stone-600 dark:text-stone-400">last = 5</span>
+                <span>50 40 30 20 10 <span class="text-rose-500 font-black">|</span> <span class="text-emerald-700 dark:text-emerald-400 font-bold">60</span></span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bp-muted">
+                <span class="text-stone-600 dark:text-stone-400">last = 4</span>
+                <span>40 20 30 10 <span class="text-rose-500 font-black">|</span> <span class="text-emerald-700 dark:text-emerald-400 font-bold">50 60</span></span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bp-muted">
+                <span class="text-stone-600 dark:text-stone-400">last = 3</span>
+                <span>30 20 10 <span class="text-rose-500 font-black">|</span> <span class="text-emerald-700 dark:text-emerald-400 font-bold">40 50 60</span></span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bp-muted">
+                <span class="text-stone-600 dark:text-stone-400">last = 2</span>
+                <span>20 10 <span class="text-rose-500 font-black">|</span> <span class="text-emerald-700 dark:text-emerald-400 font-bold">30 40 50 60</span></span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-emerald-500/15 border border-emerald-500/40">
+                <span class="text-emerald-800 dark:text-emerald-300 font-bold">last = 1 (Selesai)</span>
+                <span class="font-bold text-emerald-800 dark:text-emerald-300">10 | 20 30 40 50 60</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-[var(--border-line)] text-xs text-stone-700 dark:text-stone-300">
+            <strong>Dua kesalahan klasik:</strong> (1) loop <code class="font-mono">buildHeap</code> dari <code class="font-mono">0</code> ke atas; (2) memanggil <code class="font-mono">reheapDown(a, 0, last)</code> sehingga nilai terbesar di <code class="font-mono">a[last]</code> tertarik kembali ke root.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 9: SIMULATOR 2 (HEAPSORT GSAP & SCALE ANALYZER) -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">09 • SIMULATOR 2 (GSAP 60 FPS &amp; ANALISIS BIAYA)</span>
+          <h2 class="font-display text-xl sm:text-3xl font-black text-stone-900 dark:text-white">
+            Animasi <code class="text-rose-600 dark:text-rose-400">buildHeap</code> → <code class="text-emerald-600 dark:text-emerald-400">heapSort</code> &amp; Pertumbuhan Skala <code class="font-mono">O(n log n)</code>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button onclick="sim2SetMode('normal')" id="sim2BtnNormal" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">HeapSort Benar</button>
+          <button onclick="sim2SetMode('trap_last')" id="sim2BtnTrap" class="px-3 py-1.5 rounded-lg bp-card text-stone-800 dark:text-stone-200 font-semibold">Trap: reheapDown(0, last)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+        <!-- Left 8 cols: GSAP HeapSort Visualizer -->
+        <div class="lg:col-span-8 bp-card rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span id="sim2Phase" class="px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-800 dark:text-sky-300 font-bold">Array Awal</span>
+            <span id="sim2Info" class="text-stone-700 dark:text-stone-300 font-semibold">Heap: a[0..5] | Terurut: 0</span>
+          </div>
+
+          <div class="w-full rounded-lg bp-muted p-1.5">
+            <svg id="sim2Svg" viewBox="0 0 560 190" class="w-full h-44 sm:h-48 select-none">
+              <g id="sim2LayerEdges"></g>
+              <g id="sim2LayerNodes"></g>
+            </svg>
+          </div>
+
+          <!-- Array Cells with Sorted Boundary -->
+          <div id="sim2ArrayRow" class="grid grid-cols-6 gap-2 font-mono text-center"></div>
+
+          <p id="sim2Narr" class="text-xs text-stone-700 dark:text-stone-300 min-h-[2rem]"></p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[var(--border-line)]">
+            <button onclick="sim2Play()" id="sim2BtnPlay" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-mono text-xs font-bold">▶ Play</button>
+            <button onclick="sim2Reset()" class="px-3 py-1.5 rounded-lg bp-muted text-stone-800 dark:text-stone-200 font-mono text-xs font-semibold">↺ Reset</button>
+            <input id="sim2Scrubber" type="range" min="0" max="100" value="0" oninput="sim2Scrub(this.value)" class="flex-1 min-w-[140px] cursor-pointer">
+            <span id="sim2Pct" class="font-mono text-xs font-bold w-10 text-right text-stone-800 dark:text-stone-200">0%</span>
+          </div>
+        </div>
+
+        <!-- Right 4 cols: Interactive Scale Analyzer -->
+        <div class="lg:col-span-4 bp-card rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400 mb-1">SKALA PERTUMBUHAN DATA (N)</div>
+            <div class="flex items-center justify-between font-mono text-xs mb-1.5">
+              <span class="text-stone-600 dark:text-stone-400">Geser N:</span>
+              <span id="scaleNLabel" class="font-bold text-stone-900 dark:text-white text-sm">N = 1.000</span>
+            </div>
+            <input id="scaleSlider" type="range" min="0" max="4" value="2" oninput="updateScaleView(this.value)" class="w-full cursor-pointer">
+            <div class="flex justify-between font-mono text-[10px] text-stone-500 dark:text-stone-400 mt-0.5">
+              <span>10</span><span>100</span><span>1K</span><span>10K</span><span>1M</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 font-mono text-xs">
+            <div class="p-2.5 rounded-lg bp-muted flex justify-between items-center">
+              <span class="text-stone-600 dark:text-stone-400">Tinggi Heap ⌊log₂ N⌋</span>
+              <strong id="scaleH" class="text-sky-700 dark:text-sky-400 text-sm">9</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 flex justify-between items-center">
+              <span class="text-emerald-900 dark:text-emerald-300">N log₂ N (HeapSort)</span>
+              <strong id="scaleNLogN" class="text-emerald-800 dark:text-emerald-300 text-sm">9.966</strong>
+            </div>
+            <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/40 flex justify-between items-center">
+              <span class="text-rose-900 dark:text-rose-300">N² / 2 (Kuadratik)</span>
+              <strong id="scaleN2" class="text-rose-800 dark:text-rose-300 text-sm">500.000</strong>
+            </div>
+          </div>
+
+          <div class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed pt-2 border-t border-[var(--border-line)]">
+            Pada <strong>1.000.000</strong> data, tinggi heap hanya <strong>19</strong> level! Bandingkan angka <code class="font-mono">heapSort</code> Bagian B dengan <code class="font-mono">n log₂ n</code> untuk Latihan 4b.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 10: DATA MAJEMUK — BOARDING PESAWAT (LATIHAN 5) -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">10 • LATIHAN 5 (NO. 13–18)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Data Majemuk: Antrean Boarding &amp; Prioritas Dua Tingkat
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Min-Heap pada grup (1..5) + Tie-Break Nomor Tiba
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 6 cols: Struct, higher(a,b), Safety Checklist & No.18 Hint -->
+        <div class="lg:col-span-6 flex flex-col gap-3">
+          <div class="code-box rounded-xl p-3.5 font-mono text-xs leading-relaxed">
+            <pre><span class="text-sky-400">struct</span> Passenger { <span class="text-sky-400">char</span> name[16]; <span class="text-sky-400">int</span> group; <span class="text-sky-400">int</span> number; };
+<span class="text-sky-400">struct</span> BoardingQueue { Passenger items[50]; <span class="text-sky-400">int</span> length; <span class="text-sky-400">int</span> lastNumber; };
+
+<span class="text-stone-400">// higher(a, b): true jika a naik lebih dulu daripada b</span>
+<span class="text-emerald-400">1.</span> a.group != b.group  →  a.group &lt; b.group   <span class="text-stone-400">// grup 1 sebelum 5</span>
+<span class="text-emerald-400">2.</span> a.group == b.group  →  a.number &lt; b.number <span class="text-stone-400">// tiba dulu menang</span></pre>
+          </div>
+
+          <div class="bp-card rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+            <div class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">ATURAN PENTING arrive &amp; board</div>
+            <p>• <strong>Heap bersifat unstable:</strong> pertukaran elemen dapat membalik urutan kedatangan grup yang sama, sehingga <code class="font-mono font-bold">lastNumber</code> wajib dipakai sebagai tie-breaker.</p>
+            <p>• <strong>Tolak dini di <code class="font-mono">arrive</code>:</strong> bila penuh atau <code class="font-mono">group &lt; 1 || group &gt; 5</code>, return <code class="font-mono">false</code> tanpa menaikkan <code class="font-mono">lastNumber</code>.</p>
+            <p>• <strong>Hindari buffer overflow:</strong> gunakan <code class="font-mono">strncpy(p.name, name, NAME_LEN - 1)</code> + <code class="font-mono">p.name[NAME_LEN - 1] = '\0'</code> (jangan <code class="font-mono">strcpy</code>).</p>
+          </div>
+
+          <div class="rounded-xl p-3.5 border border-amber-500/50 bg-amber-500/10 text-xs sm:text-sm text-stone-800 dark:text-stone-200">
+            <div class="font-mono text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">ARAH RANCANGAN KASUS UJI 26 (uji_saya.h)</div>
+            Amati urutan pemanggilan <code class="font-mono">arrive</code> dan <code class="font-mono">board</code> pada kasus 22–24 di <code class="font-mono">uji_mandiri.cpp</code>. Pikirkan skenario bandara nyata yang belum dicoba (misal: kedatangan baru <em>sesudah</em> beberapa penumpang naik) agar menangkap bug yang lolos kasus 20–24.
+          </div>
+        </div>
+
+        <!-- Right 6 cols: Interactive 7-Passenger Boarding Visualizer -->
+        <div class="lg:col-span-6 bp-card rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between border-b border-[var(--border-line)] pb-2">
+            <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">SIMULASI 7 PENUMPANG MODUL (P1–P7)</span>
+            <div class="flex items-center gap-1.5 font-mono text-xs">
+              <button onclick="boardStep()" id="btnBoardNext" class="px-3 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold">Board Berikutnya</button>
+              <button onclick="boardReset()" class="px-2.5 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-semibold">Reset</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400 mb-1.5">URUTAN TIBA DI GERBANG (Menunggu di Heap)</div>
+            <div id="boardWaiting" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-xs"></div>
+          </div>
+
+          <div>
+            <div class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold mb-1.5">URUTAN NAIK PESAWAT (Hasil Dequeue / Board)</div>
+            <div id="boardDone" class="min-h-[82px] p-2.5 rounded-lg bp-muted flex flex-wrap gap-1.5 items-start font-mono text-xs"></div>
+          </div>
+
+          <div class="text-[11px] font-mono text-stone-600 dark:text-stone-400 border-t border-[var(--border-line)] pt-2">
+            Target Kasus 23: <span class="text-stone-900 dark:text-stone-100 font-bold">Dewi (G1) → Sari, Rina, Maya (G2) → Budi, Tono (G3) → Andi (G4)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 11: PROGRAM CLI perintah.cpp & PENGAYAAN kLargest -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2.5">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">11 • LATIHAN 6 &amp; PENGAYAAN (NO. 19)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Program CLI <code class="text-rose-600 dark:text-rose-400">perintah.cpp</code> &amp; Bonus <code class="text-emerald-600 dark:text-emerald-400">kLargest</code>
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Validasi output eksak via diff / fc
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 cols: Contract Table for perintah.cpp -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-white mb-2">
+              Kontrak Perintah &amp; Format Keluaran <code class="font-mono text-rose-600 dark:text-rose-400">perintah.cpp</code>
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border-line)] text-stone-600 dark:text-stone-400">
+                    <th class="py-1.5 pr-2">Perintah</th>
+                    <th class="py-1.5 pl-2">Format Keluaran Eksak</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold text-sky-700 dark:text-sky-400">ARRIVE nama grup</td>
+                    <td class="py-1.5 pl-2">ARRIVE: Pn nama grup g <span class="text-stone-500">| grup tidak sah | antrean penuh</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold text-emerald-700 dark:text-emerald-400">BOARD</td>
+                    <td class="py-1.5 pl-2">BOARD: Pn nama (grup g) <span class="text-stone-500">| antrean kosong</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold text-amber-700 dark:text-amber-400">NEXT</td>
+                    <td class="py-1.5 pl-2">NEXT: Pn nama (grup g) <span class="text-stone-500">| antrean kosong (tanpa keluar)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold">COUNT</td>
+                    <td class="py-1.5 pl-2">COUNT: k penumpang menunggu</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold text-rose-700 dark:text-rose-400">EXIT / EOF</td>
+                    <td class="py-1.5 pl-2">EXIT: k penumpang belum naik <span class="text-stone-500">(berhenti)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-bold text-stone-500">Lainnya</td>
+                    <td class="py-1.5 pl-2">perintah tidak dikenal: NAMA <span class="text-stone-500">+ buang sisa baris</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bp-muted text-xs text-stone-800 dark:text-stone-200 space-y-1">
+            <div><strong>Aturan implementasi:</strong> panggil fungsi <code class="font-mono font-bold">heap.h</code> (jangan tulis ulang heap di <code class="font-mono">main</code>).</div>
+            <div>Baca perintah memakai <code class="font-mono">scanf("%15s", perintah)</code> dan buang argumen perintah tak dikenal dengan <code class="font-mono">scanf("%*[^\n]")</code> agar loop tidak macet.</div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Pengayaan kLargest (Min-Heap of Size k) -->
+        <div class="lg:col-span-5 bp-card rounded-xl p-4 flex flex-col justify-between gap-3 border-t-4 border-t-emerald-500">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-bold">
+              PENGAYAAN BONUS +5 • NO. 19
+            </div>
+            <h3 class="font-display text-lg font-extrabold text-stone-900 dark:text-white">
+              <code class="font-mono">kLargest</code>: Mengapa Pakai Min-Heap?
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+              Untuk mencari <strong>k elemen terbesar</strong> dari <strong>n</strong> data tanpa mengurutkan seluruh array:
+            </p>
+            <ol class="text-xs sm:text-sm space-y-1.5 text-stone-800 dark:text-stone-200 list-decimal pl-4">
+              <li>Bangun <strong>Min-Heap</strong> berukuran <code class="font-mono">k</code> dari <code class="font-mono">k</code> elemen pertama.</li>
+              <li>Root selalu menyimpan elemen <strong>terkecil</strong> di antara top-<code class="font-mono">k</code> sementara (ambang batas masuk).</li>
+              <li>Untuk setiap <code class="font-mono">a[i]</code> berikutnya: bila <code class="font-mono">a[i] &gt; h[0]</code>, ganti root lalu turunkan (<code class="font-mono">minDown</code>).</li>
+              <li>Keluarkan isi min-heap ke <code class="font-mono">out[k-1..0]</code> agar terurut <strong>turun</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 font-mono text-xs text-emerald-900 dark:text-emerald-200">
+            Biaya: <strong>O(n log k)</strong> vs heapSort penuh <strong>O(n log n)</strong>.<br>
+            Saat k = 5 dan n = 1.000, tinggi heap hanya 2!
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SLIDE 12: DIAGNOSIS BUG, KOMPILASI & RUBRIK -->
+    <div class="slide hidden w-full max-w-6xl mx-auto flex flex-col justify-center gap-3.5">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-line)] pb-2">
+        <div>
+          <span class="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">12 • DIAGNOSIS, KOMPILASI &amp; PENGUMPULAN</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-stone-900 dark:text-white">
+            Peta Gejala Bug, Standar Uji &amp; Rubrik <code class="text-rose-600 dark:text-rose-400">12_Lab_&lt;NIM&gt;</code>
+          </h2>
+        </div>
+        <span class="font-mono text-xs px-2.5 py-1 rounded bp-muted text-stone-700 dark:text-stone-300">
+          Target: LULUS 25 + 1 Kasus Uji &amp; diff Kosong
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 cols: Symptom-to-Cause Debugging Table -->
+        <div class="lg:col-span-7 bp-card rounded-xl p-4">
+          <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900 dark:text-white mb-2">
+            Panduan Diagnosis Mandiri Saat Kasus Uji GAGAL
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border-line)] font-mono text-stone-600 dark:text-stone-400">
+                  <th class="py-1.5 pr-2">Gejala pada Penguji</th>
+                  <th class="py-1.5 pl-2">Kemungkinan Penyebab</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-line)] text-stone-800 dark:text-stone-200">
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 1: parentOf(0)=0</td>
+                  <td class="py-1.5 pl-2">Lupa guard <code class="font-mono">if (i &lt;= 0) return -1;</code></td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 8 &amp; 13–19 GAGAL</td>
+                  <td class="py-1.5 pl-2"><code class="font-mono">reheapDown</code> selalu ke left child (tidak pilih terbesar)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 9: 99 masuk heap</td>
+                  <td class="py-1.5 pl-2">Lupa memeriksa kasus <code class="font-mono">left == bottom</code></td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 13: keluar 30 lalu 30</td>
+                  <td class="py-1.5 pl-2"><code class="font-mono">dequeue</code> menimpa <code class="font-mono">items[0]</code> sebelum disalin ke <code class="font-mono">x</code></td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 16–19 GAGAL</td>
+                  <td class="py-1.5 pl-2"><code class="font-mono">buildHeap</code> dari 0 ke atas, atau <code class="font-mono">heapSort</code> pakai <code class="font-mono">last</code> bukan <code class="font-mono">last-1</code></td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-2 font-mono text-rose-700 dark:text-rose-400">Kasus 24 / ASan overflow</td>
+                  <td class="py-1.5 pl-2"><code class="font-mono">arrive</code> memakai <code class="font-mono">strcpy</code> tanpa batas <code class="font-mono">NAME_LEN - 1</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Compile Commands + Rubric & Submission -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="code-box rounded-xl p-3.5 font-mono text-[11px] leading-relaxed">
+            <div class="text-stone-400"># 1. Uji mandiri + AddressSanitizer</div>
+            <div class="text-emerald-300">g++ -std=c++17 -Wall -Wextra -pedantic uji_mandiri.cpp -o uji &amp;&amp; ./uji</div>
+            <div class="text-sky-300">g++ -std=c++17 -g -fsanitize=address,undefined uji_mandiri.cpp -o uji_asan &amp;&amp; ./uji_asan</div>
+            <div class="text-stone-400 mt-1.5"># 2. Uji Latihan 6 (perintah.cpp)</div>
+            <div class="text-amber-300">g++ -std=c++17 -Wall -Wextra -pedantic perintah.cpp -o perintah</div>
+            <div class="text-amber-300">./perintah &lt; contoh_masukan.txt &gt; out.txt &amp;&amp; diff out.txt keluaran_harapan.txt</div>
+          </div>
+
+          <div class="bp-card rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-xs font-bold text-stone-800 dark:text-stone-200">BOBOT &amp; ARSIP 12_Lab_&lt;NIM&gt;</span>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">100 + 5 Bonus</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono text-[11px] mb-2.5 text-stone-800 dark:text-stone-200">
+              <div class="p-1.5 rounded bp-muted">L1: 10 • L2: 18 • L3: 18</div>
+              <div class="p-1.5 rounded bp-muted">L4: 14 • L5: 18 • L6: 16</div>
+              <div class="p-1.5 rounded bp-muted">Kebersihan ASan: 6</div>
+              <div class="p-1.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-bold">Pengayaan kLargest: +5</div>
+            </div>
+            <ul class="text-xs text-stone-700 dark:text-stone-300 space-y-0.5 list-disc pl-4">
+              <li><code class="font-mono">heap.h</code>, <code class="font-mono">perintah.cpp</code>, <code class="font-mono">uji_saya.h</code> (bernama &amp; NIM).</li>
+              <li>Screenshot hasil penguji (Bagian A, C, B) + hasil <code class="font-mono">diff</code>.</li>
+              <li>Lembar jawaban Modul 12 terisi lengkap.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="h-12 border-t border-[var(--border-line)] bg-[var(--bg-surface)]/95 backdrop-blur px-5 flex items-center justify-between z-30 shrink-0 select-none">
+    <button onclick="prevSlide()" id="btnPrevSlide" class="px-3.5 py-1.5 rounded-lg bp-muted hover:border-rose-500 disabled:opacity-40 font-mono text-xs font-semibold text-stone-800 dark:text-stone-200 transition">
+      ← Sebelumnya
+    </button>
+
+    <div id="slideDotsContainer" class="flex items-center gap-1.5"></div>
+
+    <div class="flex items-center gap-3">
+      <span class="hidden md:inline font-mono text-[11px] text-stone-500 dark:text-stone-400">
+        <kbd class="px-1.5 py-0.5 rounded bp-muted">M</kbd> Menu • <kbd class="px-1.5 py-0.5 rounded bp-muted">T</kbd> Tema • <kbd class="px-1.5 py-0.5 rounded bp-muted">F</kbd> Fullscreen
+      </span>
+      <button onclick="nextSlide()" id="btnNextSlide" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-40 font-mono text-xs font-bold text-white transition">
+        Berikutnya →
+      </button>
+    </div>
+  </footer>
+
+  <!-- TABLE OF CONTENTS MODAL (M) -->
+  <div id="slideMenuModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) toggleSlideMenu()">
+    <div class="bp-card rounded-2xl max-w-lg w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-line)] pb-3 mb-3">
+        <span class="font-display font-extrabold text-base text-stone-900 dark:text-white">Daftar Isi Slide (Modul 12 • Pekan 13)</span>
+        <button onclick="toggleSlideMenu()" class="px-2 py-1 rounded bp-muted font-mono text-xs font-bold text-stone-800 dark:text-stone-200">Esc</button>
+      </div>
+      <div id="slideMenuList" class="space-y-1.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    //  NAVIGATION, THEME & FULLSCREEN CONTROLLER
+    // =====================================================================
+    const slideTitles = [
+      "01. Cover: Heap & Priority Queue",
+      "02. The Why: ADT Priority Queue & Aturan Lab",
+      "03. Latihan 1: Dua Sifat Max-Heap & Rumus Indeks",
+      "04. Latihan 2a: Enqueue & reheapUp",
+      "05. Latihan 2b: Dequeue, reheapDown & 3 Kasus",
+      "06. Simulator 1: Workbench Heap GSAP & Counter-Examples",
+      "07. Latihan 3: ADT PriorityQueue & Akuntansi comparisons",
+      "08. Latihan 4: buildHeap Bottom-Up & heapSort In-Place",
+      "09. Simulator 2: Animasi HeapSort GSAP & Skala O(n log n)",
+      "10. Latihan 5: Data Majemuk Boarding Pesawat & Kasus 26",
+      "11. Latihan 6 & Bonus: perintah.cpp & kLargest Min-Heap",
+      "12. Diagnosis Bug, Kompilasi & Rubrik 12_Lab_<NIM>"
+    ];
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const totalSlides = slides.length;
+    document.getElementById("totalSlideNum").textContent = totalSlides;
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide) {
+          s.classList.remove("hidden");
+          s.classList.add("slide-enter");
+        } else {
+          s.classList.add("hidden");
+          s.classList.remove("slide-enter");
+        }
+      });
+      document.getElementById("currentSlideNum").textContent = currentSlide + 1;
+      document.getElementById("progressBar").style.width = (((currentSlide + 1) / totalSlides) * 100) + "%";
+      const prevBtn = document.getElementById("btnPrevSlide");
+      const nextBtn = document.getElementById("btnNextSlide");
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentSlide === totalSlides - 1;
+      renderDots();
+      renderMenu();
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+    function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+    function goToSlide(idx) { if (idx >= 0 && idx < totalSlides) { currentSlide = idx; updateSlide(); } }
+
+    function renderDots() {
+      const container = document.getElementById("slideDotsContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.title = slideTitles[i] || `Slide ${i + 1}`;
+        dot.className = i === currentSlide
+          ? "h-2 w-6 rounded-full bg-rose-500 transition-all"
+          : "h-2 w-2 rounded-full bg-stone-400 dark:bg-stone-600 hover:bg-rose-400 transition-all";
+        dot.onclick = () => goToSlide(i);
+        container.appendChild(dot);
+      }
+    }
+
+    function renderMenu() {
+      const list = document.getElementById("slideMenuList");
+      if (!list) return;
+      list.innerHTML = "";
+      slideTitles.forEach((title, idx) => {
+        const btn = document.createElement("button");
+        const active = idx === currentSlide;
+        btn.className = active
+          ? "w-full text-left px-3 py-2 rounded-lg bg-rose-600 text-white font-mono text-xs font-bold"
+          : "w-full text-left px-3 py-2 rounded-lg bp-muted hover:border-rose-500 text-stone-800 dark:text-stone-200 font-mono text-xs";
+        btn.textContent = title;
+        btn.onclick = () => { goToSlide(idx); toggleSlideMenu(); };
+        list.appendChild(btn);
+      });
+    }
+
+    function toggleSlideMenu() {
+      const modal = document.getElementById("slideMenuModal");
+      if (modal) modal.classList.toggle("hidden");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle("dark");
+      localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function toggleFullscreen() {
+      const doc = document, el = doc.documentElement;
+      const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+      if (!isFs) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+        else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+      }
+    }
+
+    function updateFullscreenIcons() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const exp = document.getElementById("fsIconExpand");
+      const cmp = document.getElementById("fsIconCompress");
+      if (exp && cmp) {
+        exp.classList.toggle("hidden", isFs);
+        cmp.classList.toggle("hidden", !isFs);
+      }
+    }
+    document.addEventListener("fullscreenchange", updateFullscreenIcons);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenIcons);
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const modal = document.getElementById("slideMenuModal");
+      if (modal && !modal.classList.contains("hidden") && e.key === "Escape") { toggleSlideMenu(); return; }
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); nextSlide(); }
+      else if (e.key === "ArrowLeft" || e.key === "Backspace" || e.key === "PageUp") { e.preventDefault(); prevSlide(); }
+      else if (e.key === "Home") { e.preventDefault(); goToSlide(0); }
+      else if (e.key === "End") { e.preventDefault(); goToSlide(totalSlides - 1); }
+      else if (e.key === "m" || e.key === "M") { e.preventDefault(); toggleSlideMenu(); }
+      else if (e.key === "t" || e.key === "T") { e.preventDefault(); toggleTheme(); }
+      else if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleFullscreen(); }
+    });
+
+    // Headless GSAP ticker calibration
+    if (typeof window.gsap !== "undefined") {
+      gsap.ticker.lagSmoothing(0);
+    }
+    if (!window._rafTickerInterval) {
+      window._rafTickerInterval = setInterval(() => {
+        if (typeof window.gsap !== "undefined") gsap.ticker.tick();
+      }, 16);
+    }
+
+    // =====================================================================
+    //  SLIDE 3: INDEX EXPLORER & GAMBAR 1 VERDICT
+    // =====================================================================
+    const BASE_HEAP = [100, 80, 90, 40, 70, 60, 10, 20, 30, 50];
+    const EXP_POS = [
+      { x: 240, y: 24 },
+      { x: 130, y: 66 }, { x: 350, y: 66 },
+      { x: 75,  y: 112 }, { x: 185, y: 112 }, { x: 295, y: 112 }, { x: 405, y: 112 },
+      { x: 42,  y: 158 }, { x: 108, y: 158 }, { x: 152, y: 158 }
+    ];
+    let selectedIdx = 4;
+
+    function renderIdxExplorer(idx) {
+      selectedIdx = idx;
+      const svg = document.getElementById("idxExplorerSvg");
+      const arrRow = document.getElementById("idxArrayRow");
+      const info = document.getElementById("idxInfoBox");
+      if (!svg || !arrRow || !info) return;
+
+      const pIdx = idx <= 0 ? -1 : Math.floor((idx - 1) / 2);
+      const lIdx = 2 * idx + 1;
+      const rIdx = 2 * idx + 2;
+      const hasL = lIdx < BASE_HEAP.length;
+      const hasR = rIdx < BASE_HEAP.length;
+
+      let edges = "";
+      for (let i = 1; i < BASE_HEAP.length; i++) {
+        const pi = Math.floor((i - 1) / 2);
+        const hi = (i === idx && pi === pIdx) || (pi === idx && (i === lIdx || i === rIdx));
+        const col = hi ? (i === idx ? "#10B981" : "#38BDF8") : "#64748B";
+        edges += `<line x1="${EXP_POS[pi].x}" y1="${EXP_POS[pi].y}" x2="${EXP_POS[i].x}" y2="${EXP_POS[i].y}" stroke="${col}" stroke-width="${hi ? 3 : 1.8}" />`;
+      }
+
+      let nodes = "";
+      BASE_HEAP.forEach((val, i) => {
+        let fill = "#1E2329", stroke = "#64748B";
+        if (i === idx) { fill = "#E11D48"; stroke = "#FFF1F2"; }
+        else if (i === pIdx) { fill = "#059669"; stroke = "#D1FAE5"; }
+        else if (i === lIdx || i === rIdx) { fill = "#0284C7"; stroke = "#E0F2FE"; }
+        nodes += `
+          <g style="cursor:pointer" onclick="renderIdxExplorer(${i})">
+            <circle cx="${EXP_POS[i].x}" cy="${EXP_POS[i].y}" r="15" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+            <text x="${EXP_POS[i].x}" y="${EXP_POS[i].y + 4}" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" text-anchor="middle">${val}</text>
+            <text x="${EXP_POS[i].x}" y="${EXP_POS[i].y - 18}" fill="var(--text-sub)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">[${i}]</text>
+          </g>`;
+      });
+      svg.innerHTML = edges + nodes;
+
+      arrRow.innerHTML = BASE_HEAP.map((val, i) => {
+        let cls = "bp-muted text-stone-800 dark:text-stone-200";
+        if (i === idx) cls = "bg-rose-600 text-white font-bold";
+        else if (i === pIdx) cls = "bg-emerald-600 text-white font-bold";
+        else if (i === lIdx || i === rIdx) cls = "bg-sky-600 text-white font-bold";
+        return `<button onclick="renderIdxExplorer(${i})" class="rounded py-1.5 text-xs transition ${cls}">
+                  <div class="text-[9px] opacity-80">[${i}]</div>
+                  <div>${val}</div>
+                </button>`;
+      }).join("");
+
+      const pTxt = pIdx === -1 ? "-1 (root)" : `[${pIdx}]=${BASE_HEAP[pIdx]}`;
+      const lTxt = hasL ? `[${lIdx}]=${BASE_HEAP[lIdx]}` : `[${lIdx}] ≥ 10 (tidak ada)`;
+      const rTxt = hasR ? `[${rIdx}]=${BASE_HEAP[rIdx]}` : `[${rIdx}] ≥ 10 (tidak ada)`;
+      info.innerHTML = `
+        <span>i = <strong class="text-rose-700 dark:text-rose-400">[${idx}] (${BASE_HEAP[idx]})</strong></span>
+        <span>parent: <strong class="text-emerald-700 dark:text-emerald-400">${pTxt}</strong></span>
+        <span>left: <strong class="text-sky-700 dark:text-sky-400">${lTxt}</strong></span>
+        <span>right: <strong class="text-sky-700 dark:text-sky-400">${rTxt}</strong></span>`;
+    }
+
+    function setG1Case(c) {
+      const verdict = document.getElementById("g1Verdict");
+      if (!verdict) return;
+      ["a", "b", "c"].forEach((k) => {
+        const b = document.getElementById("btnG1" + k);
+        if (!b) return;
+        b.className = k === c
+          ? "px-2 py-1 rounded bg-rose-600 text-white font-bold"
+          : "px-2 py-1 rounded bp-muted text-stone-800 dark:text-stone-200 font-semibold";
+      });
+      if (c === "a") {
+        verdict.textContent = "BUKAN HEAP: node 75 > parent 70 (melanggar sifat urutan)";
+        verdict.className = "text-xs font-mono font-semibold text-rose-700 dark:text-rose-400";
+      } else if (c === "b") {
+        verdict.textContent = "BUKAN HEAP: BST menempatkan child kanan > root";
+        verdict.className = "text-xs font-mono font-semibold text-rose-700 dark:text-rose-400";
+      } else {
+        verdict.textContent = "MAX-HEAP SAH: complete & semua parent ≥ child (key kembar boleh)";
+        verdict.className = "text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400";
+      }
+    }
+
+    // =====================================================================
+    //  SLIDE 6: DETERMINISTIC GSAP 60 FPS HEAP WORKBENCH (PURE f(p))
+    // =====================================================================
+    const SIM1_COORDS = [
+      { x: 300, y: 28 },
+      { x: 165, y: 78 }, { x: 435, y: 78 },
+      { x: 98,  y: 132 }, { x: 232, y: 132 }, { x: 368, y: 132 }, { x: 502, y: 132 },
+      { x: 58,  y: 190 }, { x: 138, y: 190 }, { x: 192, y: 190 }, { x: 272, y: 190 }
+    ];
+
+    const SIM1_SCENARIOS = {
+      enq110: {
+        label: "Enqueue 110 (Gambar 3)",
+        duration: 2.2,
+        steps: [
+          {
+            arrBefore: [100,80,90,40,70,60,10,20,30,50,110],
+            arrAfter:  [100,80,90,40,70,60,10,20,30,50,110],
+            bottom: 10, swap: null, focus: 10, compare: [4,10], comp: 0, valid: false,
+            phase: "1. Jaga Bentuk",
+            code: "items[10] = 110;\nlength = 11;\nreheapUp(items, 0, 10);",
+            narr: "110 masuk di posisi kosong pertama [10]. Tree tetap complete, kini periksa parent [4] = 70."
+          },
+          {
+            arrBefore: [100,80,90,40,70,60,10,20,30,50,110],
+            arrAfter:  [100,80,90,40,110,60,10,20,30,50,70],
+            bottom: 10, swap: [10,4], focus: 4, compare: [4,10], comp: 1, valid: false,
+            phase: "2. Tukar [10] ↔ [4]",
+            code: "comparisons++; // 1\nif (a[4] < a[10]) // 70 < 110\n  swapItems(a[4], a[10]);",
+            narr: "70 < 110: tukar 110 naik ke indeks [4]. Lanjut periksa parent baru di [1] = 80."
+          },
+          {
+            arrBefore: [100,80,90,40,110,60,10,20,30,50,70],
+            arrAfter:  [100,110,90,40,80,60,10,20,30,50,70],
+            bottom: 10, swap: [4,1], focus: 1, compare: [1,4], comp: 2, valid: false,
+            phase: "3. Tukar [4] ↔ [1]",
+            code: "comparisons++; // 2\nif (a[1] < a[4]) // 80 < 110\n  swapItems(a[1], a[4]);",
+            narr: "80 < 110: tukar 110 naik ke indeks [1]. Lanjut periksa root di [0] = 100."
+          },
+          {
+            arrBefore: [100,110,90,40,80,60,10,20,30,50,70],
+            arrAfter:  [110,100,90,40,80,60,10,20,30,50,70],
+            bottom: 10, swap: [1,0], focus: 0, compare: [0,1], comp: 3, valid: true,
+            phase: "4. Sampai Root — Selesai!",
+            code: "comparisons++; // 3\nswapItems(a[0], a[1]);\n// bottom == root (0), STOP",
+            narr: "110 mencapai root [0] setelah 3 tukar & 3 comparisons. Seluruh heap kembali valid!"
+          }
+        ]
+      },
+      enq75: {
+        label: "Enqueue 75 (Berhenti Tengah)",
+        duration: 2.0,
+        steps: [
+          {
+            arrBefore: [100,80,90,40,70,60,10,20,30,50,75],
+            arrAfter:  [100,80,90,40,70,60,10,20,30,50,75],
+            bottom: 10, swap: null, focus: 10, compare: [4,10], comp: 0, valid: false,
+            phase: "1. Sisip 75 di [10]",
+            code: "items[10] = 75; length = 11;\nreheapUp(items, 0, 10);",
+            narr: "75 masuk di ujung [10]. Parent-nya adalah [4] = 70."
+          },
+          {
+            arrBefore: [100,80,90,40,70,60,10,20,30,50,75],
+            arrAfter:  [100,80,90,40,75,60,10,20,30,50,70],
+            bottom: 10, swap: [10,4], focus: 4, compare: [4,10], comp: 1, valid: true,
+            phase: "2. Tukar [10] ↔ [4]",
+            code: "comparisons++; // 1\nif (70 < 75) swapItems(a[4], a[10]);",
+            narr: "70 < 75 sehingga 75 naik ke [4]. Berikutnya cek parent [1] = 80."
+          },
+          {
+            arrBefore: [100,80,90,40,75,60,10,20,30,50,70],
+            arrAfter:  [100,80,90,40,75,60,10,20,30,50,70],
+            bottom: 10, swap: null, focus: 4, compare: [1,4], comp: 2, valid: true,
+            phase: "3. Parent 80 ≥ 75 — STOP",
+            code: "comparisons++; // 2\nif (80 < 75) // FALSE -> berhenti!",
+            narr: "80 ≥ 75: urutan sudah terpenuhi. reheapUp berhenti di tengah tanpa menyentuh root."
+          }
+        ]
+      },
+      deq100: {
+        label: "Dequeue Max 100 (Gambar 4)",
+        duration: 2.2,
+        steps: [
+          {
+            arrBefore: [50,80,90,40,70,60,10,20,30],
+            arrAfter:  [50,80,90,40,70,60,10,20,30],
+            bottom: 8, swap: null, focus: 0, compare: [1,2], comp: 0, valid: false,
+            phase: "1. Ambil 100, Naikkan [9]=50",
+            code: "x = items[0]; // 100\nitems[0] = items[9]; // 50\nlength = 9; reheapDown(a, 0, 8);",
+            narr: "100 disalin keluar ke x. Node terakhir 50 dipindah ke root agar tree tetap complete."
+          },
+          {
+            arrBefore: [50,80,90,40,70,60,10,20,30],
+            arrAfter:  [90,80,50,40,70,60,10,20,30],
+            bottom: 8, swap: [0,2], focus: 2, compare: [1,2], comp: 2, valid: false,
+            phase: "2. Pilih maxChild [2]=90 → Tukar",
+            code: "cmp++ (80 <= 90 -> max=2)\ncmp++ (50 < 90 -> swap)\nreheapDown(a, 2, 8);",
+            narr: "Dua child di [1]=80 dan [2]=90 → pilih terbesar 90 (+1 cmp), lalu 50 < 90 (+1 cmp) → tukar."
+          },
+          {
+            arrBefore: [90,80,50,40,70,60,10,20,30],
+            arrAfter:  [90,80,60,40,70,50,10,20,30],
+            bottom: 8, swap: [2,5], focus: 5, compare: [5,6], comp: 4, valid: true,
+            phase: "3. Pilih maxChild [5]=60 → Leaf, Selesai!",
+            code: "cmp++ (60 > 10 -> max=5)\ncmp++ (50 < 60 -> swap)\n// leftOf(5)=11 > 8 -> STOP",
+            narr: "Di [2], child [5]=60 & [6]=10 → tukar ke 60 (+2 cmp). Di [5] sudah leaf, selesai (total 4 cmp)."
+          }
+        ]
+      },
+      trap_left: {
+        label: "TRAP: Selalu Pilih Left Child (Gambar 5)",
+        duration: 2.0,
+        steps: [
+          {
+            arrBefore: [50,80,90,40,70,60,10,20,30],
+            arrAfter:  [50,80,90,40,70,60,10,20,30],
+            bottom: 8, swap: null, focus: 0, compare: [0,1], comp: 0, valid: false,
+            phase: "1. Root 50 (Bug: maxChild = left)",
+            code: "// BUG Latihan 2a:\nmaxChild = left; // abaikan right [2]=90!",
+            narr: "Bug ini mengabaikan right child [2]=90 dan memaksa perbandingan hanya ke left child [1]=80."
+          },
+          {
+            arrBefore: [50,80,90,40,70,60,10,20,30],
+            arrAfter:  [80,50,90,40,70,60,10,20,30],
+            bottom: 8, swap: [0,1], focus: 1, compare: [0,2], comp: 1, valid: false, danger: 0,
+            phase: "2. PELANGGARAN HEAP: 80 < 90!",
+            code: "swapItems(a[0], a[1]);\n// Root [0]=80 < Right [2]=90!\n// Pelanggaran tidak pernah diperbaiki!",
+            narr: "80 naik ke root menjadi parent dari 90 (80 < 90). Karena jalur turun lanjut ke kiri, pelanggaran di root tertinggal permanen!"
+          }
+        ]
+      },
+      trap_oob: {
+        label: "TRAP: Lupa left == bottom (Gambar 6)",
+        duration: 2.0,
+        steps: [
+          {
+            arrBefore: [5,40,30,20,99],
+            arrAfter:  [5,40,30,20,99],
+            bottom: 3, swap: null, focus: 0, compare: [1,2], comp: 0, valid: false,
+            phase: "1. Heap a[0..3], Sel [4]=99 Di Luar Heap",
+            code: "// Kasus Uji 9: bottom = 3\n// a[4] = 99 BUKAN bagian heap!\nreheapDown(a, 0, 3);",
+            narr: "Batas heap berhenti di indeks 3. Nilai 99 di indeks 4 adalah area luar heap yang tidak boleh disentuh."
+          },
+          {
+            arrBefore: [5,40,30,20,99],
+            arrAfter:  [40,5,30,20,99],
+            bottom: 3, swap: [0,1], focus: 1, compare: [1,2], comp: 2, valid: false,
+            phase: "2. Langkah 1 Normal: 5 ↔ 40",
+            code: "maxChild = 1 (40 > 30)\nswapItems(a[0], a[1]);\n// Di [1]: left=3 == bottom!",
+            narr: "Di indeks [1], left = 3 == bottom (hanya punya 1 child [3]=20). Seharusnya TIDAK boleh membaca right = 4!"
+          },
+          {
+            arrBefore: [40,5,30,20,99],
+            arrAfter:  [40,99,30,20,5],
+            bottom: 3, swap: [1,4], focus: 1, compare: [3,4], comp: 4, valid: false, danger: 1,
+            phase: "3. KORUPSI MEMORI: 99 Tersedot Masuk!",
+            code: "// BUG: lupa cek (left == bottom)\n// membandingkan a[3]=20 vs a[4]=99!\nswapItems(a[1], a[4]); // RUSAK!",
+            narr: "Akibat lupa cek left == bottom, a[4]=99 terbaca dan ditukar masuk ke [1], membuang 5 keluar heap. Inilah penyebab heapSort gagal!"
+          }
+        ]
+      }
+    };
+
+    let sim1Key = "enq110";
+    let sim1Speed = 1;
+    let sim1State = { p: 0 };
+    let sim1Tween = null;
+
+    function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    function renderSim1(pRaw) {
+      const p = Math.max(0, Math.min(1, pRaw));
+      const sc = SIM1_SCENARIOS[sim1Key];
+      const nSteps = sc.steps.length;
+      const scaled = p * nSteps;
+      const stepIdx = Math.min(nSteps - 1, Math.floor(scaled));
+      const localT = (p >= 1) ? 1 : (scaled - stepIdx);
+      const st = sc.steps[stepIdx];
+
+      const edgesG = document.getElementById("sim1LayerEdges");
+      const arcsG = document.getElementById("sim1LayerArcs");
+      const nodesG = document.getElementById("sim1LayerNodes");
+      const tape = document.getElementById("sim1ArrayTape");
+      if (!edgesG || !arcsG || !nodesG || !tape) return;
+
+      const arrBase = localT >= 0.85 ? st.arrAfter : st.arrBefore;
+      const len = arrBase.length;
+
+      // Edges
+      let edgesHtml = "";
+      for (let i = 1; i < len; i++) {
+        const pi = Math.floor((i - 1) / 2);
+        const oob = i > st.bottom;
+        edgesHtml += `<line x1="${SIM1_COORDS[pi].x}" y1="${SIM1_COORDS[pi].y}" x2="${SIM1_COORDS[i].x}" y2="${SIM1_COORDS[i].y}"
+          stroke="${oob ? '#F43F5E' : '#64748B'}" stroke-width="${oob ? 2 : 1.8}" ${oob ? 'stroke-dasharray="5 4"' : ''} />`;
+      }
+      edgesG.innerHTML = edgesHtml;
+
+      // Swap arcs (dual separated paths for clarity)
+      let arcsHtml = "";
+      if (st.swap) {
+        const [a, b] = st.swap;
+        const pa = SIM1_COORDS[a], pb = SIM1_COORDS[b];
+        const mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2;
+        arcsHtml += `<path d="M ${pa.x} ${pa.y - 10} Q ${mx - 24} ${my - 28} ${pb.x} ${pb.y - 10}" fill="none" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowRose)" opacity="0.85"/>`;
+        arcsHtml += `<path d="M ${pb.x} ${pb.y + 10} Q ${mx + 24} ${my + 28} ${pa.x} ${pa.y + 10}" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowSky)" opacity="0.85"/>`;
+      }
+      arcsG.innerHTML = arcsHtml;
+
+      // Nodes with continuous deterministic f(p) interpolation during swap
+      const moveT = st.swap ? easeInOutQuad(Math.max(0, Math.min(1, (localT - 0.15) / 0.70))) : 0;
+      let nodesHtml = "";
+      for (let i = 0; i < st.arrBefore.length; i++) {
+        let x = SIM1_COORDS[i].x;
+        let y = SIM1_COORDS[i].y;
+        const val = st.arrBefore[i];
+        let isSwappingA = st.swap && i === st.swap[0];
+        let isSwappingB = st.swap && i === st.swap[1];
+
+        if (isSwappingA) {
+          const dst = SIM1_COORDS[st.swap[1]];
+          x = x + (dst.x - x) * moveT;
+          y = y + (dst.y - y) * moveT - Math.sin(moveT * Math.PI) * 18;
+        } else if (isSwappingB) {
+          const dst = SIM1_COORDS[st.swap[0]];
+          x = x + (dst.x - x) * moveT;
+          y = y + (dst.y - y) * moveT + Math.sin(moveT * Math.PI) * 18;
+        }
+
+        const isOob = i > st.bottom && !isSwappingA && !isSwappingB;
+        const isDanger = st.danger === i && localT >= 0.7;
+        let fill = "#1E2329", stroke = "#64748B";
+        if (isDanger) { fill = "#9F1239"; stroke = "#FDA4AF"; }
+        else if (isSwappingA) { fill = "#E11D48"; stroke = "#FFE4E6"; }
+        else if (isSwappingB) { fill = "#0284C7"; stroke = "#E0F2FE"; }
+        else if (isOob) { fill = "#450A0A"; stroke = "#F43F5E"; }
+        else if (st.compare && st.compare.includes(i)) { fill = "#1E2329"; stroke = "#F59E0B"; }
+
+        nodesHtml += `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <circle r="17" fill="${fill}" stroke="${stroke}" stroke-width="${isSwappingA || isSwappingB || isDanger ? 3 : 2}" />
+            <text x="0" y="4" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" text-anchor="middle">${val}</text>
+            <text x="0" y="-21" fill="var(--text-sub)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">[${i}]</text>
+          </g>`;
+      }
+      nodesG.innerHTML = nodesHtml;
+
+      // Synchronized Array Tape
+      let tapeHtml = "";
+      for (let i = 0; i < 11; i++) {
+        if (i < arrBase.length) {
+          const oob = i > st.bottom;
+          const hi = st.swap && st.swap.includes(i);
+          let cls = "bp-muted text-stone-900 dark:text-stone-100";
+          if (oob) cls = "bg-rose-500/20 border border-rose-500 text-rose-800 dark:text-rose-300 font-bold";
+          else if (hi) cls = "bg-rose-600 text-white font-bold";
+          const borderRight = i === st.bottom ? "ring-2 ring-rose-500" : "";
+          tapeHtml += `<div class="rounded py-1 text-[11px] ${cls} ${borderRight}"><div class="text-[8.5px] opacity-75">[${i}]</div><div>${arrBase[i]}</div></div>`;
+        } else {
+          tapeHtml += `<div class="rounded py-1 text-[11px] border border-dashed border-[var(--border-line)] text-stone-400 dark:text-stone-600"><div class="text-[8.5px]">[${i}]</div><div>-</div></div>`;
+        }
+      }
+      tape.innerHTML = tapeHtml;
+
+      // Telemetry
+      document.getElementById("sim1Badge").textContent = sc.label;
+      document.getElementById("sim1Bottom").textContent = st.bottom;
+      document.getElementById("sim1Comp").textContent = st.comp;
+      const vEl = document.getElementById("sim1Valid");
+      vEl.textContent = st.valid ? "YA" : "TIDAK";
+      vEl.className = st.valid ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400";
+      document.getElementById("sim1Phase").textContent = st.phase;
+      document.getElementById("sim1Code").textContent = st.code;
+      document.getElementById("sim1Narr").textContent = st.narr;
+      document.getElementById("sim1ArrText").textContent = arrBase.join(" ");
+      document.getElementById("sim1Scrubber").value = Math.round(p * 100);
+      document.getElementById("sim1Pct").textContent = Math.round(p * 100) + "%";
+    }
+
+    function sim1Play() {
+      if (sim1Tween) sim1Tween.kill();
+      if (sim1State.p >= 0.99) sim1State.p = 0;
+      const sc = SIM1_SCENARIOS[sim1Key];
+      const dur = (sc.duration * (1 - sim1State.p)) / sim1Speed;
+      sim1Tween = gsap.to(sim1State, {
+        p: 1,
+        duration: Math.max(0.15, dur),
+        ease: "none",
+        onUpdate: () => renderSim1(sim1State.p)
+      });
+    }
+
+    function sim1Reset() {
+      if (sim1Tween) sim1Tween.kill();
+      sim1State.p = 0;
+      renderSim1(0);
+    }
+
+    function sim1Scrub(val) {
+      if (sim1Tween) sim1Tween.kill();
+      sim1State.p = Number(val) / 100;
+      renderSim1(sim1State.p);
+    }
+
+    function sim1Select(key) {
+      sim1Key = SIM1_SCENARIOS[key] ? key : "enq110";
+      const sel = document.getElementById("sim1Scenario");
+      if (sel && sel.value !== sim1Key) sel.value = sim1Key;
+      sim1Reset();
+    }
+
+    function sim1SetSpeed(spd) {
+      sim1Speed = spd;
+      [["sim1Spd05", 0.5], ["sim1Spd1", 1], ["sim1Spd2", 2]].forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = v === spd
+          ? "px-2 py-1.5 bg-rose-600 text-white font-bold"
+          : "px-2 py-1.5 bp-card text-stone-800 dark:text-stone-200";
+      });
+    }
+
+    // =====================================================================
+    //  SLIDE 9: DETERMINISTIC GSAP 60 FPS HEAPSORT SIMULATOR (PURE f(p))
+    // =====================================================================
+    const SIM2_COORDS = [
+      { x: 280, y: 28 },
+      { x: 160, y: 86 }, { x: 400, y: 86 },
+      { x: 100, y: 150 }, { x: 220, y: 150 }, { x: 340, y: 150 }
+    ];
+
+    const SIM2_MODES = {
+      normal: [
+        { before: [30,10,50,20,40,60], after: [30,10,50,20,40,60], sortedFrom: 6, swap: null, phase: "Awal", narr: "Array acak: 30 10 50 20 40 60. Mulai buildHeap dari i = n/2 - 1 = 2 mundur ke 0." },
+        { before: [30,10,50,20,40,60], after: [30,10,60,20,40,50], sortedFrom: 6, swap: [2,5], phase: "buildHeap i=2", narr: "reheapDown(a, 2, 5): node [2]=50 hanya punya left [5]=60 → tukar 50 ↔ 60." },
+        { before: [30,10,60,20,40,50], after: [30,40,60,20,10,50], sortedFrom: 6, swap: [1,4], phase: "buildHeap i=1", narr: "reheapDown(a, 1, 5): child terbesar dari 10 adalah [4]=40 → tukar 10 ↔ 40." },
+        { before: [30,40,60,20,10,50], after: [60,40,50,20,10,30], sortedFrom: 6, swap: [0,2], phase: "buildHeap i=0 (Heap Siap)", narr: "reheapDown(a, 0, 5): 30 turun lewat 60 lalu 50 → Max-Heap terbentuk: 60 40 50 20 10 30." },
+        { before: [60,40,50,20,10,30], after: [50,40,30,20,10,60], sortedFrom: 5, swap: [0,5], phase: "heapSort last=5", narr: "Tukar root 60 ke [5] (zona terurut!), lalu reheapDown(a, 0, 4) → 50 naik ke root." },
+        { before: [50,40,30,20,10,60], after: [40,20,30,10,50,60], sortedFrom: 4, swap: [0,4], phase: "heapSort last=4", narr: "Tukar root 50 ke [4], lalu reheapDown(a, 0, 3) → 40 naik ke root." },
+        { before: [40,20,30,10,50,60], after: [30,20,10,40,50,60], sortedFrom: 3, swap: [0,3], phase: "heapSort last=3", narr: "Tukar root 40 ke [3], lalu reheapDown(a, 0, 2) → 30 naik ke root." },
+        { before: [30,20,10,40,50,60], after: [20,10,30,40,50,60], sortedFrom: 2, swap: [0,2], phase: "heapSort last=2", narr: "Tukar root 30 ke [2], lalu reheapDown(a, 0, 1) → 20 naik ke root." },
+        { before: [20,10,30,40,50,60], after: [10,20,30,40,50,60], sortedFrom: 1, swap: [0,1], phase: "Selesai (Terurut Naik!)", narr: "Tukar 20 ke [1]. Seluruh array terurut naik in-place: 10 20 30 40 50 60." }
+      ],
+      trap_last: [
+        { before: [60,40,50,20,10,30], after: [60,40,50,20,10,30], sortedFrom: 6, swap: null, phase: "Heap Siap (Bug: batas last)", narr: "Max-Heap terbentuk. Sekarang tukar 60 dengan [5]=30, tetapi SALAH memanggil reheapDown(a, 0, last)." },
+        { before: [60,40,50,20,10,30], after: [30,40,50,20,10,60], sortedFrom: 5, swap: [0,5], phase: "Tukar Root 60 → [5]", narr: "60 sudah berada di posisi akhir [5]. Seharusnya bottom adalah last - 1 = 4." },
+        { before: [30,40,50,20,10,60], after: [60,40,50,20,10,30], sortedFrom: 5, swap: [5,0], phase: "BUG: 60 Tertarik Kembali!", narr: "Karena bottom masih 5 (bukan 4), reheapDown menganggap a[5]=60 masih child dari [2] dan menarik 60 kembali ke root! Array gagal terurut." }
+      ]
+    };
+
+    let sim2Mode = "normal";
+    let sim2State = { p: 0 };
+    let sim2Tween = null;
+
+    function renderSim2(pRaw) {
+      const p = Math.max(0, Math.min(1, pRaw));
+      const steps = SIM2_MODES[sim2Mode];
+      const scaled = p * steps.length;
+      const idx = Math.min(steps.length - 1, Math.floor(scaled));
+      const localT = p >= 1 ? 1 : (scaled - idx);
+      const st = steps[idx];
+      const arr = localT >= 0.75 ? st.after : st.before;
+      const prevSortedFrom = idx > 0 ? steps[idx - 1].sortedFrom : 6;
+      const effSortedFrom = localT >= 0.75 ? st.sortedFrom : prevSortedFrom;
+
+      const edgesG = document.getElementById("sim2LayerEdges");
+      const nodesG = document.getElementById("sim2LayerNodes");
+      const row = document.getElementById("sim2ArrayRow");
+      if (!edgesG || !nodesG || !row) return;
+
+      let eHtml = "";
+      for (let i = 1; i < 6; i++) {
+        const pi = Math.floor((i - 1) / 2);
+        const sorted = i >= effSortedFrom;
+        eHtml += `<line x1="${SIM2_COORDS[pi].x}" y1="${SIM2_COORDS[pi].y}" x2="${SIM2_COORDS[i].x}" y2="${SIM2_COORDS[i].y}"
+          stroke="${sorted ? '#10B981' : '#64748B'}" stroke-width="2" ${sorted ? 'stroke-dasharray="4 4" opacity="0.4"' : ''} />`;
+      }
+      edgesG.innerHTML = eHtml;
+
+      const moveT = st.swap ? easeInOutQuad(Math.max(0, Math.min(1, (localT - 0.15) / 0.60))) : 0;
+      let nHtml = "";
+      for (let i = 0; i < 6; i++) {
+        let x = SIM2_COORDS[i].x, y = SIM2_COORDS[i].y;
+        const val = st.before[i];
+        const isA = st.swap && i === st.swap[0];
+        const isB = st.swap && i === st.swap[1];
+        if (isA) {
+          const d = SIM2_COORDS[st.swap[1]];
+          x = x + (d.x - x) * moveT;
+          y = y + (d.y - y) * moveT - Math.sin(moveT * Math.PI) * 16;
+        } else if (isB) {
+          const d = SIM2_COORDS[st.swap[0]];
+          x = x + (d.x - x) * moveT;
+          y = y + (d.y - y) * moveT + Math.sin(moveT * Math.PI) * 16;
+        }
+        const sorted = i >= effSortedFrom && !isA && !isB;
+        let fill = "#1E2329", stroke = "#38BDF8";
+        if (sorted) { fill = "#065F46"; stroke = "#10B981"; }
+        else if (isA || isB) { fill = sim2Mode === "trap_last" && idx === 2 ? "#9F1239" : "#E11D48"; stroke = "#FFE4E6"; }
+
+        nHtml += `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          <circle r="17" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
+          <text x="0" y="4" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" text-anchor="middle">${val}</text>
+          <text x="0" y="-21" fill="var(--text-sub)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">[${i}]</text>
+        </g>`;
+      }
+      nodesG.innerHTML = nHtml;
+
+      row.innerHTML = arr.map((v, i) => {
+        const sorted = i >= effSortedFrom;
+        const cls = sorted
+          ? "bg-emerald-600 text-white font-bold"
+          : (st.swap && st.swap.includes(i) ? "bg-rose-600 text-white font-bold" : "bp-muted text-stone-900 dark:text-stone-100 font-semibold");
+        return `<div class="rounded-lg py-1.5 text-xs ${cls}"><div class="text-[9px] opacity-80">[${i}] ${sorted ? "✓" : "heap"}</div><div>${v}</div></div>`;
+      }).join("");
+
+      document.getElementById("sim2Phase").textContent = st.phase;
+      const heapEnd = effSortedFrom - 1;
+      document.getElementById("sim2Info").textContent = `Heap: a[0..${heapEnd}] | Terurut: ${6 - effSortedFrom}`;
+      document.getElementById("sim2Narr").textContent = st.narr;
+      document.getElementById("sim2Scrubber").value = Math.round(p * 100);
+      document.getElementById("sim2Pct").textContent = Math.round(p * 100) + "%";
+    }
+
+    function sim2Play() {
+      if (sim2Tween) sim2Tween.kill();
+      if (sim2State.p >= 0.99) sim2State.p = 0;
+      const dur = (sim2Mode === "normal" ? 3.2 : 1.8) * (1 - sim2State.p);
+      sim2Tween = gsap.to(sim2State, {
+        p: 1,
+        duration: Math.max(0.2, dur),
+        ease: "none",
+        onUpdate: () => renderSim2(sim2State.p)
+      });
+    }
+
+    function sim2Reset() {
+      if (sim2Tween) sim2Tween.kill();
+      sim2State.p = 0;
+      renderSim2(0);
+    }
+
+    function sim2Scrub(v) {
+      if (sim2Tween) sim2Tween.kill();
+      sim2State.p = Number(v) / 100;
+      renderSim2(sim2State.p);
+    }
+
+    function sim2SetMode(mode) {
+      sim2Mode = mode;
+      const bn = document.getElementById("sim2BtnNormal");
+      const bt = document.getElementById("sim2BtnTrap");
+      if (bn && bt) {
+        bn.className = mode === "normal" ? "px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold" : "px-3 py-1.5 rounded-lg bp-card text-stone-800 dark:text-stone-200 font-semibold";
+        bt.className = mode === "trap_last" ? "px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold" : "px-3 py-1.5 rounded-lg bp-card text-stone-800 dark:text-stone-200 font-semibold";
+      }
+      sim2Reset();
+    }
+
+    const SCALE_VALS = [10, 100, 1000, 10000, 1000000];
+    function updateScaleView(idx) {
+      const n = SCALE_VALS[Number(idx)] || 1000;
+      const h = Math.floor(Math.log2(n));
+      const nlogn = Math.round(n * Math.log2(n));
+      const n2 = Math.round((n * n) / 2);
+      document.getElementById("scaleNLabel").textContent = "N = " + n.toLocaleString("id-ID");
+      document.getElementById("scaleH").textContent = h;
+      document.getElementById("scaleNLogN").textContent = nlogn.toLocaleString("id-ID");
+      document.getElementById("scaleN2").textContent = n2.toLocaleString("id-ID");
+    }
+
+    // =====================================================================
+    //  SLIDE 10: 7-PASSENGER BOARDING SIMULATOR
+    // =====================================================================
+    const PASSENGERS_INIT = [
+      { id: "P1", name: "Budi", group: 3, num: 1 },
+      { id: "P2", name: "Sari", group: 2, num: 2 },
+      { id: "P3", name: "Andi", group: 4, num: 3 },
+      { id: "P4", name: "Dewi", group: 1, num: 4 },
+      { id: "P5", name: "Rina", group: 2, num: 5 },
+      { id: "P6", name: "Tono", group: 3, num: 6 },
+      { id: "P7", name: "Maya", group: 2, num: 7 }
+    ];
+    let boardRemaining = [];
+    let boardBoarded = [];
+
+    function renderBoarding() {
+      const wEl = document.getElementById("boardWaiting");
+      const dEl = document.getElementById("boardDone");
+      const btn = document.getElementById("btnBoardNext");
+      if (!wEl || !dEl) return;
+
+      const sortedPreview = [...boardRemaining].sort((a, b) => a.group !== b.group ? a.group - b.group : a.num - b.num);
+      const nextId = sortedPreview.length ? sortedPreview[0].id : null;
+
+      wEl.innerHTML = boardRemaining.length
+        ? boardRemaining.map((p) => {
+            const isNext = p.id === nextId;
+            const cls = isNext
+              ? "bg-rose-600 text-white border border-rose-400 font-bold"
+              : "bp-muted text-stone-800 dark:text-stone-200";
+            return `<div class="rounded-lg p-2 ${cls}">
+              <div class="flex justify-between text-[10px]"><span>${p.id}</span><span>G${p.group}</span></div>
+              <div class="text-xs font-bold mt-0.5">${p.name}</div>
+            </div>`;
+          }).join("")
+        : `<div class="col-span-full text-center py-3 text-stone-500 dark:text-stone-400">Semua penumpang sudah naik pesawat.</div>`;
+
+      dEl.innerHTML = boardBoarded.length
+        ? boardBoarded.map((p, i) =>
+            `<span class="px-2 py-1 rounded bg-emerald-600 text-white font-bold text-[11px]">${i + 1}. ${p.id} ${p.name} (G${p.group})</span>`
+          ).join("")
+        : `<span class="text-stone-500 dark:text-stone-400">Klik "Board Berikutnya" untuk mengeluarkan prioritas tertinggi...</span>`;
+
+      if (btn) btn.disabled = boardRemaining.length === 0;
+    }
+
+    function boardStep() {
+      if (!boardRemaining.length) return;
+      let bestIdx = 0;
+      for (let i = 1; i < boardRemaining.length; i++) {
+        const a = boardRemaining[i], b = boardRemaining[bestIdx];
+        if (a.group < b.group || (a.group === b.group && a.num < b.num)) bestIdx = i;
+      }
+      boardBoarded.push(boardRemaining[bestIdx]);
+      boardRemaining = boardRemaining.filter((_, idx) => idx !== bestIdx);
+      renderBoarding();
+    }
+
+    function boardReset() {
+      boardRemaining = PASSENGERS_INIT.map((p) => ({ ...p }));
+      boardBoarded = [];
+      renderBoarding();
+    }
+
+    // Init all interactive widgets
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      }
+      updateSlide();
+      renderIdxExplorer(4);
+      setG1Case("c");
+      sim1Reset();
+      sim2Reset();
+      updateScaleView(2);
+      boardReset();
+    });
+  </script>
+</body>
+</html>

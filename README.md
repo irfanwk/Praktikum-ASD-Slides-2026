@@ -19,6 +19,7 @@ Presentasi dibangun menggunakan teknologi *single-page HTML mandiri (zero build-
 | **09 (W10)** | ADT Set & Operasi Himpunan (Sorted Linked List, Two-Pointer, Sanity Check Data) | [Buka Slide Modul 9 (Pekan 10)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w10_adt_set.html) |
 | **10 (W11)** | Pohon Biner dan Penelusurannya (Preorder/Inorder/Postorder, Level-Order Antrean Array, `dariArray`) | [Buka Slide Modul 10 (Pekan 11)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w11_pohon_biner.html) |
 | **11 (W12)** | Binary Tree dan Binary Search Tree (Traversal Rekursif, `fromArray`, Delete Predecessor, `isBST`, `perintah.cpp`) | [Buka Slide Modul 11 (Pekan 12)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w12_bst.html) |
+| **12 (W13)** | Heap dan Priority Queue (Complete Tree Array, `reheapUp`/`reheapDown`, `buildHeap`, `heapSort`, Boarding Queue, `kLargest`) | [Buka Slide Modul 12 (Pekan 13)](https://irfanwk.github.io/Praktikum-ASD-Slides-2026/slide_w13_heap_pq.html) |
 
 ---
 

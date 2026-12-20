@@ -277,11 +277,11 @@
       </a>
 
       <!-- MODUL 11 (PEKAN 12) -->
-      <a href="slide_w12_bst.html" class="md:col-span-2 card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-800/90 hover:border-amber-500 dark:hover:border-amber-400 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+      <a href="slide_w12_bst.html" class="card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-amber-200 dark:border-amber-900/90 hover:border-amber-500 dark:hover:border-amber-400 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3.5">
             <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-mono font-bold text-xs border border-amber-300 dark:border-amber-800">
-              MODUL 11 • PEKAN 12 • TERBARU
+              MODUL 11 • PEKAN 12
             </span>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">12 Slide • Blueprint Theme &amp; GSAP BST</span>
           </div>
@@ -301,6 +301,31 @@
         </div>
       </a>
 
+      <!-- MODUL 12 (PEKAN 13) -->
+      <a href="slide_w13_heap_pq.html" class="card-hover group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-rose-300 dark:border-rose-800/90 hover:border-rose-500 dark:hover:border-rose-400 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 font-mono font-bold text-xs border border-rose-300 dark:border-rose-800">
+              MODUL 12 • PEKAN 13 • TERBARU
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">12 Slide • GSAP Heap &amp; HeapSort</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white group-hover:text-rose-500 transition mb-2">
+            Heap &amp; Priority Queue
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+            Complete binary tree dalam array 0-based (<code class="font-mono text-rose-500">2i+1</code>, <code class="font-mono text-rose-500">2i+2</code>, <code class="font-mono text-rose-500">(i-1)/2</code>), <code class="font-mono text-rose-500">reheapUp</code> &amp; <code class="font-mono text-rose-500">reheapDown</code> (3 kasus + jebakan <code class="font-mono text-rose-500">left == bottom</code>), ADT <code class="font-mono text-rose-500">PriorityQueue</code>, <code class="font-mono text-rose-500">buildHeap</code> &amp; <code class="font-mono text-rose-500">heapSort</code>, antrean boarding pesawat 2 tingkat, <code class="font-mono text-rose-500">perintah.cpp</code>, dan pengayaan <code class="font-mono text-rose-500">kLargest</code>.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-400">
+          <span class="flex items-center gap-1.5">
+            <span>Buka Presentasi</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950 font-mono text-[10px] border border-rose-200 dark:border-rose-800">8</kbd>
+          </span>
+          <span class="group-hover:translate-x-1.5 transition-transform text-base">➔</span>
+        </div>
+      </a>
+
     </div>
 
     <!-- SHORTCUT & NAVIGATION GUIDE FOOTER CARD -->
@@ -308,7 +333,7 @@
       <div class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
         <span>⌨️</span> Pintasan Keyboard Global (Berfungsi di Beranda & Seluruh Slide):
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-9 gap-2 font-mono">
+      <div class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-2 font-mono">
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
           <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">F</kbd> Layar Penuh
         </div>
@@ -335,6 +360,9 @@
         </div>
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
           <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">7</kbd> Modul 11
+        </div>
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">8</kbd> Modul 12
         </div>
       </div>
     </div>
@@ -464,6 +492,9 @@
       } else if (key === '7' || key === 'b' || key === 'B') {
         showToast('🚀', 'Membuka Modul 11 (Pekan 12): Binary Tree & BST...');
         setTimeout(() => { window.location.href = 'slide_w12_bst.html'; }, 300);
+      } else if (key === '8' || key === 'h' || key === 'H') {
+        showToast('🚀', 'Membuka Modul 12 (Pekan 13): Heap & Priority Queue...');
+        setTimeout(() => { window.location.href = 'slide_w13_heap_pq.html'; }, 300);
       }
     });
 

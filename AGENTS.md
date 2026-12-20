@@ -31,6 +31,7 @@ Setiap slide dibangun sebagai **single-file HTML mandiri** (*zero build-step*) a
 - `slide_w10_adt_set.html`: **Modul 9 (W10)** — ADT Set & Operasi Himpunan (Sorted Linked List, Two-Pointer, Sanity Check Data).
 - `slide_w11_pohon_biner.html`: **Modul 10 (W11)** — Pohon Biner dan Penelusurannya (Preorder/Inorder/Postorder, Level-Order Antrean Array, `dariArray`).
 - `slide_w12_bst.html`: **Modul 11 (W12)** — Binary Tree dan Binary Search Tree (Traversal Rekursif, `fromArray`, Delete Predecessor, `isBST`, `perintah.cpp`).
+- `slide_w13_heap_pq.html`: **Modul 12 (W13)** — Heap dan Priority Queue (Complete Tree Array, `reheapUp`/`reheapDown`, `buildHeap`, `heapSort`, Boarding Queue, `kLargest`).
 
 **Konvensi modul baru:** gunakan format nama `slide_w<pekan>_<topik_ringkas>.html`, lalu sinkronkan kartu tautan di `index.html` dan tabel di `README.md`.
 
